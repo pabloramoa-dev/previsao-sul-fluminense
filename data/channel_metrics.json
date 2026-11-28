@@ -3445,11 +3445,141 @@
         "auto_comments_estimate": 0,
         "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
       }
+    },
+    {
+      "media_id": "18205572940376989",
+      "window": "24h",
+      "age_hours": 25.12,
+      "collected_at": "2026-11-28T22:08:24.955417+00:00",
+      "metrics": {
+        "reach": 7,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 1,
+        "shares_per_1000_reached": 0.0,
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      },
+      "editorial": {
+        "formato": "amanha_sulflu_20_25",
+        "gancho": "Se você mora em Rio Claro, Resende e outras cidades, preste atenção! Grande volume de chuva amanhã: até 66,9 milímetros em 24 horas.",
+        "cidade_destaque": "Barra Mansa",
+        "horario_brt": "18:00",
+        "cta": "Compartilhe com quem mora nessas regiões."
+      }
+    },
+    {
+      "media_id": "18134664286764163",
+      "window": "24h",
+      "age_hours": 37.13,
+      "collected_at": "2026-11-28T22:08:24.955417+00:00",
+      "metrics": {
+        "reach": 113,
+        "shares": 0,
+        "saved": 0,
+        "likes": 1,
+        "comments": 1,
+        "shares_per_1000_reached": 0.0,
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      },
+      "editorial": {
+        "formato": "manha_sulflu_20_25",
+        "gancho": "Rio Claro: sabe qual a máxima hoje? 24 graus. Bairro em foco: Getulândia.",
+        "cidade_destaque": "Rio Claro",
+        "horario_brt": "06:00",
+        "cta": "Qual sua cidade? Comente aqui."
+      }
+    },
+    {
+      "media_id": "18128950666906775",
+      "window": "72h",
+      "age_hours": 73.13,
+      "collected_at": "2026-11-28T22:08:24.955417+00:00",
+      "metrics": {
+        "reach": 15,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 1,
+        "shares_per_1000_reached": 0.0,
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      },
+      "editorial": {
+        "formato": "amanha_sulflu_20_25",
+        "gancho": "Volta Redonda: 24 graus amanhã. Bairro em foco: Vila Santa Cecília.",
+        "cidade_destaque": "Volta Redonda",
+        "horario_brt": "18:00",
+        "cta": "Salve para conferir mais tarde."
+      }
+    },
+    {
+      "media_id": "18130547305856680",
+      "window": "72h",
+      "age_hours": 74.12,
+      "collected_at": "2026-11-28T22:08:24.955417+00:00",
+      "metrics": {
+        "reach": 13,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 0,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      }
+    },
+    {
+      "media_id": "18186870106441445",
+      "window": "72h",
+      "age_hours": 84.25,
+      "collected_at": "2026-11-28T22:08:24.955417+00:00",
+      "metrics": {
+        "reach": 4,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 0,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      }
+    },
+    {
+      "media_id": "18198852097397975",
+      "window": "72h",
+      "age_hours": 85.13,
+      "collected_at": "2026-11-28T22:08:24.955417+00:00",
+      "metrics": {
+        "reach": 103,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 1,
+        "shares_per_1000_reached": 0.0,
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      },
+      "editorial": {
+        "formato": "manha_sulflu_20_25",
+        "gancho": "Piraí: 32 graus hoje. Bairro em foco: Monumento.",
+        "cidade_destaque": "Piraí",
+        "horario_brt": "06:00",
+        "cta": "Envia pra quem conhece alguém em Porto Real."
+      }
     }
   ],
   "status": "ok",
   "errors": [],
-  "updated_at": "2026-11-27T23:26:54.390094+00:00",
+  "updated_at": "2026-11-28T22:08:24.955417+00:00",
   "account": "previsaosulflu",
-  "organicos_atualizados_em_utc": "2026-11-27T23:26:56.057500+00:00"
+  "organicos_atualizados_em_utc": "2026-11-28T22:08:29.129469+00:00"
 }
