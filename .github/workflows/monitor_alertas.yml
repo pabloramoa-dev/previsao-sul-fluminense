@@ -123,6 +123,17 @@ jobs:
           if original not in s:
               raise RuntimeError('Ticker do estúdio mudou; revisar antes de publicar')
           s = s.replace(original, novo)
+          # Motor RJ fixado por SHA: aplicar o limite também neste checkout antigo.
+          ticker_antigo = '  tl.fromTo(trilho, {{ x: 0 }}, {{ x: -trilho.scrollWidth / 2, duration: D.dur, ease: "none" }}, 0);'
+          ticker_legivel = '\n'.join([
+              '  var tickerMaxPxPorSegundo = 80;',
+              '  var tickerDistancia = Math.min(trilho.scrollWidth / 2, tickerMaxPxPorSegundo * D.dur);',
+              '  tl.fromTo(trilho, {{ x: 0 }}, {{ x: -tickerDistancia, duration: D.dur, ease: "none" }}, 0);',
+          ])
+          if ticker_antigo in s:
+              s = s.replace(ticker_antigo, ticker_legivel, 1)
+          elif 'var tickerMaxPxPorSegundo = 80;' not in s:
+              raise RuntimeError('Animação do ticker mudou; revisar limite de leitura')
           s = s.replace('quando = "AMANHÃ" if p["formato"] == "amanha_no_rio" else "HOJE"', 'quando = "HOJE"')
           p.write_text(s)
           a = Path('hyperframes/gerar_hf.py')
