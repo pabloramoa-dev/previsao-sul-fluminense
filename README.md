@@ -57,7 +57,7 @@ O sistema bloqueia a geração do boletim quando faltam cidades ou dados essenci
 ## Testes seguros (sem publicar)
 
 - Em **GitHub Actions → Testes**, rode o workflow `testes.yml`, que valida os roteiros e as regras sem rede.
-- Em **Actions → Bira do Tempo — manhã (06h) → Run workflow**, mantenha **Publicar no Instagram?** desmarcado. O MP4 aparece como artifact temporário para avaliação visual.
+- Em **Actions → Bira — manhã (06h) → Run workflow**, mantenha **Publicar no Instagram?** desmarcado. O MP4 aparece como artifact temporário para avaliação visual.
 - Em **Actions → Bia — tarde (18h) → Run workflow**, mantenha **Publicar no Instagram?** desmarcado.
 - Em **Actions → Monitor de Alertas → Run workflow**, deixe **dry_run = true** (padrão manual). O cron automático permite publicação quando há alerta.
 
