@@ -1,4 +1,4 @@
-name: Bira do Tempo — manhã (06h)
+name: Bira — manhã (06h)
 on:
   schedule:
     - cron: "0 9 * * *"
