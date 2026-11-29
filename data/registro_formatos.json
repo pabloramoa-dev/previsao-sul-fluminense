@@ -625,5 +625,24 @@
     "estrategia": "rodizio_10_municipios_gancho_numero_cta_contextual",
     "media_id": "18657278257042270",
     "publicado_em_utc": "2026-11-29T09:00:39.922593+00:00"
+  },
+  {
+    "formato": "amanha_sulflu_20_25",
+    "gancho": "Amanhã, o tempo no Sul Fluminense fica assim. Bairro em foco: Centro.",
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Resende",
+    "bairro_destaque": "Centro",
+    "cidade_maior_chuva": "Resende",
+    "bairro_maior_chuva": "Centro",
+    "maior_chuva_mm": 17.5,
+    "temperatura_destaque": 25,
+    "dia_previsao": "2026-11-30",
+    "quando": "amanhã",
+    "cta": "Manda pra quem vai sair amanhã.",
+    "horario_brt": "18:00",
+    "estrategia": "rodizio_10_municipios_gancho_numero_cta_contextual",
+    "media_id": "17914744980306233",
+    "publicado_em_utc": "2026-11-29T21:00:46.802921+00:00"
   }
 ]
