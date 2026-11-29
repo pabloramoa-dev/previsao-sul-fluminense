@@ -3575,11 +3575,107 @@
         "horario_brt": "06:00",
         "cta": "Envia pra quem conhece alguém em Porto Real."
       }
+    },
+    {
+      "media_id": "17898604323654423",
+      "window": "24h",
+      "age_hours": 25.14,
+      "collected_at": "2026-11-29T22:09:20.726146+00:00",
+      "metrics": {
+        "reach": 15,
+        "shares": 0,
+        "saved": 0,
+        "likes": 1,
+        "comments": 1,
+        "shares_per_1000_reached": 0.0,
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      },
+      "editorial": {
+        "formato": "amanha_sulflu_20_25",
+        "gancho": "Amanhã, o tempo no Sul Fluminense fica assim. Bairro em foco: Centro.",
+        "cidade_destaque": "Pinheiral",
+        "horario_brt": "18:00",
+        "cta": "Manda pra quem vai sair amanhã."
+      }
+    },
+    {
+      "media_id": "17968967973216609",
+      "window": "24h",
+      "age_hours": 37.15,
+      "collected_at": "2026-11-29T22:09:20.726146+00:00",
+      "metrics": {
+        "reach": 116,
+        "shares": 0,
+        "saved": 0,
+        "likes": 1,
+        "comments": 1,
+        "shares_per_1000_reached": 0.0,
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      },
+      "editorial": {
+        "formato": "manha_sulflu_20_25",
+        "gancho": "Se você mora em Resende, Quatis, preste atenção! Grande volume de chuva hoje: até 55,1 milímetros em 24 horas.",
+        "cidade_destaque": "Barra do Piraí",
+        "horario_brt": "06:00",
+        "cta": "Compartilhe com quem mora nessas regiões."
+      }
+    },
+    {
+      "media_id": "18119531366128429",
+      "window": "72h",
+      "age_hours": 73.15,
+      "collected_at": "2026-11-29T22:09:20.726146+00:00",
+      "metrics": {
+        "reach": 24,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 1,
+        "shares_per_1000_reached": 0.0,
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      },
+      "editorial": {
+        "formato": "amanha_sulflu_20_25",
+        "gancho": "Alô, Quatis! Máxima de 24 graus amanhã. Bairro em foco: Jardim Polastri.",
+        "cidade_destaque": "Quatis",
+        "horario_brt": "18:00",
+        "cta": "Envie a previsão para alguém de Quatis."
+      }
+    },
+    {
+      "media_id": "18116459474147800",
+      "window": "72h",
+      "age_hours": 85.14,
+      "collected_at": "2026-11-29T22:09:20.726146+00:00",
+      "metrics": {
+        "reach": 114,
+        "shares": 0,
+        "saved": 0,
+        "likes": 1,
+        "comments": 1,
+        "shares_per_1000_reached": 0.0,
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      },
+      "editorial": {
+        "formato": "manha_sulflu_20_25",
+        "gancho": "Porto Real: 26 graus hoje. E as demais cidades? Bairro em foco: Bulhões.",
+        "cidade_destaque": "Porto Real",
+        "horario_brt": "06:00",
+        "cta": "Siga para conferir a próxima previsão."
+      }
     }
   ],
   "status": "ok",
   "errors": [],
-  "updated_at": "2026-11-28T22:08:24.955417+00:00",
+  "updated_at": "2026-11-29T22:09:20.726146+00:00",
   "account": "previsaosulflu",
-  "organicos_atualizados_em_utc": "2026-11-28T22:08:29.129469+00:00"
+  "organicos_atualizados_em_utc": "2026-11-29T22:09:24.326456+00:00"
 }
