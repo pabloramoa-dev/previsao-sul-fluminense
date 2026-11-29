@@ -22,8 +22,7 @@ deixaria o perfil com ZERO Reels por dia, nao com um.
 O rosto e o figurino continuam os da skill (o experimento de 14 dias acabou
 em 22/09/2026). Em 23/09/2026 entrou o visual v2: o estudio virou um
 telejornal com telao da paisagem regional que reage ao tempo, bancada com
-AO VIVO, e o microfone ganhou canopla legivel. A voz passou a ser a do Bira
-do Tempo (@previsaorj) — ver `gerar_juarez.py`.
+AO VIVO, e o microfone ganhou canopla legivel. A voz passou a ser a do Bira (@previsaorj) — ver `gerar_juarez.py`.
 
 Uma diferenca de escopo vale registrar: a skill descreve o Juarez para
 comunicados AVULSOS (vendaval, publicidade). Aqui ele e o Reel DIARIO, unico,
