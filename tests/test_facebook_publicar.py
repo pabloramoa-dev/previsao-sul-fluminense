@@ -128,3 +128,70 @@ def test_legenda_facebook():
     assert fb.facebook_caption(ig, "k") == out
     serra = fb.facebook_caption("Interdição na Serra das Araras", "k")
     assert serra.endswith(fb.CTA_SERRA)
+
+
+class FinishPerdido(FakeMeta):
+    """A Meta recebe o finish, mas a resposta não chega (500 em todas as tentativas)."""
+
+    def __init__(self, recebe=True, **kw):
+        super().__init__(**kw)
+        self.recebe = recebe
+
+    def request(self, method, url, timeout=None, params=None, data=None, headers=None):
+        if method == "POST" and (data or {}).get("upload_phase") == "finish":
+            self.calls.append((method, url, dict(data), {}))
+            if self.recebe:
+                self.finished.add(data["video_id"])
+            return FakeResp(500, {"error": {"code": 2, "message": "timeout"}})
+        return super().request(method, url, timeout, params, data, headers)
+
+
+def _finishes(meta):
+    return sum(1 for c in meta.calls if c[2].get("upload_phase") == "finish")
+
+
+def test_resposta_do_finish_perdida_confere_antes_de_repetir(env):
+    meta = FinishPerdido(recebe=True)
+    with pytest.raises(fb.FacebookError):
+        fb.run("reel", "u", "c", "k", repo="r", state_path=env, client=client(meta), confirm_every=0)
+    st = list(json.loads(env.read_text()).values())[0]
+    assert st["status"] == "unknown" and st["video_id"] == "v1" and st["finish_sent"]
+    n = _finishes(meta)
+    e = fb.run("reel", "u", "c", "k", repo="r", state_path=env, client=client(meta), confirm_every=0)
+    assert e["status"] == "published" and _finishes(meta) == n   # nada reenviado
+
+
+def test_finish_sem_confirmacao_nao_publica_de_novo(env):
+    meta = FinishPerdido(recebe=False)
+    with pytest.raises(fb.FacebookError):
+        fb.run("reel", "u", "c", "k", repo="r", state_path=env, client=client(meta), confirm_every=0)
+    starts = sum(1 for c in meta.calls if c[2].get("upload_phase") == "start")
+    with pytest.raises(fb.FacebookError) as exc:
+        fb.run("reel", "u", "c", "k", repo="r", state_path=env, client=client(meta), confirm_every=0)
+    assert exc.value.kind == "pending"
+    assert sum(1 for c in meta.calls if c[2].get("upload_phase") == "start") == starts
+
+
+def test_reel_publicado_e_story_falho_retoma_so_o_story(env, monkeypatch):
+    monkeypatch.setenv("FACEBOOK_STORIES_ENABLED", "true")
+    meta = FakeMeta(fail={"video_stories": [(400, {"error": {"code": 368, "message": "x"}})]})
+    assert fb.run("reel", "u", "c", "k", repo="r", state_path=env, client=client(meta),
+                  confirm_every=0)["status"] == "published"
+    with pytest.raises(fb.FacebookError):
+        fb.run("story", "u", "c", "k", repo="r", state_path=env, client=client(meta), confirm_every=0)
+    reels_antes = sum(1 for c in meta.calls if c[1].endswith("video_reels"))
+    fb.run("reel", "u", "c", "k", repo="r", state_path=env, client=client(meta), confirm_every=0)
+    assert fb.run("story", "u", "c", "k", repo="r", state_path=env, client=client(meta),
+                  confirm_every=0)["status"] == "published"
+    assert sum(1 for c in meta.calls if c[1].endswith("video_reels")) == reels_antes
+
+
+def test_trava_aceita_nome_antigo_durante_troca(env, monkeypatch):
+    monkeypatch.setenv("FACEBOOK_EXPECTED_PAGE", "Previsão Sul Fluminense|previsaovr")
+    e = fb.run("reel", "u", "c", "k", repo="r", state_path=env,
+               client=client(FakeMeta(name="previsaovr")), confirm_every=0)
+    assert e["status"] == "published"
+    monkeypatch.setenv("FACEBOOK_EXPECTED_PAGE", "Previsão Sul Fluminense|previsaovr")
+    with pytest.raises(fb.FacebookError):
+        fb.run("reel", "u", "c", "k2", repo="r", state_path=env,
+               client=client(FakeMeta(name="Previsão RJ")))
