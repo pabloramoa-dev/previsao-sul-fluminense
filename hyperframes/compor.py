@@ -387,7 +387,7 @@ def compor(p):
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1920" />
-<title>Juarez Plantão — HyperFrames</title>
+<title>Bira — HyperFrames</title>
 <script src="assets/vendor/gsap.min.js"></script>
 <style>
 @font-face {{ font-family: "BarlowC"; src: url("assets/fonts/BarlowCondensed-ExtraBold.woff2") format("woff2"); font-weight: 800; }}
@@ -497,7 +497,7 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {NAVY
  </div>
 
  <div id="lt" class="clip" data-start="0.5" data-duration="4.2" data-track-index="5">
-  <span class="lt-nome" id="lt-nome">JUAREZ PLANTÃO</span>
+  <span class="lt-nome" id="lt-nome">BIRA</span>
   <span class="lt-cargo" id="lt-cargo">TEMPO NO SUL FLUMINENSE</span>
  </div>
 
