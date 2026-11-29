@@ -36,12 +36,35 @@ boletim (job do Instagram)        facebook (job separado)
 | Variable | `FACEBOOK_PUBLISH_ENABLED` | `true` liga. **Sem ela, nada vai ao Facebook.** Rollback de um clique. |
 | Variable | `FACEBOOK_REELS_ENABLED` | padrão `true` |
 | Variable | `FACEBOOK_STORIES_ENABLED` | padrão `false` |
-| Variable | `FACEBOOK_EXPECTED_PAGE` | padrão `Previsão Sul Fluminense` |
+| Variable | `FACEBOOK_EXPECTED_PAGE` | padrão `Previsão Sul Fluminense`; aceita vários nomes separados por `\|` (ex.: `Previsão Sul Fluminense\|previsaovr` enquanto a Meta analisa a troca de nome) |
+| Variable | `FACEBOOK_ALERTAS_ENABLED` | padrão `true` (alerta diário e radar também vão ao Facebook) |
 | Variable | `FACEBOOK_GRAPH_VERSION` | padrão `v25.0` |
 | Secret | `FACEBOOK_PAGE_ID` | ID da Página Previsão Sul Fluminense |
 | Secret | `FACEBOOK_PAGE_ACCESS_TOKEN` | token **de Página** de longa duração |
 
-Os secrets do Instagram (`IG_USER_ID`, `IG_ACCESS_TOKEN`) **não mudam**. Código: `src/facebook_publicar.py`; integração em `.github/workflows/boletim-regional.yml` (Bira 6h e Bia 18h).
+Os secrets do Instagram (`IG_USER_ID`, `IG_ACCESS_TOKEN`) **não mudam**.
+
+## Rotinas que publicam no Facebook
+
+| Rotina | Workflow | Formato | dedupe_key |
+|---|---|---|---|
+| Bira 06h | `juarez.yml` → `boletim-regional.yml` | Reel (+ Story se ligado) | `boletim-bira-AAAA-MM-DD` |
+| Bia 18h | `card_amanha.yml` → `boletim-regional.yml` | Reel (+ Story se ligado) | `boletim-bia-AAAA-MM-DD` |
+| Alerta diário (só com aviso oficial) | `monitor_alertas.yml` | Reel (+ Story se ligado) | `alerta-diario-AAAA-MM-DD` |
+| Radar (edição extraordinária) | `publicar_radar.yml` | Reel (+ Story se ligado) | `radar-<ocorrência>-<versão>` |
+| Verificação diária do token (09h23) | `facebook_verificar.yml` | nada é publicado | — |
+
+## Retomada segura
+
+- Estado em `data/facebook_publicacoes.json`, uma entrada por
+  `repo|facebook|page_id|tipo|dedupe_key` (plataforma, Página, formato e edição).
+- Reel publicado e Story falho: a nova execução pula o Reel e envia só o Story.
+- O `video_id` é gravado **antes** do `finish`. Se a Meta recebeu o finish mas a
+  resposta não chegou, a entrada fica `unknown` com `finish_sent`; a retomada
+  pergunta à Meta e **nunca** reenvia enquanto não houver confirmação.
+- Execuções simultâneas: grupo de concorrência `sulflu-facebook`.
+- Teste manual: `facebook_reenviar.yml` com `teste_manual` (liga só naquela
+  execução) ou `somente_verificar` (dry-run, não publica). Código: `src/facebook_publicar.py`; integração em `.github/workflows/boletim-regional.yml` (Bira 6h e Bia 18h).
 
 ## O que o Pablo precisa fazer (uma vez por canal)
 
