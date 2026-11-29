@@ -606,5 +606,24 @@
     "estrategia": "rodizio_10_municipios_gancho_numero_cta_contextual",
     "media_id": "17898604323654423",
     "publicado_em_utc": "2026-11-28T21:00:51.501095+00:00"
+  },
+  {
+    "formato": "manha_sulflu_20_25",
+    "gancho": "Itatiaia: 27 graus hoje. Veja as outras temperaturas. Bairro em foco: Fazenda Penedo.",
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Itatiaia",
+    "bairro_destaque": "Fazenda Penedo",
+    "cidade_maior_chuva": "Barra do Piraí",
+    "bairro_maior_chuva": "Areal",
+    "maior_chuva_mm": 19.6,
+    "temperatura_destaque": 27,
+    "dia_previsao": "2026-11-29",
+    "quando": "hoje",
+    "cta": "Como está o tempo aí? Comente.",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_10_municipios_gancho_numero_cta_contextual",
+    "media_id": "18657278257042270",
+    "publicado_em_utc": "2026-11-29T09:00:39.922593+00:00"
   }
 ]
