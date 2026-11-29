@@ -21,6 +21,14 @@ on:
         type: choice
         options: [reel, story]
         default: reel
+      teste_manual:
+        description: "Liga o Facebook SÓ nesta execução (teste), mesmo com FACEBOOK_PUBLISH_ENABLED desligada"
+        type: boolean
+        default: false
+      somente_verificar:
+        description: "Não publica: só confere token, Página e o link do vídeo (dry-run)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -34,7 +42,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      FACEBOOK_PUBLISH_ENABLED: ${{ vars.FACEBOOK_PUBLISH_ENABLED }}
+      FACEBOOK_PUBLISH_ENABLED: ${{ inputs.teste_manual && 'true' || vars.FACEBOOK_PUBLISH_ENABLED }}
       FACEBOOK_REELS_ENABLED: ${{ vars.FACEBOOK_REELS_ENABLED || 'true' }}
       FACEBOOK_STORIES_ENABLED: ${{ vars.FACEBOOK_STORIES_ENABLED || 'false' }}
       FACEBOOK_GRAPH_VERSION: ${{ vars.FACEBOOK_GRAPH_VERSION || 'v25.0' }}
@@ -55,7 +63,19 @@ jobs:
           if [ -n "$LEGENDA" ]; then printf '%s' "$LEGENDA" > output/LEGENDA.txt; else
             curl -fsSL "${VIDEO_URL%/REEL.mp4}/LEGENDA.txt" -o output/LEGENDA.txt || echo "Previsão do tempo — Previsão Sul Fluminense" > output/LEGENDA.txt
           fi
+      - name: Verificar sem publicar
+        if: inputs.somente_verificar
+        env:
+          VIDEO_URL: ${{ inputs.video_url }}
+          KEY: ${{ inputs.dedupe_key }}
+        run: |
+          python tools/facebook_verificar.py
+          code=$(curl -sL -o /dev/null -w '%{http_code}' -r 0-1023 "$VIDEO_URL")
+          echo "vídeo: HTTP $code"; test "$code" = 200 -o "$code" = 206
+          echo "Legenda que iria para o Facebook:"
+          python -c "import os, sys; sys.path.insert(0,'src'); import facebook_publicar as fb; print(fb.facebook_caption(open('output/LEGENDA.txt',encoding='utf-8').read(), os.environ['KEY']))"
       - name: Publicar
+        if: ${{ !inputs.somente_verificar }}
         env:
           VIDEO_URL: ${{ inputs.video_url }}
           KEY: ${{ inputs.dedupe_key }}
@@ -64,7 +84,7 @@ jobs:
           python src/facebook_publicar.py --kind "$TIPO" \
             --video-url "$VIDEO_URL" --caption-file output/LEGENDA.txt --dedupe-key "$KEY"
       - name: Persistir o estado do Facebook
-        if: always()
+        if: ${{ always() && !inputs.somente_verificar }}
         run: |
           set -euo pipefail
           test -f data/facebook_publicacoes.json || exit 0

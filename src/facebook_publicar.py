@@ -178,9 +178,11 @@ class Client:
             raise FacebookError("DESTINO BLOQUEADO: o token não pertence a FACEBOOK_PAGE_ID",
                                 transient=False, kind="destination")
         page = self.get(self.cfg.page_id, fields="id,name,username,link")
-        wanted = self.cfg.expected.casefold()
+        # FACEBOOK_EXPECTED_PAGE aceita mais de um nome separado por "|" (ex.: durante
+        # a troca de nome da Página na Meta). O ID já foi conferido acima.
+        wanted = {w.strip().lstrip("@").casefold() for w in self.cfg.expected.split("|") if w.strip()}
         names = {(page.get("name") or "").casefold(), (page.get("username") or "").casefold()}
-        if wanted not in names:
+        if not wanted & names:
             raise FacebookError(f"DESTINO BLOQUEADO: página={page.get('name')!r}/"
                                 f"{page.get('username')!r}, esperado={self.cfg.expected!r}",
                                 transient=False, kind="destination")
@@ -220,16 +222,22 @@ class Client:
                                     transient=True, kind="timeout")
             (sleep or time.sleep)(every)
 
-    def publish_reel(self, video_url: str, description: str) -> dict:
+    def publish_reel(self, video_url: str, description: str,
+                     on_step: Callable[[str, str], None] | None = None) -> dict:
         video_id = self._upload("video_reels", video_url)
+        if on_step: on_step("uploaded", video_id)
         self.wait_processed(video_id)
+        if on_step: on_step("finishing", video_id)
         self.post(f"{self.cfg.page_id}/video_reels", upload_phase="finish",
                   video_id=video_id, video_state="PUBLISHED", description=description)
         return {"video_id": video_id}
 
-    def publish_story(self, video_url: str) -> dict:
+    def publish_story(self, video_url: str,
+                      on_step: Callable[[str, str], None] | None = None) -> dict:
         video_id = self._upload("video_stories", video_url)
+        if on_step: on_step("uploaded", video_id)
         self.wait_processed(video_id)
+        if on_step: on_step("finishing", video_id)
         r = self.post(f"{self.cfg.page_id}/video_stories", upload_phase="finish",
                       video_id=video_id)
         return {"video_id": video_id, "post_id": r.get("post_id")}
@@ -353,6 +361,15 @@ def run(kind: str, video_url: str, ig_caption: str, dedupe_key: str, *, repo: st
             data[key] = entry
             save_state(state_path, data)
             return entry
+        if entry.get("finish_sent"):
+            # O finish já foi enviado e a Meta ainda não confirma: NÃO reenvia
+            # (evita post duplicado). A próxima execução confere de novo.
+            entry.update(status="unknown", updated_at=_now(),
+                         error="finish enviado sem confirmação; aguardando a Meta")
+            data[key] = entry
+            save_state(state_path, data)
+            raise FacebookError("AGUARDANDO META: finish já enviado para "
+                                f"{entry.get('video_id')}; não reenvio", transient=True, kind="pending")
 
     dur = duration_s(local_file)
     limit = REEL_MAX_S if kind == "reel" else STORY_MAX_S
@@ -372,12 +389,25 @@ def run(kind: str, video_url: str, ig_caption: str, dedupe_key: str, *, repo: st
     data[key] = entry
     save_state(state_path, data)
 
+    entry.pop("finish_sent", None)
+    entry.pop("video_id", None)
+
+    def on_step(step: str, video_id: str) -> None:
+        # Grava o video_id ANTES do finish: se a resposta do finish se perder,
+        # a retomada pergunta à Meta em vez de publicar de novo.
+        entry.update(video_id=video_id, updated_at=_now())
+        if step == "finishing":
+            entry["finish_sent"] = True
+        save_state(state_path, data)
+
     try:
-        result = client.publish_reel(video_url, caption) if kind == "reel" \
-            else client.publish_story(video_url)
+        result = client.publish_reel(video_url, caption, on_step) if kind == "reel" \
+            else client.publish_story(video_url, on_step)
     except FacebookError as exc:
         # Antes do finish não existe post: pode tentar de novo depois.
-        entry.update(status="failed", error=str(exc), error_kind=exc.kind,
+        # Depois do finish, o resultado é incerto: fica "unknown" para conferir.
+        entry.update(status="unknown" if entry.get("finish_sent") else "failed",
+                     error=str(exc), error_kind=exc.kind,
                      retryable=exc.transient, updated_at=_now())
         save_state(state_path, data)
         raise

@@ -1,0 +1,30 @@
+name: Facebook — verificar token (diário, não publica)
+
+# Diagnóstico diário do token da Página do Facebook do SulFlu: tipo, Página
+# certa, validade, expiração, permissões e acesso às bordas de Reels/Stories.
+# Não publica nada e não imprime credenciais. Falha = aviso no Actions.
+
+on:
+  schedule:
+    - cron: "23 12 * * *"   # 09h23 BRT
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      FACEBOOK_GRAPH_VERSION: ${{ vars.FACEBOOK_GRAPH_VERSION || 'v25.0' }}
+      FACEBOOK_EXPECTED_PAGE: ${{ vars.FACEBOOK_EXPECTED_PAGE || 'Previsão Sul Fluminense' }}
+      FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+      FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q "requests>=2.32,<3"
+      - name: Verificar
+        run: python tools/facebook_verificar.py
