@@ -27,6 +27,9 @@ jobs:
   monitorar:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    outputs:
+      video_url: ${{ steps.ig_alerta.outputs.video_url }}
+      dedupe_key: ${{ steps.ig_alerta.outputs.dedupe_key }}
     env:
       TZ: America/Sao_Paulo
       PREVISAO_RJ_HORA_ALVO: '10'
@@ -153,11 +156,14 @@ jobs:
           python -m tools.capa_alerta --consulta saida/alertas/consulta.json --saida saida/alertas/CAPA_ALERTA.jpg
           test -s saida/alertas/CAPA_ALERTA.jpg
       - name: Publicar Reel e Story com recibos independentes
+        id: ig_alerta
         if: steps.consulta.outputs.publicar == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-20-11-2026]')))
         env:
           GH_TOKEN: ${{ github.token }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          FACEBOOK_PUBLISH_ENABLED: ${{ vars.FACEBOOK_PUBLISH_ENABLED }}
+          FACEBOOK_ALERTAS_ENABLED: ${{ vars.FACEBOOK_ALERTAS_ENABLED || 'true' }}
         run: |
           dia=$(TZ=America/Sao_Paulo date +%F)
           ref="tags/alerta-diario-${dia}"
@@ -178,8 +184,15 @@ jobs:
           else
             gh release upload "$tag" saida/alertas/CAPA_ALERTA.jpg --clobber
           fi
+          # Para o job `facebook` (mesmo MP4). Gravado ANTES do Instagram: se ele
+          # falhar, o Facebook ainda publica; falha no Facebook não afeta o Instagram.
+          echo "video_url=https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/ALERTA.mp4" >> "$GITHUB_OUTPUT"
+          echo "dedupe_key=alerta-diario-$dia" >> "$GITHUB_OUTPUT"
           python -m tools.publicar_alerta_14h --consulta saida/alertas/consulta.json --video "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/ALERTA.mp4" --legenda saida/alertas/LEGENDA.txt --capa "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/CAPA_ALERTA.jpg"
-          gh release delete "$tag" --cleanup-tag --yes
+          # Com o Facebook ligado, quem apaga o Release é o job `facebook`.
+          if [ "$FACEBOOK_PUBLISH_ENABLED" != "true" ] || [ "$FACEBOOK_ALERTAS_ENABLED" != "true" ]; then
+            gh release delete "$tag" --cleanup-tag --yes
+          fi
       - name: Preservar recibos inclusive em falha parcial
         if: always() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-20-11-2026]')))
         run: |
@@ -200,3 +213,74 @@ jobs:
             data/alertas_14h_publicados.json
           if-no-files-found: warn
           retention-days: 3
+
+  # ------------------------------------------------------------ Facebook
+  # Job SEPARADO: falha aqui não desfaz nem repete o alerta do Instagram.
+  # Só publica alerta já aprovado pelas travas acima (fonte oficial). Mesmo MP4.
+  # Desligar só os alertas: variable FACEBOOK_ALERTAS_ENABLED=false.
+  facebook:
+    needs: monitorar
+    if: ${{ always() && vars.FACEBOOK_PUBLISH_ENABLED == 'true' && vars.FACEBOOK_ALERTAS_ENABLED != 'false' && needs.monitorar.outputs.video_url != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: sulflu-facebook
+      cancel-in-progress: false
+    env:
+      TZ: America/Sao_Paulo
+      FACEBOOK_PUBLISH_ENABLED: ${{ vars.FACEBOOK_PUBLISH_ENABLED }}
+      FACEBOOK_REELS_ENABLED: ${{ vars.FACEBOOK_REELS_ENABLED || 'true' }}
+      FACEBOOK_STORIES_ENABLED: ${{ vars.FACEBOOK_STORIES_ENABLED || 'false' }}
+      FACEBOOK_GRAPH_VERSION: ${{ vars.FACEBOOK_GRAPH_VERSION || 'v25.0' }}
+      FACEBOOK_EXPECTED_PAGE: ${{ vars.FACEBOOK_EXPECTED_PAGE || 'Previsão Sul Fluminense' }}
+      FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+      FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q "requests>=2.32,<3"
+      - uses: actions/download-artifact@v4
+        with:
+          name: alerta-14h-${{ github.run_id }}
+          path: artefato/
+      - name: Conferir legenda do alerta
+        run: test -s artefato/saida/alertas/LEGENDA.txt || { echo "::error::LEGENDA.txt do alerta ausente; Facebook não publica sem a legenda aprovada"; exit 1; }
+      - name: Reel do alerta no Facebook
+        id: reel_fb
+        continue-on-error: true
+        run: |
+          python src/facebook_publicar.py --kind reel \
+            --video-url "${{ needs.monitorar.outputs.video_url }}" \
+            --caption-file artefato/saida/alertas/LEGENDA.txt --local-file artefato/saida/alertas/ALERTA.mp4 \
+            --dedupe-key "${{ needs.monitorar.outputs.dedupe_key }}"
+      - name: Story do alerta no Facebook
+        continue-on-error: true
+        run: |
+          python src/facebook_publicar.py --kind story \
+            --video-url "${{ needs.monitorar.outputs.video_url }}" \
+            --caption-file artefato/saida/alertas/LEGENDA.txt --local-file artefato/saida/alertas/ALERTA.mp4 \
+            --dedupe-key "${{ needs.monitorar.outputs.dedupe_key }}"
+      - name: Persistir o estado do Facebook
+        if: always()
+        run: |
+          set -euo pipefail
+          test -f data/facebook_publicacoes.json || exit 0
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/facebook_publicacoes.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Facebook: estado do alerta ${{ github.run_id }} [skip ci]"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+      - name: Apagar o Release depois do Facebook
+        if: ${{ always() && steps.reel_fb.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: ${{ needs.monitorar.outputs.video_url }}
+        run: |
+          tag=$(basename "$(dirname "$URL")")
+          gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes || true
+      - name: Resultado
+        if: always()
+        run: |
+          test "${{ steps.reel_fb.outcome }}" != "failure" || { echo "::error::Alerta no Facebook falhou (Instagram não foi afetado). Reenvio: facebook_reenviar.yml"; exit 1; }
