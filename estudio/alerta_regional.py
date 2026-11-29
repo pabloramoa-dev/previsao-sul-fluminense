@@ -66,7 +66,7 @@ def preparar_boletim(rel, personagem, destino):
     oficiais = rel.get('avisos_oficiais_correspondentes', [])
     if oficiais:
         linhas += ['', 'Avisos oficiais válidos para os eventos citados:']
-        linhas += [f"INMET: {a['evento']} — válido até {a['fim']}. {a['url']}" for a in oficiais[:2]]
+        linhas += [f"INMET: {a['evento']} — municípios: {', '.join(a['cidades'])} — válido até {a['fim']}. {a['url']}" for a in oficiais[:2]]
     linhas += ['', f"Consulta: {rel['emitido_em']}",
                'Fontes: modelos DWD ICON e NOAA GFS via Open-Meteo.',
                'Consulta complementar: INMET e CEMADEN-RJ/Defesa Civil.',
@@ -85,6 +85,7 @@ def preparar_ciclone_oficial(rel, destino):
     inicio = datetime.fromisoformat(aviso['inicio'])
     fim = datetime.fromisoformat(aviso['fim'])
     locais = ', '.join(aviso['cidades'][:5])
+    lista_completa = ', '.join(aviso['cidades'])
     abertura = (f"Atenção, Sul Fluminense! O INMET emitiu aviso de "
                 f"{aviso['evento'].lower()} para municípios da região.")
     detalhe = (f"O aviso inclui {locais}, com validade de "
@@ -96,7 +97,7 @@ def preparar_ciclone_oficial(rel, destino):
     def b(tipo, fala, **dados):
         return {'tipo':tipo, 'fala':fala, 'legenda':fala, 'dados':dados}
     batidas = [b('frase',abertura),
-               b('alerta',detalhe,titulo='AVISO OFICIAL DE CICLONE',detalhe='SUL FLUMINENSE'),
+               b('alerta',detalhe,titulo='AVISO OFICIAL DE CICLONE',detalhe=locais),
                b('frase',cautela),b('cta',fecho,chamada='COMPARTILHE')]
     destino = Path(destino)
     destino.mkdir(parents=True,exist_ok=True)
@@ -105,6 +106,7 @@ def preparar_ciclone_oficial(rel, destino):
                + f"\\n\\nFonte: {aviso['url']} | Emitido: {aviso['emitido_em']}"
                + '\\nPrevisão de risco, não confirmação de impacto em cada cidade.'
                + '\\n@previsaosulflu #AlertaMeteorologico')
+    legenda += '\n\nMunicípios sob aviso: ' + lista_completa
     (destino/'LEGENDA.txt').write_text(legenda,encoding='utf-8')
     bloco = {'date':rel['data'],'locations':[]}
     return {'forecast':{'today':bloco,'tomorrow':bloco}}, [], batidas
@@ -122,12 +124,13 @@ def preparar_aviso_oficial(rel, destino):
     if not rel.get('oficiais', {}).get('completa'):
         raise ValueError('Fontes oficiais incompletas')
     hora = fim.strftime('%Hh%M')
-    foco = ['Volta Redonda', 'Barra Mansa', 'Resende']
-    nomes = [n for n in foco if n in aviso['cidades']]
-    if len(nomes) < 3:
-        raise ValueError('Cobertura regional do aviso insuficiente')
+    nomes = aviso['cidades']
+    if not nomes:
+        raise ValueError('Aviso sem municípios confirmados')
+    if aviso.get('severidade') != 'Moderate':
+        raise ValueError('Roteiro amarelo não corresponde à severidade oficial')
     abertura = (f"Atenção, Sul Fluminense! O INMET mantém alerta amarelo de tempestade "
-                f"válido hoje até as {hora}. O aviso inclui {', '.join(nomes)} e outros municípios.")
+                f"válido hoje até as {hora}. O aviso inclui {', '.join(nomes[:4])}.")
     detalhe = ("Segundo o INMET, existe possibilidade de chuva entre 20 e 30 milímetros por hora, "
                "ventos de 40 a 60 quilômetros por hora e queda de granizo.")
     cautela = ("O nível amarelo indica perigo potencial. Não significa temporal certo em toda a região. "
@@ -159,7 +162,7 @@ def preparar_aviso_oficial(rel, destino):
                "@previsaosulflu #AlertaDeTempestade #SulFluminense")
     # Apenas os municípios COBERTOS pelo aviso oficial, e como histórico.
     historicos = [f"{nome}: {resumo(nome, grupos=2, locais_por_grupo=3)}."
-                  for nome in nomes if resumo(nome)]
+                  for nome in nomes[:4] if resumo(nome)]
     if historicos:
         legenda += ("\n\nPONTOS HISTORICAMENTE AFETADOS OU SUSCETÍVEIS A ALAGAMENTOS:\n"
                     + "\n".join(historicos)
