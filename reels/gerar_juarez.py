@@ -39,7 +39,7 @@ Isso aumenta a duração em relação à edição antiga de três cidades.
 
 VOZ
 ---
-Desde 23/09/2026 é a MESMA voz do Bira do Tempo, do @previsaorj: Kokoro
+Desde 23/09/2026 é a MESMA voz do Bira, do @previsaorj: Kokoro
 `pm_alex`, speed 1.04, sem pitch, 0,22 s entre batidas e a cadeia de áudio do
 Bira (`FILTRO_BIRA` abaixo, copiado de src/previsao_rj/render/characters/
 pipeline.py do previsao-rj). Antes era `pm_santa` a 1.05 com o FILTRO_LOCUTOR.
@@ -78,7 +78,7 @@ N_RESUMO_JUAREZ = 5
 # não aborta, porque um dia com nome de cidade comprido não é um bug.
 DUR_MIN, DUR_MAX = 23.0, 36.0
 
-# A voz do Bira do Tempo (@previsaorj), preset por preset.
+# A voz do Bira (@previsaorj), preset por preset.
 VOZ_BIRA = "pm_alex"
 SPEED_BIRA = 1.04
 FILTRO_BIRA = ("highpass=f=80,"
