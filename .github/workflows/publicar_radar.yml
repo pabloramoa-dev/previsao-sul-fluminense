@@ -45,11 +45,13 @@ jobs:
       # publica só se o radar mandou publicar (modo=publicacao) E este canal liberou (RADAR_PUBLICAR não é false)
       PUBLICAR: ${{ (github.event_name == 'repository_dispatch' && github.event.client_payload.publicar == 'sim' && vars.RADAR_PUBLICAR != 'false') || (github.event_name == 'workflow_dispatch' && inputs.publicar) }}
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - name: Publicador do radar (previsao-modelo, público)
         run: git clone -q --depth 1 https://github.com/pabloramoa-dev/previsao-modelo.git /tmp/modelo
       - name: Publicar
+        id: ig
         env:
           GH_TOKEN: ${{ github.token }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
@@ -66,6 +68,7 @@ jobs:
               id=$(printf '%s' "$VIDEO_URL" | sha256sum | cut -c1-32)
             fi
             versao=$(sha256sum /tmp/LEGENDA.txt | cut -c1-24)
+            echo "fb_key=radar-$id-$versao" >> "$GITHUB_OUTPUT"
             ref="tags/radar-publicado-$id-$versao"
             if gh api "repos/$GITHUB_REPOSITORY/git/ref/$ref" --silent 2>/dev/null; then
               echo "Edição já publicada: $id ($versao)" >> "$GITHUB_STEP_SUMMARY"
@@ -80,3 +83,35 @@ jobs:
             # Só registra após o publicador confirmar a mídia na Meta.
             gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/$ref" -f "sha=$GITHUB_SHA" --silent
           fi
+      # ---------------------------------------------------------- Facebook
+      # Mesmo MP4 do Release do previsao-modelo. Roda mesmo se o Instagram
+      # falhar ou já tiver publicado; falha aqui não afeta o Instagram.
+      - name: Edição do radar no Facebook
+        id: fb
+        if: ${{ always() && env.PUBLICAR == 'true' && steps.ig.outputs.fb_key != '' && vars.FACEBOOK_PUBLISH_ENABLED == 'true' && vars.FACEBOOK_ALERTAS_ENABLED != 'false' }}
+        continue-on-error: true
+        env:
+          FACEBOOK_PUBLISH_ENABLED: ${{ vars.FACEBOOK_PUBLISH_ENABLED }}
+          FACEBOOK_REELS_ENABLED: ${{ vars.FACEBOOK_REELS_ENABLED || 'true' }}
+          FACEBOOK_STORIES_ENABLED: ${{ vars.FACEBOOK_STORIES_ENABLED || 'false' }}
+          FACEBOOK_GRAPH_VERSION: ${{ vars.FACEBOOK_GRAPH_VERSION || 'v25.0' }}
+          FACEBOOK_EXPECTED_PAGE: ${{ vars.FACEBOOK_EXPECTED_PAGE || 'Previsão Sul Fluminense' }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
+          KEY: ${{ steps.ig.outputs.fb_key }}
+        run: |
+          pip install -q "requests>=2.32,<3"
+          python src/facebook_publicar.py --kind reel --video-url "$VIDEO_URL" --caption-file /tmp/LEGENDA.txt --dedupe-key "$KEY"
+          python src/facebook_publicar.py --kind story --video-url "$VIDEO_URL" --caption-file /tmp/LEGENDA.txt --dedupe-key "$KEY" || echo "::warning::Story do radar no Facebook falhou"
+      - name: Persistir o estado do Facebook
+        if: ${{ always() && steps.fb.outcome != 'skipped' }}
+        run: |
+          set -euo pipefail
+          test -f data/facebook_publicacoes.json || exit 0
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/facebook_publicacoes.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Facebook: estado do radar ${{ github.run_id }} [skip ci]"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          test "${{ steps.fb.outcome }}" != "failure" || echo "::error::Radar no Facebook falhou (Instagram não foi afetado)"
