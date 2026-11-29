@@ -9,8 +9,17 @@ on:
   workflow_dispatch:
     inputs:
       video_url:
-        description: "URL do REEL.mp4 no Release (resumo da execução original)"
-        required: true
+        description: "URL do REEL.mp4 no Release (resumo da execução original). Vazio = usar o artefato abaixo"
+        required: false
+        default: ""
+      artefato_run_id:
+        description: "Opcional: ID da execução do Bira/Bia cujo artefato (REEL.mp4) será usado"
+        required: false
+        default: ""
+      artefato:
+        description: "Nome do artefato (boletim-bira ou boletim-bia)"
+        required: false
+        default: "boletim-bira"
       dedupe_key:
         description: "dedupe_key da execução original"
         required: true
@@ -54,10 +63,26 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q "requests>=2.32,<3"
+      - name: Baixar MP4 do artefato
+        if: inputs.video_url == '' && inputs.artefato_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artefato }}
+          run-id: ${{ inputs.artefato_run_id }}
+          github-token: ${{ github.token }}
+          path: artefato/
+      - name: Hospedar o MP4 num Release temporário
+        if: inputs.video_url == '' && inputs.artefato_run_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="facebook-teste-$GITHUB_RUN_ID"
+          gh release create "$tag" artefato/REEL.mp4 --title "$tag" --notes "Vídeo temporário para teste do Facebook (apagado no fim)"
+          echo "VIDEO_URL_ARTEFATO=https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/REEL.mp4" >> "$GITHUB_ENV"
       - name: Legenda
         env:
           LEGENDA: ${{ inputs.legenda }}
-          VIDEO_URL: ${{ inputs.video_url }}
+          VIDEO_URL: ${{ inputs.video_url || env.VIDEO_URL_ARTEFATO }}
         run: |
           mkdir -p output
           if [ -n "$LEGENDA" ]; then printf '%s' "$LEGENDA" > output/LEGENDA.txt; else
@@ -66,7 +91,7 @@ jobs:
       - name: Verificar sem publicar
         if: inputs.somente_verificar
         env:
-          VIDEO_URL: ${{ inputs.video_url }}
+          VIDEO_URL: ${{ inputs.video_url || env.VIDEO_URL_ARTEFATO }}
           KEY: ${{ inputs.dedupe_key }}
         run: |
           python tools/facebook_verificar.py
@@ -77,12 +102,14 @@ jobs:
       - name: Publicar
         if: ${{ !inputs.somente_verificar }}
         env:
-          VIDEO_URL: ${{ inputs.video_url }}
+          VIDEO_URL: ${{ inputs.video_url || env.VIDEO_URL_ARTEFATO }}
           KEY: ${{ inputs.dedupe_key }}
           TIPO: ${{ inputs.tipo }}
         run: |
+          test -n "$VIDEO_URL" || { echo "::error::informe video_url ou artefato_run_id"; exit 1; }
+          local_file=""; test -f artefato/REEL.mp4 && local_file="--local-file artefato/REEL.mp4"
           python src/facebook_publicar.py --kind "$TIPO" \
-            --video-url "$VIDEO_URL" --caption-file output/LEGENDA.txt --dedupe-key "$KEY"
+            --video-url "$VIDEO_URL" --caption-file output/LEGENDA.txt --dedupe-key "$KEY" $local_file
       - name: Persistir o estado do Facebook
         if: ${{ always() && !inputs.somente_verificar }}
         run: |
@@ -94,3 +121,8 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Facebook: reenvio ${{ github.run_id }}"
           for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+      - name: Apagar o Release temporário do teste
+        if: always() && inputs.video_url == '' && inputs.artefato_run_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release delete "facebook-teste-$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes || true
