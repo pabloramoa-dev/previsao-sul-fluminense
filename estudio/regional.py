@@ -153,7 +153,7 @@ def preparar_boletim(dia, personagem, destino):
     for cidade in cidades:
         cidade["bairro"] = bairro_do_dia(cidade["nome"], data_publicacao, personagem)
     quando = "hoje" if manha else "amanhã"
-    nome = "Bira do Tempo" if manha else "Bia"
+    nome = "Bira" if manha else "Bia"
     destaque = cidades[0]
     temperatura = round(destaque["max"])
     bairro = destaque.get("bairro")
