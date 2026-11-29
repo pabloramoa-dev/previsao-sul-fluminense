@@ -98,7 +98,7 @@ class Alertas(unittest.TestCase):
     def test_alerta_oficial_identifica_historico_sem_afirmar_transbordo(self):
         rel = dict(data='2026-11-20', publicar=True, modo='aviso_oficial_inmet',
                    oficiais={'completa': True},
-                   aviso_oficial={'fonte': 'INMET', 'evento': 'Tempestade',
+                   aviso_oficial={'fonte': 'INMET', 'evento': 'Tempestade', 'severidade': 'Moderate',
                      'fim': '2026-11-20T23:00:00-03:00',
                      'emitido_em': '2026-11-20T14:00:00-03:00',
                      'url': 'https://avisos.inmet.gov.br/',
