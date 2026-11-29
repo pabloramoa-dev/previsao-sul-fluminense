@@ -325,7 +325,7 @@ publicam_reel = sorted(f for f in os.listdir(WF)
                        and crons_ativos(f))
 checar("Bira e Bia têm um turno cada", sorted(f for f in os.listdir(WF) if f.endswith(".yml") and crons_ativos(f) and "uses: ./.github/workflows/boletim-regional.yml" in open(os.path.join(WF, f), encoding="utf-8").read()), ["card_amanha.yml", "juarez.yml"])
 
-print("voz do Juarez = voz do Bira do Tempo (@previsaorj), desde 23/09/2026:")
+print("voz do Juarez = voz do Bira (@previsaorj), desde 23/09/2026:")
 checar("voz", J.VOZ_BIRA, "pm_alex")
 checar("velocidade", J.SPEED_BIRA, 1.04)
 checar("gap", J.GAP_ENTRE_BATIDAS, 0.22)
