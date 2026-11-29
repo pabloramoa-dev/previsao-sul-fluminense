@@ -33,9 +33,20 @@ def main() -> int:
         cli = fb.Client(cfg)
         page = cli.verify_destination()
     except fb.FacebookError as exc:
-        print("PROBLEMA:", fb._redact(str(exc)))
+        # Diagnóstico sem credenciais: só o tipo do token e o ID/nome do dono.
+        dono = ""
+        try:
+            c = fb.Client(fb.Config())
+            me = c.get("me", fields="id,name")
+            d = c.get("debug_token", input_token=c.cfg.token).get("data", {})
+            dono = (f" | token tipo={d.get('type')}, dono={me.get('name')!r} (id {me.get('id')}),"
+                    f" esperado id {c.cfg.page_id}")
+        except Exception:  # noqa: BLE001
+            pass
+        msg = fb._redact(str(exc)) + dono
+        print("PROBLEMA:", msg)
         with resumo.open("a", encoding="utf-8") as s:
-            s.write(f"### Facebook\n**Problema:** {fb._redact(str(exc))}\n")
+            s.write(f"### Facebook\n**Problema:** {msg}\n")
         return 1
 
     dbg = cli.get("debug_token", input_token=cfg.token).get("data", {})
