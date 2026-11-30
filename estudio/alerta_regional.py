@@ -211,7 +211,7 @@ def preparar_avisos_regionais(rel, destino):
         return dict(tipo=tipo, fala=fala, legenda=fala, dados=dados)
     def data_fala(t):
         d = datetime.fromisoformat(t)
-        return f"dia {d.day} do {d.month}, às {d.hour} horas" + (f" e {d.minute} minutos" if d.minute else "")
+        return f"dia {d.day} do {d.month}"
     def nivel(a):
         n = a.get('severidade')
         if a['fonte'] == 'INMET':
@@ -221,14 +221,13 @@ def preparar_avisos_regionais(rel, destino):
     abertura = 'Atenção, Sul Fluminense! Novos avisos oficiais de risco meteorológico ou hidrológico. Confira os municípios afetados.'
     batidas = [b('frase', abertura)]
     linhas = ['PLANTÃO OFICIAL — SUL FLUMINENSE', '']
-    for a in avisos:
-        nomes = ', '.join(a['cidades'])
+    for a in sorted(avisos, key=lambda a: -{'Extreme':3,'Severe':2,'Moderate':1}.get(a.get('severidade'),0)):
+        cidades = list(dict.fromkeys(a['cidades']))
+        nomes = ', '.join(cidades) if len(cidades)<=10 else f'{len(cidades)} municípios'
         periodo = f"de {data_fala(a['inicio'])} até {data_fala(a['fim'])}"
         fala = f"{a['fonte']}: {a['evento']}, nível {nivel(a)}. {nomes}. Válido {periodo}."
         batidas.append(b('alerta', fala, titulo=a['evento'].upper(), detalhe=nomes))
         linhas += [fala, f"Fonte: {a['url']}"]
-        if a.get('descricao'):
-            linhas.append(' '.join(a['descricao'].split())[:180])
     fecho = 'Não atravesse ruas alagadas. Acompanhe as orientações da Defesa Civil. Em emergência, ligue 199 ou 193.'
     batidas += [b('frase', fecho), b('cta','Compartilhe com quem está na região.',chamada='COMPARTILHE')]
     linhas += ['', fecho, 'Aviso de risco não significa ocorrência confirmada em todos os locais.', '@previsaosulflu']
