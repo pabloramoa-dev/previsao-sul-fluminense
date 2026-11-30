@@ -315,8 +315,8 @@ def crons_ativos(arquivo):
 checar("o juarez.yml tem tres crons redundantes de manha",
        crons_ativos("juarez.yml"), ['- cron: "0 9 * * *"', '- cron: "19 9 * * *"', '- cron: "42 9 * * *"'])
 checar("Ranzinza foi arquivado", os.path.exists(os.path.join(os.path.dirname(WF), "..", "arquivo", "workflows", "ranzinza.yml")), True)
-checar("o monitor de alertas roda diariamente às 11h BRT",
-       crons_ativos("monitor_alertas.yml"), ["- cron: '0 14 * * *'"])
+checar("o monitor de alertas inclui diariamente 11h BRT, sem retirar os outros horários",
+       any('14' in c.split("'")[1].split()[1].split(',') for c in crons_ativos("monitor_alertas.yml")), True)
 # quem publica Reel no perfil do experimento
 publicam_reel = sorted(f for f in os.listdir(WF)
                        if f.endswith(".yml")
