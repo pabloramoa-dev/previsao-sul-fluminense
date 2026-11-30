@@ -99,13 +99,17 @@ jobs:
           # Motor RJ fixado por SHA: aplicar o limite também neste checkout antigo.
           ticker_antigo = '  tl.fromTo(trilho, {{ x: 0 }}, {{ x: -trilho.scrollWidth / 2, duration: D.dur, ease: "none" }}, 0);'
           ticker_legivel = '\n'.join([
-              '  var tickerMaxPxPorSegundo = 80;',
-              '  var tickerDistancia = Math.min(trilho.scrollWidth / 2, tickerMaxPxPorSegundo * D.dur);',
-              '  tl.fromTo(trilho, {{ x: 0 }}, {{ x: -tickerDistancia, duration: D.dur, ease: "none" }}, 0);',
+              '  var tickerMaxPxPorSegundo = 45;',
+              '  var tickerPausa = Math.min(2, D.dur / 2);',
+              '  var tickerTempo = Math.max(0, D.dur - tickerPausa);',
+              '  var tickerDistancia = Math.min(trilho.scrollWidth / 2, tickerMaxPxPorSegundo * tickerTempo);',
+              '  if (tickerTempo > 0 && tickerDistancia > 0) {{',
+              '    tl.fromTo(trilho, {{ x: 0 }}, {{ x: -tickerDistancia, duration: tickerTempo, ease: "none" }}, tickerPausa);',
+              '  }}',
           ])
           if ticker_antigo in s:
               s = s.replace(ticker_antigo, ticker_legivel, 1)
-          elif 'var tickerMaxPxPorSegundo = 80;' not in s:
+          elif ticker_legivel not in s:
               raise RuntimeError('Animação do ticker mudou; revisar limite de leitura')
           s = s.replace('quando = "AMANHÃ" if p["formato"] == "amanha_no_rio" else "HOJE"', 'quando = "HOJE"')
           trecho = 'def cena_alerta(p, cena, bat):\n    b = bat[cena["batidas"][0]]\n    d = b["dados"]\n'
