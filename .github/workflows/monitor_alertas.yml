@@ -81,6 +81,7 @@ jobs:
           python ../estudio/aplicar_pronuncia_horas.py
           cp ../estudio/alerta_regional.py hyperframes/regional.py
           cp ../padrao_alertas.py padrao_alertas.py
+          python -c "from padrao_alertas import icone_tempo, tema_visual; assert '<svg' in icone_tempo('chuva', 92); assert tema_visual({'dados': {'titulo': 'Granizo'}}) == 'granizo'"
           # Unir os pacotes src do motor e do canal sem ocultar previsao_rj.
           printf 'from pkgutil import extend_path\n__path__ = extend_path(__path__, __name__)\n' > src/__init__.py
           python -c "import src.previsao_rj; import src.clima"
@@ -109,7 +110,7 @@ jobs:
           s = s.replace('quando = "AMANHÃ" if p["formato"] == "amanha_no_rio" else "HOJE"', 'quando = "HOJE"')
           trecho = 'def cena_alerta(p, cena, bat):\n    b = bat[cena["batidas"][0]]\n    d = b["dados"]\n'
           painel = '''    if d.get("fonte_painel"):
-                  from padrao_alertas import painel_html, icone_inundacao
+                  from padrao_alertas import painel_html, icone_inundacao, icone_tempo, tema_visual
                   tema_painel=d.get("tema") or tema_visual(b)
                   ico=icone_inundacao() if tema_painel=="inundacao" else icone_tempo(tema_painel,92) if tema_painel!="tempo" else ""
                   return _scene(cena,p,RED,painel_html(d,ico))
