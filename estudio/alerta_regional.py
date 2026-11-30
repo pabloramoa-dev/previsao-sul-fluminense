@@ -8,6 +8,8 @@ NOMES = {'temporal': 'risco de temporal', 'chuva': 'chuva intensa',
          'granizo': 'possibilidade de granizo', 'vento': 'ventos fortes', 'ciclone': 'aviso de ciclone'}
 
 def preparar_boletim(rel, personagem, destino):
+    if rel.get('modo') == 'aviso_oficial_defesa_civil':
+        return preparar_defesa_civil(rel, destino)
     if rel.get('modo') == 'aviso_oficial_inmet':
         return preparar_aviso_oficial(rel, destino)
     if not rel.get('publicar') or not rel.get('eventos'):
@@ -171,3 +173,29 @@ def preparar_aviso_oficial(rel, destino):
     (destino/'LEGENDA.txt').write_text(legenda, encoding='utf-8')
     bloco = {'date': rel['data'], 'locations': []}
     return {'forecast': {'today': bloco, 'tomorrow': bloco}}, [], batidas
+
+def preparar_defesa_civil(rel, destino):
+    aviso = rel['aviso_oficial']
+    if not rel.get('publicar') or aviso.get('fonte') != 'Defesa Civil' or not aviso.get('cidades'):
+        raise ValueError('Aviso oficial da Defesa Civil inválido')
+    inicio, fim = (datetime.fromisoformat(aviso[k]) for k in ('inicio','fim'))
+    nomes = aviso['cidades']
+    nivel = {'Minor':'baixo','Moderate':'moderado','Severe':'severo','Extreme':'extremo'}.get(aviso.get('severidade'),'oficial')
+    evento = aviso['evento']
+    locais = ', '.join(nomes[:5])
+    periodo = f"de {inicio:%d/%m às %H:%M} até {fim:%d/%m às %H:%M}"
+    abertura = f"Atenção, {locais}! A Defesa Civil emitiu aviso de {evento.lower()}, nível {nivel}."
+    detalhe = f"O aviso vale {periodo}. Não significa ocorrência confirmada."
+    cautela = (aviso.get('instrucoes') or "Acompanhe as orientações da Defesa Civil.")[:350]
+    fecho = "Em emergência, ligue 199 ou 193. Compartilhe com quem mora na região."
+    def b(tipo, fala, **dados):
+        return {'tipo':tipo,'fala':fala,'legenda':fala,'dados':dados}
+    batidas = [b('frase',abertura), b('alerta',detalhe,titulo='AVISO DEFESA CIVIL',detalhe=locais),
+               b('frase',cautela), b('cta',fecho,chamada='COMPARTILHE')]
+    destino = Path(destino)
+    destino.mkdir(parents=True,exist_ok=True)
+    legenda = f"AVISO OFICIAL DEFESA CIVIL — {evento} | {nivel}. Validade {periodo}. Municípios: " + ', '.join(nomes)
+    legenda += "\n\n" + cautela + "\nFonte: " + aviso['url'] + "\nEmergências: 199 e 193. @previsaosulflu"
+    (destino/'LEGENDA.txt').write_text(legenda,encoding='utf-8')
+    bloco = {'date':rel['data'],'locations':[]}
+    return {'forecast':{'today':bloco,'tomorrow':bloco}}, [], batidas
