@@ -11,6 +11,18 @@
     "video_id": "1434512238865659",
     "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/alerta-sulflu-14h-46309898733/ALERTA.mp4"
   },
+  "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|reel|boletim-bira-2026-11-30": {
+    "attempts": 1,
+    "caption_sha": "d348ee45628b2e63",
+    "finish_sent": true,
+    "page": "Previsão Sul Fluminense",
+    "permalink": "/reel/1130666793088888/",
+    "published_at": "2026-11-30T06:01:29-03:00",
+    "status": "published",
+    "updated_at": "2026-11-30T06:01:29-03:00",
+    "video_id": "1130666793088888",
+    "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/boletim-bira-46380091666/REEL.mp4"
+  },
   "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|reel|teste-facebook-2026-11-29": {
     "attempts": 1,
     "caption_sha": "e94f6ff996b864f8",
@@ -35,5 +47,18 @@
     "updated_at": "2026-11-29T18:07:37-03:00",
     "video_id": "1142166491901479",
     "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/alerta-sulflu-14h-46309898733/ALERTA.mp4"
+  },
+  "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|story|boletim-bira-2026-11-30": {
+    "attempts": 1,
+    "caption_sha": "d348ee45628b2e63",
+    "finish_sent": true,
+    "page": "Previsão Sul Fluminense",
+    "permalink": "/122145844041359388/videos/4284189151872721",
+    "post_id": "1553153083321657",
+    "published_at": "2026-11-30T06:01:38-03:00",
+    "status": "published",
+    "updated_at": "2026-11-30T06:01:38-03:00",
+    "video_id": "4284189151872721",
+    "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/boletim-bira-46380091666/REEL.mp4"
   }
 }
