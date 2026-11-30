@@ -47,6 +47,18 @@
     "video_id": "2212129816342018",
     "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/alerta-sulflu-oficial-4b6b673927972ffaf8996d10/ALERTA.mp4"
   },
+  "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|reel|oficial-d9dbb5f952f725cb5b02ed4f": {
+    "attempts": 1,
+    "caption_sha": "bc57d11920f35e02",
+    "finish_sent": true,
+    "page": "Previsão Sul Fluminense",
+    "permalink": "/reel/1462815185294110/",
+    "published_at": "2026-11-30T20:21:30-03:00",
+    "status": "published",
+    "updated_at": "2026-11-30T20:21:30-03:00",
+    "video_id": "1462815185294110",
+    "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/alerta-sulflu-oficial-d9dbb5f952f725cb5b02ed4f/ALERTA.mp4"
+  },
   "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|reel|teste-facebook-2026-11-29": {
     "attempts": 1,
     "caption_sha": "e94f6ff996b864f8",
@@ -110,5 +122,18 @@
     "updated_at": "2026-11-30T11:15:36-03:00",
     "video_id": "1839272267014174",
     "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/alerta-sulflu-oficial-4b6b673927972ffaf8996d10/ALERTA.mp4"
+  },
+  "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|story|oficial-d9dbb5f952f725cb5b02ed4f": {
+    "attempts": 1,
+    "caption_sha": "bc57d11920f35e02",
+    "finish_sent": true,
+    "page": "Previsão Sul Fluminense",
+    "permalink": "/122145844041359388/videos/4424018077909327",
+    "post_id": "1452650526918954",
+    "published_at": "2026-11-30T20:21:47-03:00",
+    "status": "published",
+    "updated_at": "2026-11-30T20:21:47-03:00",
+    "video_id": "4424018077909327",
+    "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/alerta-sulflu-oficial-d9dbb5f952f725cb5b02ed4f/ALERTA.mp4"
   }
 }
