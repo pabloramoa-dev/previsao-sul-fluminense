@@ -669,5 +669,30 @@
     "estrategia": "rodizio_10_municipios_gancho_numero_cta_contextual",
     "media_id": "18082374815761739",
     "publicado_em_utc": "2026-11-30T09:00:36.665345+00:00"
+  },
+  {
+    "formato": "amanha_sulflu_20_25",
+    "gancho": "Barra do Piraí: previsão de 17,8 milímetros de chuva amanhã.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Barra do Piraí: previsão de 17,8 milímetros de chuva amanhã.",
+      "tema": "chuva",
+      "turno": "noite"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Piraí",
+    "bairro_destaque": "Centro",
+    "cidade_maior_chuva": "Barra do Piraí",
+    "bairro_maior_chuva": "Ponte Preta",
+    "maior_chuva_mm": 17.8,
+    "temperatura_destaque": 28,
+    "dia_previsao": "2026-12-01",
+    "quando": "amanhã",
+    "cta": "Manda pra quem vai sair amanhã.",
+    "horario_brt": "18:00",
+    "estrategia": "rodizio_10_municipios_gancho_numero_cta_contextual",
+    "media_id": "17908269540604047",
+    "publicado_em_utc": "2026-11-30T21:00:44.329518+00:00"
   }
 ]
