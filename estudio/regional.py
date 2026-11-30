@@ -283,6 +283,9 @@ def preparar_boletim(dia, personagem, destino):
     ficha = {
         "formato": "manha_sulflu_20_25" if manha else "amanha_sulflu_20_25",
         "gancho": abertura,
+        "retencao": {"versao": "gancho_factual_v2", "gancho": abertura,
+                     "tema": "chuva" if fortes else info["tema"],
+                     "turno": "manha" if manha else "noite"},
         "alerta_chuva_24h": bool(fortes),
         "localidades_alerta": [c["nome"] for c in fortes],
         "cidade_destaque": destaque["nome"],
