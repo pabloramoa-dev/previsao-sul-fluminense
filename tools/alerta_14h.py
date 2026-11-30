@@ -1,4 +1,4 @@
-"""Plantão conservador: dois modelos concordantes, próximas 24h, falha fechada."""
+"""Aviso oficial validado basta; previsão sem aviso exige dois modelos e fontes completas."""
 import argparse
 import hashlib
 import json
@@ -172,6 +172,21 @@ def main():
     if os.environ.get('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
             f.write(f"publicar={str(rel['publicar']).lower()}\n")
-    print(json.dumps({'publicar': rel['publicar'], 'eventos': len(rel['eventos'])}))
+    fontes = rel['oficiais']['fontes']
+    indisponiveis = [nome for nome, fonte in fontes.items() if fonte.get('status') != 'ok']
+    oficial = rel.get('modo') == 'aviso_oficial_regional'
+    motivo = ('aviso_oficial_validado' if oficial else 'risco_corroborado_por_dois_modelos') if rel['publicar'] else (
+        'sem_aviso_oficial_novo' if oficial else
+        'consulta_oficial_incompleta' if indisponiveis else 'sem_risco_corroborado')
+    print(json.dumps({
+        'publicar': rel['publicar'], 'eventos': len(rel['eventos']),
+        'modo': rel.get('modo'), 'motivo': motivo,
+        'cidades_consultadas': rel['cidades_consultadas'],
+        'modelos_consultados': rel.get('modelos', []),
+        'fontes': {nome: {'status': fonte.get('status'), 'erro': fonte.get('erro')}
+                   for nome, fonte in fontes.items()},
+        'avisos': [{k: a.get(k) for k in ('id', 'fonte', 'tipo', 'cidades', 'inicio', 'fim', 'url')}
+                   for a in rel.get('avisos_oficiais_correspondentes', [])],
+    }, ensure_ascii=False))
 
 if __name__ == '__main__': main()
