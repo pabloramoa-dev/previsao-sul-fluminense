@@ -218,19 +218,17 @@ def agrupar_cenas(batidas):
 
 
 def momento_da_capa(cenas, cortes, dur):
-    """Segundo do vídeo que vira a miniatura da GRADE do perfil.
-
-    No Manim o frame 0 já trazia o selo da cidade. No HyperFrames o frame 0 é
-    só o cenário de chuva, e a grade passou a mostrar quadros vazios (desde
-    01/10/2026). A capa agora é o QUADRO das cidades já montado: pegamos
-    2,2 s depois do início da cena, sem passar do corte seguinte.
-    """
+    """Capa com a manchete factual, já legível desde o início."""
+    if cenas and cenas[0].get("tipo") in ("abertura", "numero", "alerta", "frase"):
+        ini = cenas[0]["ini"]
+        fim = cortes[0] if cortes else dur
+        if fim > ini + 0.2:
+            return round(ini + min(0.55, (fim - ini) * 0.45), 2)
     for j, c in enumerate(cenas):
-        if c["tipo"] != "quadro":
-            continue
-        fim = cortes[j] - 0.15 if j < len(cortes) else dur - 0.2
-        return round(max(c["ini"] + 0.6, min(c["ini"] + 2.2, fim)), 2)
-    return round(min(1.5, dur / 2), 2)   # sem quadro: abertura já montada
+        if c.get("tipo") == "quadro":
+            fim = cortes[j] - 0.15 if j < len(cortes) else dur - 0.2
+            return round(max(c["ini"] + 0.6, min(c["ini"] + 2.2, fim)), 2)
+    return round(min(0.55, dur / 2), 2)
 
 
 def extrair_capa(mp4, capa_s):
