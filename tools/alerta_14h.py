@@ -66,6 +66,15 @@ def verificar(agora=None):
     agora = agora or datetime.now(TZ)
     from tools.avisos_oficiais import coletar, correspondentes
     oficiais = coletar(CIDADES, agora)
+    avisos_dc = oficiais['fontes'].get('defesa_civil', {}).get('dados', [])
+    avisos_dc = [a for a in avisos_dc if a.get('cidades') and datetime.fromisoformat(a['fim']) > agora]
+    if avisos_dc:
+        aviso = sorted(avisos_dc, key=lambda a: (-{'Extreme':3,'Severe':2,'Moderate':1}.get(a.get('severidade'),0), a['inicio']))[0]
+        evento = dict(tipo=aviso['tipo'], local=aviso['cidades'][0], inicio=aviso['inicio'], fim=aviso['fim'], aviso_id=aviso['id'])
+        return dict(emitido_em=agora.isoformat(), data=agora.date().isoformat(),
+                    fonte=aviso['url'], modelos=[], eventos=[evento], publicar=True,
+                    modo='aviso_oficial_defesa_civil', aviso_oficial=aviso,
+                    cidades_consultadas=0, oficiais=oficiais, avisos_oficiais_correspondentes=[aviso])
     respostas = {}
     for modelo in MODELOS:
         respostas[modelo] = _get_json(FORECAST_URL, {
@@ -105,7 +114,7 @@ def validar(relatorio, agora=None):
     emitido = datetime.fromisoformat(relatorio['emitido_em'])
     if not timedelta(0) <= agora-emitido <= timedelta(hours=2):
         raise ValueError('Consulta vencida; publicação bloqueada')
-    if relatorio.get('oficiais') and not relatorio['oficiais']['completa']:
+    if relatorio.get('modo') != 'aviso_oficial_defesa_civil' and relatorio.get('oficiais') and not relatorio['oficiais']['completa']:
         raise ValueError('Consulta oficial incompleta; publicação bloqueada')
     if not relatorio.get('publicar') or not relatorio.get('eventos'):
         raise ValueError('Sem previsão corroborada; publicação bloqueada')
