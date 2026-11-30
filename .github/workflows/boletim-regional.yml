@@ -41,6 +41,27 @@ jobs:
           git apply ../estudio/vozes.patch
           python ../estudio/aplicar_pronuncia_horas.py
           cp ../estudio/regional.py ../estudio/bairros_foco.py hyperframes/
+          # O acabamento pode acelerar o vídeo até 1,4x: 32 px/s vira no máximo 44,8 px/s.
+          python - <<'PY'
+          from pathlib import Path
+          p = Path('hyperframes/compor.py')
+          s = p.read_text(encoding='utf-8')
+          antigo = '  tl.fromTo(trilho, {{ x: 0 }}, {{ x: -trilho.scrollWidth / 2, duration: D.dur, ease: "none" }}, 0);'
+          novo = '\n'.join([
+              '  var tickerMaxPxPorSegundo = 32;',
+              '  var tickerPausa = Math.min(2.8, D.dur / 2);',
+              '  var tickerTempo = Math.max(0, D.dur - tickerPausa);',
+              '  var tickerDistancia = Math.min(trilho.scrollWidth / 2, tickerMaxPxPorSegundo * tickerTempo);',
+              '  if (tickerTempo > 0 && tickerDistancia > 0) {{',
+              '    tl.fromTo(trilho, {{ x: 0 }}, {{ x: -tickerDistancia, duration: tickerTempo, ease: "none" }}, tickerPausa);',
+              '  }}',
+          ])
+          if antigo in s:
+              s = s.replace(antigo, novo, 1)
+          elif novo not in s:
+              raise RuntimeError('Animação do ticker mudou; revisar limite de leitura')
+          p.write_text(s, encoding='utf-8')
+          PY
       - name: Impedir Reel duplicado do mesmo turno
         id: trava_turno
         if: inputs.publicar
