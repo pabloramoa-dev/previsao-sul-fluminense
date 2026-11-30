@@ -1,5 +1,6 @@
 """Plantão conservador: dois modelos concordantes, próximas 24h, falha fechada."""
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -62,19 +63,53 @@ def confirmar(a, b, cidade):
                                     evidencias=[e, f]))
     return confirmados
 
+def chave_aviso(a):
+    material = [a['fonte'], a['id'], a['tipo'], a.get('severidade'),
+                sorted(a['cidades']), a['inicio'], a['fim']]
+    return hashlib.sha256(json.dumps(material, ensure_ascii=False).encode()).hexdigest()[:24]
+
 def verificar(agora=None):
     agora = agora or datetime.now(TZ)
     from tools.avisos_oficiais import coletar, correspondentes
     oficiais = coletar(CIDADES, agora)
-    avisos_dc = oficiais['fontes'].get('defesa_civil', {}).get('dados', [])
-    avisos_dc = [a for a in avisos_dc if a.get('cidades') and datetime.fromisoformat(a['fim']) > agora]
-    if avisos_dc:
-        aviso = sorted(avisos_dc, key=lambda a: (-{'Extreme':3,'Severe':2,'Moderate':1}.get(a.get('severidade'),0), a['inicio']))[0]
-        evento = dict(tipo=aviso['tipo'], local=aviso['cidades'][0], inicio=aviso['inicio'], fim=aviso['fim'], aviso_id=aviso['id'])
+    # CAP oficial válido basta; falhas de outras fontes não anulam o comunicado.
+    avisos = []
+    for fonte in ('defesa_civil', 'inmet'):
+        for a in oficiais['fontes'].get(fonte, {}).get('dados', []):
+            if not a.get('id') or not a.get('cidades') or datetime.fromisoformat(a['fim']) <= agora:
+                continue
+            if datetime.fromisoformat(a['inicio']) > agora + timedelta(hours=24):
+                continue
+            a = dict(a, chave=chave_aviso(a))
+            if not any(v['chave'] == a['chave'] for v in avisos):
+                avisos.append(a)
+    avisos.sort(key=lambda a: (a['fonte'] != 'Defesa Civil',
+        -{'Extreme': 4, 'Severe': 3, 'Moderate': 2, 'Minor': 1}.get(a.get('severidade'), 0), a['inicio'], a['chave']))
+    if avisos or os.getenv('SULFLU_SOMENTE_OFICIAL') == '1':
+        estado_path = Path('data/alertas_14h_publicados.json')
+        estado = json.loads(estado_path.read_text()) if estado_path.exists() else {}
+        ja_publicados = {k for r in estado.values() if isinstance(r, dict) and r.get('REELS') and r.get('STORIES')
+                         for k in r.get('avisos_chaves', [])}
+        novos = [a for a in avisos if a['chave'] not in ja_publicados]
+        # Retomar primeiro um lote parcial exatamente igual, se ainda válido.
+        for r in estado.values():
+            if not isinstance(r, dict) or (r.get('REELS') and r.get('STORIES')):
+                continue
+            pendentes = set(r.get('avisos_chaves', []))
+            if pendentes and pendentes <= {a['chave'] for a in novos}:
+                novos = [a for a in novos if a['chave'] in pendentes]
+                break
+        chaves = sorted(a['chave'] for a in novos)
+        chave = 'oficial-' + hashlib.sha256('|'.join(chaves).encode()).hexdigest()[:24]
+        eventos = [dict(tipo=a['tipo'], local=a['cidades'][0], inicio=a['inicio'],
+                       fim=a['fim'], aviso_id=a['id']) for a in novos]
         return dict(emitido_em=agora.isoformat(), data=agora.date().isoformat(),
-                    fonte=aviso['url'], modelos=[], eventos=[evento], publicar=True,
-                    modo='aviso_oficial_defesa_civil', aviso_oficial=aviso,
-                    cidades_consultadas=0, oficiais=oficiais, avisos_oficiais_correspondentes=[aviso])
+                    fonte=novos[0]['url'] if novos else '', modelos=[], eventos=eventos,
+                    publicar=bool(novos), modo='aviso_oficial_regional',
+                    aviso_oficial=novos[0] if novos else None, avisos_novos=novos,
+                    chave_publicacao=chave, avisos_chaves=chaves,
+                    cidades_consultadas=len(CIDADES), oficiais=oficiais,
+                    avisos_oficiais_correspondentes=novos)
     respostas = {}
     for modelo in MODELOS:
         respostas[modelo] = _get_json(FORECAST_URL, {
@@ -114,11 +149,16 @@ def validar(relatorio, agora=None):
     emitido = datetime.fromisoformat(relatorio['emitido_em'])
     if not timedelta(0) <= agora-emitido <= timedelta(hours=2):
         raise ValueError('Consulta vencida; publicação bloqueada')
-    if relatorio.get('modo') != 'aviso_oficial_defesa_civil' and relatorio.get('oficiais') and not relatorio['oficiais']['completa']:
+    if relatorio.get('modo') not in ('aviso_oficial_defesa_civil', 'aviso_oficial_regional') and relatorio.get('oficiais') and not relatorio['oficiais']['completa']:
         raise ValueError('Consulta oficial incompleta; publicação bloqueada')
     if not relatorio.get('publicar') or not relatorio.get('eventos'):
         raise ValueError('Sem previsão corroborada; publicação bloqueada')
-    if datetime.fromisoformat(relatorio['eventos'][0]['fim']) <= agora:
+    if relatorio.get('modo') == 'aviso_oficial_regional':
+        avisos = relatorio.get('avisos_novos', [])
+        if not avisos or any(a.get('fonte') not in ('Defesa Civil','INMET') or not a.get('cidades')
+                or datetime.fromisoformat(a['fim']) <= agora for a in avisos):
+            raise ValueError('Aviso oficial ausente ou expirado')
+    elif datetime.fromisoformat(relatorio['eventos'][0]['fim']) <= agora:
         raise ValueError('Todos os eventos já passaram')
 
 def main():

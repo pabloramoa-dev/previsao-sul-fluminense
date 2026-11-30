@@ -69,7 +69,7 @@ def ler_cap(conteudo, cidades, agora):
         locais=municipios(params.get('Municipios',''),cidades)
         if not locais: continue
         evento=normalizar(dado('event'))
-        tipo={'TEMPESTADE':'temporal','CHUVAS INTENSAS':'chuva','ACUMULADO DE CHUVA':'chuva','VENDAVAL':'vento','GRANIZO':'granizo', 'CICLONE':'ciclone', 'CICLONE EXTRATROPICAL':'ciclone', 'CICLONE TROPICAL':'ciclone', 'CICLONE SUBTROPICAL':'ciclone'}.get(evento)
+        tipo={'TEMPESTADE':'temporal','CHUVAS INTENSAS':'chuva','CHUVA INTENSA':'chuva','TORNADO':'tornado','INUNDACAO':'inundacao','ENXURRADA':'enxurrada','ALAGAMENTO':'alagamento','ACUMULADO DE CHUVA':'chuva','VENDAVAL':'vento','GRANIZO':'granizo', 'CICLONE':'ciclone', 'CICLONE EXTRATROPICAL':'ciclone', 'CICLONE TROPICAL':'ciclone', 'CICLONE SUBTROPICAL':'ciclone'}.get(evento)
         if not tipo: continue
         link=dado('web')
         if urlparse(link).hostname != 'avisos.inmet.gov.br': continue
@@ -155,7 +155,7 @@ def ler_idap(content, agora, municipios):
             if not locais: continue
             saida.append({"id":"idap:"+f("identifier"),"fonte":"Defesa Civil","url":"https://idap.mdr.gov.br/",
                 "tipo":tipo,"evento":v("event"),"severidade":v("severity"),
-                "cidades":sorted(locais,key=normal),"inicio":inicio.isoformat(),"fim":fim.isoformat(),
+                "cidades":sorted(locais,key=normalizar),"inicio":inicio.isoformat(),"fim":fim.isoformat(),
                 "emitido_em":sent.isoformat(),"descricao":v("description"),"instrucoes":v("instruction")})
     return saida
 

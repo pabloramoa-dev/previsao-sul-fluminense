@@ -32,6 +32,15 @@ def detalhes(rel):
     """Não transformar previsão em aviso oficial nem inventar cidade/horário."""
     if not rel.get("publicar"):
         raise ValueError("Sem alerta confirmado para criar capa")
+    if rel.get("modo") == "aviso_oficial_regional":
+        avisos = rel.get("avisos_novos") or []
+        if not avisos or any(a.get("fonte") not in ("Defesa Civil", "INMET") or not a.get("cidades") for a in avisos):
+            raise ValueError("Aviso oficial inválido")
+        a = avisos[0]
+        titulo = {"chuva":"CHUVA INTENSA", "temporal":"TEMPORAL", "inundacao":"INUNDAÇÃO",
+                  "alagamento":"ALAGAMENTO", "enxurrada":"ENXURRADA", "deslizamento":"DESLIZAMENTO",
+                  "tornado":"TORNADO", "vento":"VENTOS FORTES", "granizo":"GRANIZO", "ciclone":"CICLONE"}.get(a["tipo"], "RISCO OFICIAL")
+        return "ALERTA OFICIAL", titulo, (255, 94, 94), "SUL FLUMINENSE", datetime.fromisoformat(a["fim"]), a["fonte"].upper()
     if rel.get("modo") == "aviso_oficial_inmet":
         av = rel.get("aviso_oficial") or {}
         if av.get("fonte") != "INMET" or (av.get("evento") != "Tempestade" and av.get("tipo") != "ciclone"):
@@ -61,7 +70,7 @@ def gerar_capa(rel, destino):
     # Gradiente discreto e contraste alto para leitura em miniaturas.
     for y in range(H):
         k = y / H
-        rgb = (int(9 + 11 * k), int(24 + 10 * k), int(45 + 13 * k))
+        rgb = (int(72 + 30 * k), int(12 + 8 * k), int(21 + 8 * k)) if rel.get('modo') == 'aviso_oficial_regional' else (int(9 + 11 * k), int(24 + 10 * k), int(45 + 13 * k))
         for x in range(W):
             pixels[x, y] = rgb
     d = ImageDraw.Draw(img)

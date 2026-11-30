@@ -1,7 +1,8 @@
-name: Alerta severo diário — 11h00 BRT
+name: Monitor de alertas oficiais SulFlu — 7h 11h 15h 19h 22h
 on:
   schedule:
-    - cron: '0 14 * * *'
+    - cron: '0 10,14,18,22 * * *'
+    - cron: '0 1 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -49,60 +50,25 @@ jobs:
       - name: Consultar Defesa Civil, INMET e dois modelos nas dez cidades
         id: consulta
         run: |
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then export SULFLU_SOMENTE_OFICIAL=1; fi
           python -m tools.alerta_14h
-          if [[ "$GITHUB_EVENT_NAME" == "push" && -f "$GITHUB_EVENT_PATH" ]]; then
-            if grep -Fq '[publicar-alerta-20-11-2026]' "$GITHUB_EVENT_PATH"; then
-              python - <<'PY'
-          import json, os
-          from datetime import datetime
-          from pathlib import Path
-          from zoneinfo import ZoneInfo
-          p = Path('saida/alertas/consulta.json')
-          r = json.loads(p.read_text())
-          agora = datetime.now(ZoneInfo('America/Sao_Paulo'))
-          validos = [e for e in r['eventos'] if datetime.fromisoformat(e['inicio']).date() == agora.date() and datetime.fromisoformat(e['fim']) > agora]
-          if not validos:
-              avisos = r['oficiais']['fontes']['inmet']['dados']
-              for aviso in avisos:
-                  if aviso.get('fonte') != 'INMET' or aviso.get('evento') != 'Tempestade':
-                      continue
-                  if not (datetime.fromisoformat(aviso['inicio']) <= agora < datetime.fromisoformat(aviso['fim'])):
-                      continue
-                  if not {'Volta Redonda', 'Barra Mansa', 'Resende'}.issubset(set(aviso['cidades'])):
-                      continue
-                  r['modo'] = 'aviso_oficial_inmet'
-                  r['aviso_oficial'] = aviso
-                  r['avisos_oficiais_correspondentes'] = [aviso]
-                  validos = [{'tipo': 'temporal', 'local': 'Sul Fluminense',
-                              'inicio': aviso['inicio'], 'fim': aviso['fim']}]
-                  print('Aviso INMET ativo para hoje: comunicado oficial autorizado')
-                  break
-          r['eventos'] = validos
-          r['publicar'] = bool(validos) and r['oficiais']['completa']
-          p.write_text(json.dumps(r, ensure_ascii=False, indent=2))
-          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
-              print('publicar=' + str(r['publicar']).lower(), file=f)
-          print('Plantão hoje:', len(validos), 'publicar:', r['publicar'])
-          PY
-            fi
-          fi
       - name: Sem risco corroborado
         if: steps.consulta.outputs.publicar != 'true'
         run: |
           echo 'Publicação bloqueada: sem risco corroborado ou consulta oficial incompleta. Consulte o relatório de fontes. Nenhum vídeo será gerado ou publicado.' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@v4
-        if: steps.consulta.outputs.publicar == 'true' && (github.event_name != 'push' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-20-11-2026]')))
+        if: steps.consulta.outputs.publicar == 'true' && (github.event_name != 'push' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-oficial]')))
         with:
           repository: pabloramoa-dev/previsao-rj
           ref: 91e8aa72e9947575126a92b53cea8f3c5002fff9
           path: motor
           persist-credentials: false
       - uses: actions/setup-node@v4
-        if: steps.consulta.outputs.publicar == 'true' && (github.event_name != 'push' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-20-11-2026]')))
+        if: steps.consulta.outputs.publicar == 'true' && (github.event_name != 'push' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-oficial]')))
         with:
           node-version: '24'
       - name: Preparar Bia no estúdio SulFlu
-        if: steps.consulta.outputs.publicar == 'true' && (github.event_name != 'push' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-20-11-2026]')))
+        if: steps.consulta.outputs.publicar == 'true' && (github.event_name != 'push' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-oficial]')))
         working-directory: motor
         run: |
           sudo apt-get update -q
@@ -120,12 +86,14 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           p = Path('hyperframes/compor.py')
-          s = p.read_text().replace('AMANHÃ NO SUL FLU', 'ALERTA NO SUL FLU').replace('AMANHÃ NO SUL FLUMINENSE', 'PLANTÃO SUL FLUMINENSE').replace('PREVISÃO DAS 18H', 'CHECAGEM DAS 10H')
+          s = p.read_text().replace('AMANHÃ NO SUL FLU', 'ALERTA NO SUL FLU').replace('AMANHÃ NO SUL FLUMINENSE', 'PLANTÃO SUL FLUMINENSE').replace('PREVISÃO DAS 18H', 'PLANTÃO DE ALERTA')
           original = '''f'{esc(c["nome"].upper())} <b>{round(c["min"])}°/{round(c["max"])}°</b>' '''.strip()
           novo = '''f'{esc(c["nome"].upper())} — PREVISÃO DE TEMPO SEVERO' '''.strip()
           if original not in s:
               raise RuntimeError('Ticker do estúdio mudou; revisar antes de publicar')
           s = s.replace(original, novo)
+          # A capa usa vermelho; preservar o estúdio original e a legibilidade.
+
           # Motor RJ fixado por SHA: aplicar o limite também neste checkout antigo.
           ticker_antigo = '  tl.fromTo(trilho, {{ x: 0 }}, {{ x: -trilho.scrollWidth / 2, duration: D.dur, ease: "none" }}, 0);'
           ticker_legivel = '\n'.join([
@@ -147,17 +115,17 @@ jobs:
           a.write_text(codigo)
           PY
       - name: Renderizar somente previsão corroborada
-        if: steps.consulta.outputs.publicar == 'true' && (github.event_name != 'push' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-20-11-2026]')))
+        if: steps.consulta.outputs.publicar == 'true' && (github.event_name != 'push' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-oficial]')))
         run: |
           python motor/hyperframes/gerar_hf.py --snapshot saida/alertas/consulta.json --personagem bia --format amanha_no_rio --out "$GITHUB_WORKSPACE/saida/alertas/ALERTA.mp4"
       - name: Gerar capa específica para a grade do Instagram
-        if: steps.consulta.outputs.publicar == 'true' && (github.event_name != 'push' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-20-11-2026]')))
+        if: steps.consulta.outputs.publicar == 'true' && (github.event_name != 'push' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-oficial]')))
         run: |
           python -m tools.capa_alerta --consulta saida/alertas/consulta.json --saida saida/alertas/CAPA_ALERTA.jpg
           test -s saida/alertas/CAPA_ALERTA.jpg
       - name: Publicar Reel e Story com recibos independentes
         id: ig_alerta
-        if: steps.consulta.outputs.publicar == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-20-11-2026]')))
+        if: steps.consulta.outputs.publicar == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-oficial]')))
         env:
           GH_TOKEN: ${{ github.token }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
@@ -166,19 +134,18 @@ jobs:
           FACEBOOK_ALERTAS_ENABLED: ${{ vars.FACEBOOK_ALERTAS_ENABLED || 'true' }}
         run: |
           dia=$(TZ=America/Sao_Paulo date +%F)
-          ref="tags/alerta-diario-${dia}"
-          if gh api "repos/$GITHUB_REPOSITORY/git/ref/$ref" --silent 2>/dev/null; then
-            echo "Alerta diário já reservado: $dia" >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          if ! gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/$ref" -f "sha=$GITHUB_SHA" --silent; then
-            if gh api "repos/$GITHUB_REPOSITORY/git/ref/$ref" --silent; then
-              echo "Alerta diário já reservado: $dia" >> "$GITHUB_STEP_SUMMARY"
+          chave=$(python -c 'import json; r=json.load(open("saida/alertas/consulta.json")); print(r.get("chave_publicacao", "alerta-diario-"+r["data"]))')
+          # Oficial: recibos por aviso/lote, sem reserva diária que impeça novos riscos.
+          # Previsão comum: mantém proteção por dia. A concorrência serializa os plantões.
+          if [[ "$chave" == alerta-diario-* ]]; then
+            ref="tags/$chave"
+            if gh api "repos/$GITHUB_REPOSITORY/git/ref/$ref" --silent 2>/dev/null; then
+              echo "Alerta de modelos já reservado: $dia" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
-            exit 1
+            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/$ref" -f "sha=$GITHUB_SHA" --silent
           fi
-          tag="alerta-sulflu-14h-$GITHUB_RUN_ID"
+          tag="alerta-sulflu-$chave"
           if ! gh release view "$tag" >/dev/null 2>&1; then
             gh release create "$tag" saida/alertas/ALERTA.mp4 saida/alertas/CAPA_ALERTA.jpg --title "$tag" --notes 'Plantão SulFlu com capa específica para a grade do Instagram'
           else
@@ -187,14 +154,14 @@ jobs:
           # Para o job `facebook` (mesmo MP4). Gravado ANTES do Instagram: se ele
           # falhar, o Facebook ainda publica; falha no Facebook não afeta o Instagram.
           echo "video_url=https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/ALERTA.mp4" >> "$GITHUB_OUTPUT"
-          echo "dedupe_key=alerta-diario-$dia" >> "$GITHUB_OUTPUT"
+          echo "dedupe_key=$chave" >> "$GITHUB_OUTPUT"
           python -m tools.publicar_alerta_14h --consulta saida/alertas/consulta.json --video "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/ALERTA.mp4" --legenda saida/alertas/LEGENDA.txt --capa "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/CAPA_ALERTA.jpg"
           # Com o Facebook ligado, quem apaga o Release é o job `facebook`.
           if [ "$FACEBOOK_PUBLISH_ENABLED" != "true" ] || [ "$FACEBOOK_ALERTAS_ENABLED" != "true" ]; then
             gh release delete "$tag" --cleanup-tag --yes
           fi
       - name: Preservar recibos inclusive em falha parcial
-        if: always() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-20-11-2026]')))
+        if: always() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-oficial]')))
         run: |
           if [[ ! -f data/alertas_14h_publicados.json ]]; then exit 0; fi
           git config user.name 'github-actions[bot]'

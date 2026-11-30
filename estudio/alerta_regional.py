@@ -8,6 +8,8 @@ NOMES = {'temporal': 'risco de temporal', 'chuva': 'chuva intensa',
          'granizo': 'possibilidade de granizo', 'vento': 'ventos fortes', 'ciclone': 'aviso de ciclone'}
 
 def preparar_boletim(rel, personagem, destino):
+    if rel.get('modo') == 'aviso_oficial_regional':
+        return preparar_avisos_regionais(rel, destino)
     if rel.get('modo') == 'aviso_oficial_defesa_civil':
         return preparar_defesa_civil(rel, destino)
     if rel.get('modo') == 'aviso_oficial_inmet':
@@ -199,3 +201,47 @@ def preparar_defesa_civil(rel, destino):
     (destino/'LEGENDA.txt').write_text(legenda,encoding='utf-8')
     bloco = {'date':rel['data'],'locations':[]}
     return {'forecast':{'today':bloco,'tomorrow':bloco}}, [], batidas
+
+def preparar_avisos_regionais(rel, destino):
+    """Plantão de avisos oficiais com localidades e validade individualizadas."""
+    avisos = rel.get('avisos_novos', [])
+    if not rel.get('publicar') or not avisos:
+        raise ValueError('Sem aviso oficial novo')
+    def b(tipo, fala, **dados):
+        return dict(tipo=tipo, fala=fala, legenda=fala, dados=dados)
+    def data_fala(t):
+        d = datetime.fromisoformat(t)
+        return f"dia {d.day} do {d.month}, às {d.hour} horas" + (f" e {d.minute} minutos" if d.minute else "")
+    def nivel(a):
+        n = a.get('severidade')
+        if a['fonte'] == 'INMET':
+            return {'Moderate':'amarelo, perigo potencial','Severe':'laranja, perigo','Extreme':'vermelho, grande perigo'}.get(n, 'não especificado')
+        return {'Minor':'baixo','Moderate':'moderado','Severe':'severo','Extreme':'extremo'}.get(n, 'não especificado')
+    todos = list(dict.fromkeys(c for a in avisos for c in a['cidades']))
+    abertura = 'Atenção, Sul Fluminense! Novos avisos oficiais de risco meteorológico ou hidrológico. Confira os municípios afetados.'
+    batidas = [b('frase', abertura)]
+    linhas = ['PLANTÃO OFICIAL — SUL FLUMINENSE', '']
+    for a in avisos:
+        nomes = ', '.join(a['cidades'])
+        periodo = f"de {data_fala(a['inicio'])} até {data_fala(a['fim'])}"
+        fala = f"{a['fonte']}: {a['evento']}, nível {nivel(a)}. {nomes}. Válido {periodo}."
+        batidas.append(b('alerta', fala, titulo=a['evento'].upper(), detalhe=nomes))
+        linhas += [fala, f"Fonte: {a['url']}"]
+        if a.get('descricao'):
+            linhas.append(' '.join(a['descricao'].split())[:180])
+    fecho = 'Não atravesse ruas alagadas. Acompanhe as orientações da Defesa Civil. Em emergência, ligue 199 ou 193.'
+    batidas += [b('frase', fecho), b('cta','Compartilhe com quem está na região.',chamada='COMPARTILHE')]
+    linhas += ['', fecho, 'Aviso de risco não significa ocorrência confirmada em todos os locais.', '@previsaosulflu']
+    legenda = '\n'.join(linhas)
+    # Preservar municípios, fonte e validade antes de descrições suplementares.
+    if len(legenda) > 2200:
+        linhas = [v for v in linhas if not any(a.get('descricao') and v == ' '.join(a['descricao'].split())[:180] for a in avisos)]
+        legenda = '\n'.join(linhas)
+    if len(legenda) > 2200:
+        raise ValueError('Legenda oficial excede o limite; não truncar localidades ou validade')
+    destino = Path(destino)
+    destino.mkdir(parents=True, exist_ok=True)
+    (destino/'LEGENDA.txt').write_text(legenda, encoding='utf-8')
+    bloco = {'date':rel['data'], 'locations':[]}
+    cidades = [{'nome':c, 'cond':'chuva'} for c in todos]
+    return {'forecast':{'today':bloco,'tomorrow':bloco}}, cidades, batidas

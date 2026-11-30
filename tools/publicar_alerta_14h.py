@@ -17,8 +17,10 @@ def publicar(rel, url, legenda, capa_url):
         raise ValueError('Reel de alerta exige URL HTTPS de capa JPG pública')
     uid, token = os.environ['IG_USER_ID'], os.environ['IG_TOKEN']
     estado = json.loads(ESTADO.read_text()) if ESTADO.exists() else {}
-    dia = rel['data']
-    recibo = estado.setdefault(dia, {})
+    chave_publicacao = rel.get('chave_publicacao', rel['data'])
+    recibo = estado.setdefault(chave_publicacao, {})
+    if rel.get('avisos_chaves'):
+        recibo['avisos_chaves'] = rel['avisos_chaves']
     def salvar():
         ESTADO.parent.mkdir(parents=True, exist_ok=True)
         temp = ESTADO.with_suffix('.tmp')
