@@ -52,10 +52,10 @@ jobs:
         run: |
           if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then export SULFLU_SOMENTE_OFICIAL=1; fi
           python -m tools.alerta_14h || (sleep 20 && python -m tools.alerta_14h)
-      - name: Sem risco corroborado
+      - name: Sem publicação elegível
         if: steps.consulta.outputs.publicar != 'true'
         run: |
-          echo 'Publicação bloqueada: sem risco corroborado ou consulta oficial incompleta. Consulte o relatório de fontes. Nenhum vídeo será gerado ou publicado.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Sem publicação elegível nesta consulta. Veja no log o modo, o motivo, a situação de cada fonte e os avisos com localidades e validade. Aviso oficial validado dispensa os modelos; fonte indisponível não significa ausência de aviso.' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@v4
         if: steps.consulta.outputs.publicar == 'true' && (github.event_name != 'push' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-oficial]')))
         with:
@@ -128,7 +128,7 @@ jobs:
           codigo = codigo.replace("'ceu': cidades[0]['cond'],", "'ceu': (cidades[0]['cond'] if cidades else 'tempestade'),")
           a.write_text(codigo)
           PY
-      - name: Renderizar somente previsão corroborada
+      - name: Renderizar aviso oficial validado ou previsão corroborada
         if: steps.consulta.outputs.publicar == 'true' && (github.event_name != 'push' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-oficial]')))
         run: |
           python motor/hyperframes/gerar_hf.py --snapshot saida/alertas/consulta.json --personagem bia --format amanha_no_rio --out "$GITHUB_WORKSPACE/saida/alertas/ALERTA.mp4"
