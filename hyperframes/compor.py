@@ -198,6 +198,74 @@ def paisagem(ceu, uid, com_sol=True):
 
 
 # --------------------------------------------------------------- cenas ---
+def tema_visual(b):
+    d = b.get("dados") or {}
+    if d.get("tema"):
+        return d["tema"]
+    txt = (" ".join(str(d.get(k, "")) for k in ("sub", "titulo", "detalhe")) + " " + b.get("legenda", b.get("fala", ""))).lower()
+    if "sem chuva" in txt or "não há chuva" in txt:
+        return "seco"
+    if "granizo" in txt or "temporal" in txt or "trovoada" in txt:
+        return "temporal"
+    if "rajada" in txt or "vento" in txt or "km/h" in txt:
+        return "vento"
+    if "umidade" in txt:
+        return "umidade"
+    if "chuva" in txt or "milímetro" in txt or " mm" in txt:
+        return "chuva"
+    if "frio" in txt or "mínima" in txt:
+        return "frio"
+    if "calor" in txt or "máxima" in txt:
+        return "calor"
+    if "graus" in txt or "temperatura" in txt:
+        return "temperatura"
+    if "sol" in txt or "tempo firme" in txt:
+        return "sol"
+    if "nublado" in txt or "nuvens" in txt:
+        return "nublado"
+    return "tempo"
+
+
+def icone_tempo(tema, tamanho=200):
+    # SVG vetorial local: não depende de emojis, fontes ou serviços externos.
+    nuvem = '<path d="M25 60 Q13 47 30 38 Q35 18 56 28 Q72 10 84 33 Q105 32 103 53 Q101 65 87 65 H35 Q25 65 25 60Z" fill="#dbeafe" stroke="#10263b" stroke-width="4"/>'
+    sol = '<g stroke="#facc15" stroke-width="5" stroke-linecap="round"><path d="M60 4v12M60 104v12M4 60h12M104 60h12M20 20l9 9M91 91l9 9M20 100l9-9M91 29l9-9"/></g><circle cx="60" cy="60" r="29" fill="#facc15" stroke="#f59e0b" stroke-width="4"/>'
+    term = '<rect x="49" y="12" width="22" height="71" rx="11" fill="white" stroke="#10263b" stroke-width="4"/><circle cx="60" cy="90" r="20" fill="{cor}" stroke="#10263b" stroke-width="4"/><path d="M60 32V91" stroke="{cor}" stroke-width="11" stroke-linecap="round"/><path d="M77 25h10M77 43h10M77 61h10" stroke="white" stroke-width="4" stroke-linecap="round"/>'
+    if tema in ("chuva", "temporal"):
+        desenho = nuvem + '<g class="nu-gotas" stroke="#60a5fa" stroke-width="6" stroke-linecap="round"><path d="M35 78l-7 16M57 78l-7 16M82 78l-7 16M100 78l-7 16"/></g>'
+        if tema == "temporal":
+            desenho += '<path d="M61 63L48 87h15L51 111l30-34H65l12-14Z" fill="#facc15" stroke="#10263b" stroke-width="2"/>'
+    elif tema == "vento":
+        desenho = '<g fill="none" stroke="#93c5fd" stroke-width="7" stroke-linecap="round"><path d="M10 37H83q23 0 16-15q-7-12-20-3M10 60h98M10 82h62q22 0 16 15q-7 12-20 4"/></g>'
+    elif tema == "umidade":
+        desenho = '<path d="M60 8Q25 48 25 73a35 35 0 0 0 70 0Q95 48 60 8Z" fill="#60a5fa" stroke="#dbeafe" stroke-width="4"/><g stroke="white" stroke-width="5"><path d="M45 83l30-30"/><circle cx="47" cy="57" r="7" fill="none"/><circle cx="73" cy="81" r="7" fill="none"/></g>'
+    elif tema in ("temperatura", "calor", "frio"):
+        desenho = term.format(cor="#60a5fa" if tema == "frio" else "#ef4444" if tema == "calor" else "#f59e0b")
+    elif tema == "sol":
+        desenho = sol
+    elif tema == "seco":
+        desenho = nuvem + '<path d="M30 105L92 73" stroke="#facc15" stroke-width="7" stroke-linecap="round"/>'
+    else:
+        desenho = nuvem
+    return f'<svg viewBox="0 0 120 120" width="{tamanho}" height="{tamanho}" style="vertical-align:middle" aria-hidden="true">{desenho}</svg>'
+
+
+def icone_local(c):
+    from math import isfinite
+    mm = c.get("chuva_mm", c.get("rain_mm"))
+    prob = c.get("prob_chuva", c.get("rain_probability_pct"))
+    nuvens = c.get("nuvens", c.get("cloud_cover_pct"))
+    def valido(v):
+        return isinstance(v, (int, float)) and not isinstance(v, bool) and isfinite(v)
+    if (valido(mm) and mm >= 1) or (valido(prob) and prob >= 60):
+        tema = "chuva"
+    elif valido(nuvens):
+        tema = "sol" if nuvens < 25 else "nublado"
+    else:
+        tema = "temperatura"
+    return icone_tempo(tema, 38)
+
+
 def cena_abertura(p, cena, bat):
     b = [bat[i] for i in cena["batidas"]]
     g = next((x for x in b if x["tipo"] == "gancho"), b[0])
@@ -237,7 +305,7 @@ def cena_quadro(p, cena, bat):
         linhas.append(f'''
   <div class="qd-linha" id="qd-l{k}">
    <div class="qd-barra"></div>
-   <div class="qd-cidade">{esc(c["nome"].upper())}</div>
+   <div class="qd-cidade">{icone_local(c)} {esc(c["nome"].upper())}</div>
    <div class="qd-volume">VOLUME {volume}</div>
    <div class="qd-cels"><div class="qd-cel qd-min">{cel(c["min"], "fmin")}<i>°</i></div>
    <div class="qd-cel qd-max">{cel(c["max"], "fmax")}<i>°</i></div></div>
@@ -310,7 +378,8 @@ def cena_frase(p, cena, bat):
 <div id="{cena["id"]}" class="scene clip" data-start="0" data-duration="{p['dur']}" data-track-index="1" style="background-color:{NAVY}">
  {paisagem(p["ceu"], "fr" + cena["id"][1])}
  <div class="qd-veu"></div>
- <div class="fr-texto">{esc(b["legenda"].upper())}</div>
+ <div style="position:absolute;top:265px;left:0;right:0;text-align:center">{icone_tempo(tema_visual(b), 170)}</div>
+ <div class="fr-texto" style="top:450px;font-size:{min(86, max(44, 4400 // max(1, len(b["legenda"]))))}px">{esc(b["legenda"].upper())}</div>
 </div>'''
 
 
