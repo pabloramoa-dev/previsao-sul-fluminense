@@ -196,6 +196,8 @@ def preparar_boletim(dia, personagem, destino):
     bairro = destaque.get("bairro")
     # Temperatura municipal no primeiro segundo; bairro apenas como referência.
     info = gancho_info(dia["cidades"], dia["data"], quando, ancora=destaque, canal="sulflu")
+    if info["tema"] == "temperatura":
+        info = gancho_info([destaque], dia["data"], quando, ancora=destaque, canal="sulflu")
     abertura = info["fala"]
     if bairro and info["local"] == destaque["nome"]:
         abertura += f" Bairro em foco: {bairro}."
