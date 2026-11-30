@@ -1,6 +1,6 @@
 """Consulta fontes oficiais; não confunde risco geológico com tempestade.
 
-Os avisos complementam a trava de dois modelos, sem liberar publicação sozinhos.
+Avisos CAP da Defesa Civil validam o risco independentemente.
 """
 import re
 import unicodedata
@@ -13,7 +13,9 @@ import requests
 
 INMET = 'https://apiprevmet3.inmet.gov.br/avisos/ativos'
 BASE = 'https://painelcemadenrj.defesacivil.rj.gov.br/monitoramento/v2/'
-FONTES = {'inmet': INMET, 'severidade_meteorologica': BASE+'mapa/redec.php?action=1',
+IDAP = 'https://idapfile.mdr.gov.br/idap/api/rss/cap'
+IBGE_RJ = 'https://servicodados.ibge.gov.br/api/v1/localidades/estados/33/municipios'
+FONTES = {'defesa_civil': IDAP, 'inmet': INMET, 'severidade_meteorologica': BASE+'mapa/redec.php?action=1',
           'risco_deslizamento': BASE+'municipio/?action=1',
           'risco_hidrologico': BASE+'municipio/?action=2'}
 NS = {'c': 'urn:oasis:names:tc:emergency:cap:1.2'}
@@ -100,6 +102,64 @@ def ler_painel(conteudo, tipo, cidades):
     if len(resultados)!=len(cidades): raise ValueError('Painel municipal incompleto')
     return resultados
 
+def ler_idap(content, agora, municipios):
+    """CAP oficial IDAP; só aceita localidades do Sul Fluminense identificadas por IBGE ou área textual explícita."""
+    raiz=ET.fromstring(content)
+    alertas=[raiz] if raiz.tag == "{"+NS["c"]+"}alert" else raiz.findall(".//c:alert",NS)
+    if not alertas and raiz.tag.split("}")[-1] not in ("feed","rss"):
+        raise ValueError("Resposta IDAP não reconhecida")
+    saida=[]
+    cancelados=set()
+    for a in alertas:
+        def f(k): return a.findtext("c:"+k,"",NS)
+        if f("status")=="Actual" and f("msgType") in ("Cancel","Update"):
+            cancelados.update(x.split(",")[1] for x in f("references").split() if len(x.split(","))==3)
+    for a in alertas:
+        def f(k): return a.findtext("c:"+k,"",NS)
+        if f("status")!="Actual" or f("msgType") not in ("Alert","Update") or f("scope")!="Public":
+            continue
+        if not f("identifier") or f("identifier") in cancelados or not f("sender"): continue
+        try: sent=datetime.fromisoformat(f("sent"))
+        except ValueError: continue
+        if sent.tzinfo is None or sent>agora+timedelta(minutes=5): continue
+        for info in a.findall("c:info",NS):
+            def v(k): return info.findtext("c:"+k,"",NS)
+            if v("language") and not v("language").lower().startswith("pt"): continue
+            evento=normalizar(v("event"))
+            if not evento or re.search(r"\b(TESTE|SIMULADO|DEMONSTRACAO|EXERCICIO)\b",evento+" "+normalizar(v("headline"))): continue
+            tipos=(("TORNADO","tornado"),("DESLIZAMENTO","deslizamento"),("MOVIMENTO DE MASSA","deslizamento"),
+                   ("ENXURRADA","enxurrada"),("INUNDAC","inundacao"),("TRANSBORDAMENTO","inundacao"),
+                   ("ALAGAMENTO","alagamento"),("CICLONE","ciclone"),("GRANIZO","granizo"),
+                   ("TEMPESTADE","temporal"),("TEMPORAL","temporal"),("CHUVA","chuva"),
+                   ("VENDAVAL","vento"),("VENTO","vento"))
+            tipo=next((t for k,t in tipos if k in evento),None)
+            if not tipo: continue
+            try:
+                inicio=datetime.fromisoformat(v("onset") or v("effective") or f("sent"))
+                fim=datetime.fromisoformat(v("expires"))
+            except ValueError: continue
+            if not inicio.tzinfo or not fim.tzinfo or fim<=agora or inicio>=fim or inicio>agora+timedelta(hours=24): continue
+            locais=set()
+            for area in info.findall("c:area",NS):
+                desc=area.findtext("c:areaDesc","",NS).strip()
+                for geo in area.findall("c:geocode",NS):
+                    chave=normalizar(geo.findtext("c:valueName","",NS))
+                    cod=geo.findtext("c:value","",NS).strip()
+                    if ("IBGE" in chave or "MUNICIP" in chave) and cod in municipios:
+                        locais.add(municipios[cod])
+                # Sem código, só aceitar municípios explicitamente acompanhados de RJ/Rio de Janeiro.
+                for parte in re.split(r"[;\n]",desc):
+                    for nome in municipios.values():
+                        if re.search(r"(?<!\w)"+re.escape(normalizar(nome))+r"\s*[-/,()]\s*(?:RJ|RIO DE JANEIRO)\b",normalizar(parte)):
+                            locais.add(nome)
+            if not locais: continue
+            saida.append({"id":"idap:"+f("identifier"),"fonte":"Defesa Civil","url":"https://idap.mdr.gov.br/",
+                "tipo":tipo,"evento":v("event"),"severidade":v("severity"),
+                "cidades":sorted(locais,key=normal),"inicio":inicio.isoformat(),"fim":fim.isoformat(),
+                "emitido_em":sent.isoformat(),"descricao":v("description"),"instrucoes":v("instruction")})
+    return saida
+
+
 def coletar(cidades, agora):
     def fonte(item):
         nome,url=item
@@ -115,6 +175,12 @@ def coletar(cidades, agora):
                     if not aid.isdigit(): raise ValueError('Identificador INMET inválido')
                     avisos+=ler_cap(baixar('https://apiprevmet3.inmet.gov.br/avisos/rss/'+aid),cidades,agora)
                 dados=avisos
+            elif nome=='defesa_civil':
+                import json
+                nomes={normalizar(c['nome']) for c in cidades}
+                cadastro={str(m['id']):m['nome'] for m in json.loads(baixar(IBGE_RJ)) if normalizar(m['nome']) in nomes}
+                if not cadastro: raise ValueError('Cadastro regional indisponível')
+                dados=ler_idap(raw,agora,cadastro)
             else: dados=ler_painel(raw,nome,cidades)
             return nome,dict(status='ok',url=url,consultado_em=agora.isoformat(),dados=dados)
         except Exception as exc:
