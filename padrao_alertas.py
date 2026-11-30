@@ -146,3 +146,63 @@ def painel_html(d,icone=""):
 
 def icone_inundacao():
     return '<svg viewBox="0 0 120 120" width="92" height="92"><path d="M20 58 L60 18 L100 58 H90 V88 H30 V58 Z" fill="#fff" stroke="#14283b" stroke-width="5"/><path d="M10 83 Q25 70 40 83 T70 83 T100 83 T120 83 M10 102 Q25 89 40 102 T70 102 T100 102 T120 102" fill="none" stroke="#60a5fa" stroke-width="9" stroke-linecap="round"/></svg>'
+
+
+def icone_tempo(tema, tamanho=200):
+    # SVG vetorial local: não depende de emojis, fontes ou serviços externos.
+    nuvem = '<path d="M25 60 Q13 47 30 38 Q35 18 56 28 Q72 10 84 33 Q105 32 103 53 Q101 65 87 65 H35 Q25 65 25 60Z" fill="#dbeafe" stroke="#10263b" stroke-width="4"/>'
+    sol = '<g stroke="#facc15" stroke-width="5" stroke-linecap="round"><path d="M60 4v12M60 104v12M4 60h12M104 60h12M20 20l9 9M91 91l9 9M20 100l9-9M91 29l9-9"/></g><circle cx="60" cy="60" r="29" fill="#facc15" stroke="#f59e0b" stroke-width="4"/>'
+    term = '<rect x="49" y="12" width="22" height="71" rx="11" fill="white" stroke="#10263b" stroke-width="4"/><circle cx="60" cy="90" r="20" fill="{cor}" stroke="#10263b" stroke-width="4"/><path d="M60 32V91" stroke="{cor}" stroke-width="11" stroke-linecap="round"/><path d="M77 25h10M77 43h10M77 61h10" stroke="white" stroke-width="4" stroke-linecap="round"/>'
+    if tema in ("chuva", "temporal", "granizo"):
+        desenho = nuvem + '<g class="nu-gotas" stroke="#60a5fa" stroke-width="6" stroke-linecap="round"><path d="M35 78l-7 16M57 78l-7 16M82 78l-7 16M100 78l-7 16"/></g>'
+        if tema == "granizo":
+            desenho = nuvem + '<g fill="#dbeafe" stroke="#60a5fa" stroke-width="3"><circle cx="32" cy="80" r="6"/><circle cx="55" cy="94" r="7"/><circle cx="78" cy="80" r="6"/><circle cx="97" cy="98" r="5"/></g>'
+        if tema == "temporal":
+            desenho += '<path d="M61 63L48 87h15L51 111l30-34H65l12-14Z" fill="#facc15" stroke="#10263b" stroke-width="2"/>'
+    elif tema == "ciclone":
+        desenho = '<g fill="none" stroke="#dbeafe" stroke-width="7" stroke-linecap="round"><path d="M20 38C45 1 101 12 99 51S55 95 42 65S77 37 76 57"/><path d="M100 82C75 119 19 108 21 69S65 25 78 55"/></g>'
+    elif tema == "vento":
+        desenho = '<g fill="none" stroke="#93c5fd" stroke-width="7" stroke-linecap="round"><path d="M10 37H83q23 0 16-15q-7-12-20-3M10 60h98M10 82h62q22 0 16 15q-7 12-20 4"/></g>'
+    elif tema == "umidade":
+        desenho = '<path d="M60 8Q25 48 25 73a35 35 0 0 0 70 0Q95 48 60 8Z" fill="#60a5fa" stroke="#dbeafe" stroke-width="4"/><g stroke="white" stroke-width="5"><path d="M45 83l30-30"/><circle cx="47" cy="57" r="7" fill="none"/><circle cx="73" cy="81" r="7" fill="none"/></g>'
+    elif tema in ("temperatura", "calor", "frio"):
+        desenho = term.format(cor="#60a5fa" if tema == "frio" else "#ef4444" if tema == "calor" else "#f59e0b")
+    elif tema == "sol":
+        desenho = sol
+    elif tema == "seco":
+        desenho = nuvem + '<path d="M30 105L92 73" stroke="#facc15" stroke-width="7" stroke-linecap="round"/>'
+    else:
+        desenho = nuvem
+    return f'<svg viewBox="0 0 120 120" width="{tamanho}" height="{tamanho}" style="vertical-align:middle" aria-hidden="true">{desenho}</svg>'
+
+
+def tema_visual(b):
+    d = b.get("dados") or {}
+    if d.get("tema"):
+        return d["tema"]
+    txt = (" ".join(str(d.get(k, "")) for k in ("sub", "titulo", "detalhe")) + " " + b.get("legenda", b.get("fala", ""))).lower()
+    if "sem chuva" in txt or "não há chuva" in txt:
+        return "seco"
+    if "granizo" in txt:
+        return "granizo"
+    if "ciclone" in txt:
+        return "ciclone"
+    if "temporal" in txt or "trovoada" in txt:
+        return "temporal"
+    if "rajada" in txt or "vento" in txt or "km/h" in txt:
+        return "vento"
+    if "umidade" in txt:
+        return "umidade"
+    if "chuva" in txt or "milímetro" in txt or " mm" in txt:
+        return "chuva"
+    if "frio" in txt or "mínima" in txt:
+        return "frio"
+    if "calor" in txt or "máxima" in txt:
+        return "calor"
+    if "graus" in txt or "temperatura" in txt:
+        return "temperatura"
+    if "sol" in txt or "tempo firme" in txt:
+        return "sol"
+    if "nublado" in txt or "nuvens" in txt:
+        return "nublado"
+    return "tempo"
