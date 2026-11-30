@@ -51,7 +51,7 @@ jobs:
         id: consulta
         run: |
           if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then export SULFLU_SOMENTE_OFICIAL=1; fi
-          python -m tools.alerta_14h
+          python -m tools.alerta_14h || (sleep 20 && python -m tools.alerta_14h)
       - name: Sem risco corroborado
         if: steps.consulta.outputs.publicar != 'true'
         run: |
