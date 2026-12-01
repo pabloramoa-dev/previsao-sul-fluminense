@@ -212,6 +212,19 @@ def preparar_avisos_regionais(rel, destino):
     tz=ZoneInfo("America/Sao_Paulo")
     agora=datetime.fromisoformat(rel["emitido_em"]) if rel.get("emitido_em") else datetime.now(tz)
     batidas,legenda,lista=montar(avisos,"Sul Fluminense","@previsaosulflu",agora,tz)
+    # Convite à colaboração, sem incentivar exposição a áreas de risco.
+    if any(a.get("tipo") in {"inundacao", "alagamento", "enxurrada", "chuva", "temporal", "deslizamento", "granizo", "vento", "tornado", "ciclone"} for a in avisos):
+        convite = ("Tem fotos ou vídeos da situação? Envie pelo direct com a cidade e o bairro. "
+                   "Podemos publicar com sua autorização. Não se coloque em risco.")
+        batidas.append(dict(tipo="alerta", fala=convite, legenda=convite,
+                            quem="bira" if batidas[-1].get("quem")=="bia" else "bia",
+                            dados=dict(titulo="ENVIE SUA FOTO OU VÍDEO",
+                                       detalhe="DIRECT · CIDADE E BAIRRO",
+                                       extras_painel=[])))
+        complemento = ("\nEnvie fotos ou vídeos pelo Direct de @previsaosulflu, com cidade e bairro. "
+                       "Publicação somente com autorização. Não se exponha a riscos.")
+        if len(legenda+complemento)<=2200:
+            legenda+=complemento
     destino=Path(destino)
     destino.mkdir(parents=True,exist_ok=True)
     (destino/'LEGENDA.txt').write_text(legenda,encoding='utf-8')
