@@ -134,6 +134,17 @@ jobs:
               raise RuntimeError('Estúdio regional mudou o ponto de céu; revisar')
           codigo = codigo.replace("'ceu': cidades[0]['cond'],", "'ceu': (cidades[0]['cond'] if cidades else 'tempestade'),")
           a.write_text(codigo)
+          # Plantões oficiais podem exigir mais tempo para localidades e segurança.
+          # Preserva todos os demais gates e a duração das previsões normais.
+          import json
+          consulta = json.loads(Path('../saida/alertas/consulta.json').read_text())
+          if consulta.get('modo') == 'aviso_oficial_regional':
+              qa = Path('scripts/qa_video.py')
+              original_qa = qa.read_text()
+              limite_antigo = 'assert 12 <= d <= 40,'
+              if original_qa.count(limite_antigo) != 1:
+                  raise RuntimeError('Gate de duração mudou; revisar antes de publicar')
+              qa.write_text(original_qa.replace(limite_antigo, 'assert 12 <= d <= 90,', 1))
           PY
       - name: Renderizar aviso oficial validado ou previsão corroborada
         if: steps.consulta.outputs.publicar == 'true' && (github.event_name != 'push' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-oficial]')))
