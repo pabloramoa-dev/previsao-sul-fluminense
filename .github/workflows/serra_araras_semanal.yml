@@ -41,7 +41,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: pabloramoa-dev/previsao-rj
-          ref: 84c05d48ed88c8c1e60600d8c0b04ad1228f87a4
+          ref: 1d70a605b7cde303944c1410de075486997c6f9d
           path: coleta-rj
           persist-credentials: false
       - uses: actions/setup-python@v5
