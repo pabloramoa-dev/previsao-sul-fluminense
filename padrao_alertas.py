@@ -45,6 +45,9 @@ def montar(avisos,local,canal,agora,tz=None):
     fonte_comum=len(set(fontes_grupos))==1
     janelas=[]
     for (_,_,futuro),aa in ordenados:
+        if all(a.get("observacao_painel") for a in aa):
+            janelas.append("Situação consultada no "+data_fala(agora.isoformat(),tz))
+            continue
         fins=sorted({datetime.fromisoformat(a["fim"]).astimezone(tz).date() if tz else datetime.fromisoformat(a["fim"]).date() for a in aa})
         inis=sorted({datetime.fromisoformat(a["inicio"]).astimezone(tz).date() if tz else datetime.fromisoformat(a["inicio"]).date() for a in aa})
         dia=lambda d:f"dia {d.day} do {d.month}"
@@ -61,7 +64,8 @@ def montar(avisos,local,canal,agora,tz=None):
         grau=CORES.get(sev,"oficial"); fonte=" e ".join(fontes_grupos[i-1]); janela=janelas[i-1]
         nomes=nomes_unicos(n for a in aa for n in a.get("cidades",[]))
         desconhecido=any(not a.get("cidades") for a in aa)
-        rotulo=f"nível {grau}" if grau!="oficial" else "aviso oficial"
+        painel=all(a.get("observacao_painel") for a in aa)
+        rotulo="status do painel estadual" if painel else f"nível {grau}" if grau!="oficial" else "aviso oficial"
         area=f"{len(nomes)} municípios" if len(nomes)>10 else ", ".join(nomes) if nomes else "localidades não informadas"
         if desconhecido and nomes: area+="; há aviso sem lista municipal"
         titulo=f"{evento} — {grau}"
@@ -77,7 +81,7 @@ def montar(avisos,local,canal,agora,tz=None):
                 fala+=complemento
             dados=dict(titulo=evento,detalhe=trecho,grau_alerta=grau.upper(),fonte_painel=fonte,
                        validade_painel=janela,extras_painel=extras(aa),tema=TEMAS.get(aa[0].get("tipo"),""),
-                       estado_aviso="FUTURO" if futuro else "VIGENTE")
+                       estado_aviso="STATUS ATUAL" if painel else "FUTURO" if futuro else "VIGENTE")
             beats.append(dict(tipo="alerta",fala=fala,legenda=fala,dados=dados,quem="bia" if i%2 else "bira"))
         chave.append(f"{i}. {titulo} ({fonte}) · {janela}")
         listas.append(chave[-1]+": "+(", ".join(nomes) if nomes else "localidades não informadas")+(" [há aviso sem lista]" if desconhecido and nomes else ""))
@@ -108,11 +112,14 @@ def montar(avisos,local,canal,agora,tz=None):
     if completa and por_cidade: fala+="Confira sua cidade na descrição do vídeo. "
     elif por_cidade: fala+="Confira as listas nas fontes oficiais indicadas na descrição. "
     riscos=" ".join(riscos)
-    if any(x in riscos for x in ("inunda","alag","enxurr","enchent","chuva")): fala+="Não atravesse áreas alagadas. "
+    if any(x in riscos for x in ("inunda","alag","enxurr","enchent","chuva","hidrolog")): fala+="Não atravesse áreas alagadas. "
     if any(x in riscos for x in ("vendaval","vento","tempest","graniz","tornado")): fala+="Procure abrigo seguro. "
     if "desliz" in riscos or "massa" in riscos: fala+="Afaste-se de encostas instáveis. "
     fala+="Emergência: Defesa Civil um nove nove, Bombeiros um nove três. Compartilhe."
     beats.append(dict(tipo="alerta",fala=fala,legenda=fala,quem="bira" if beats[-1]["quem"]=="bia" else "bia",dados=dict(titulo="ORIENTAÇÕES",detalhe="DEFESA CIVIL 199 · BOMBEIROS 193",extras_painel=[])))
+    if any(a.get("observacao_painel") for a in avisos):
+        nota="\nRisco hidrológico: status do painel Cemaden-RJ, sem prazo oficial informado; não comprova transbordamento. Fonte: https://painelcemadenrj.defesacivil.rj.gov.br/monitoramento/v2/municipio/?action=2"
+        if len(legenda+nota)<=2200: legenda+=nota
     return beats,legenda,"\n\n".join(listas)
 
 def cartazes(beats):

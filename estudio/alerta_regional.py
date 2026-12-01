@@ -212,6 +212,19 @@ def preparar_avisos_regionais(rel, destino):
     tz=ZoneInfo("America/Sao_Paulo")
     agora=datetime.fromisoformat(rel["emitido_em"]) if rel.get("emitido_em") else datetime.now(tz)
     batidas,legenda,lista=montar(avisos,"Sul Fluminense","@previsaosulflu",agora,tz)
+    # Ocorrência noticiada e verificada editorialmente: não confundir com previsão.
+    ocorrencias=rel.get("ocorrencias_confirmadas", [])
+    if ocorrencias:
+        for o in reversed(ocorrencias):
+            fala=o["fala"]
+            batidas.insert(0,dict(tipo="alerta",fala=fala,legenda=fala,quem="bia",
+                dados=dict(titulo=o["titulo"],detalhe=o["cidade"],grau_alerta="ATENÇÃO",
+                           fonte_painel=o["fonte"],validade_painel="REGISTRO DE "+o["data"][8:10]+"/"+o["data"][5:7],
+                           extras_painel=[],tema="inundacao",estado_aviso="OCORRÊNCIA")))
+            nota="\n"+o["fala"]+" Fonte: "+o["url"]
+            if len(legenda+nota)<=2200: legenda+=nota
+        for i,b in enumerate(batidas):
+            b["quem"]="bia" if i%2==0 else "bira"
     # Convite à colaboração, sem incentivar exposição a áreas de risco.
     if any(a.get("tipo") in {"inundacao", "alagamento", "enxurrada", "chuva", "temporal", "deslizamento", "granizo", "vento", "tornado", "ciclone"} for a in avisos):
         convite = ("Tem fotos ou vídeos da situação? Envie pelo direct com a cidade e o bairro. "

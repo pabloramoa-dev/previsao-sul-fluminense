@@ -63,7 +63,44 @@ def confirmar(a, b, cidade):
                                     evidencias=[e, f]))
     return confirmados
 
+def avisos_painel_hidrologico(oficiais, agora, cidades):
+    """Status oficial ALTO/MUITO ALTO, não CAP nem prova de transbordamento.
+    O fim é apenas o prazo interno de frescor da consulta, nunca validade oficial.
+    """
+    fonte = oficiais.get('fontes', {}).get('risco_hidrologico', {})
+    if fonte.get('status') != 'ok':
+        return []
+    permitidas = {c['nome'].casefold(): c['nome'] for c in cidades}
+    saida = []
+    for row in fonte.get('dados', []):
+        nivel = str(row.get('nivel', '')).strip().upper()
+        nome = permitidas.get(str(row.get('local', '')).casefold())
+        if nivel not in ('ALTO', 'MUITO ALTO') or not nome:
+            continue
+        try:
+            atualizado = datetime.fromisoformat(row['atualizado_em_local'])
+            if atualizado.tzinfo is None:
+                atualizado = atualizado.replace(tzinfo=TZ)
+        except (ValueError, KeyError, TypeError):
+            continue
+        if not timedelta(0) <= agora-atualizado <= timedelta(hours=72):
+            continue
+        dia = atualizado.astimezone(TZ).date().isoformat()
+        saida.append(dict(id=f'painel-hidro:{nome}:{nivel}:{dia}', fonte='Defesa Civil',
+            url='https://painelcemadenrj.defesacivil.rj.gov.br/monitoramento/v2/municipio/?action=2',
+            tipo='inundacao', evento='Risco hidrológico '+nivel.lower(),
+            severidade='Extreme' if nivel=='MUITO ALTO' else 'Severe',
+            cidades=[nome], inicio=atualizado.isoformat(),
+            fim=(agora+timedelta(hours=2)).isoformat(), emitido_em=atualizado.isoformat(),
+            observacao_painel=True, nivel_painel=nivel, validade_explicita=False,
+            descricao='Status atual do painel Cemaden-RJ. Risco não comprova ocorrência.',
+            instrucoes='Evite margens de rios e áreas alagadas; siga a Defesa Civil.'))
+    return saida
+
 def chave_aviso(a):
+    if a.get('observacao_painel'):
+        # Não repetir a mesma categoria no mesmo dia de atualização.
+        return hashlib.sha256(a['id'].encode()).hexdigest()[:24]
     material = [a['fonte'], a['id'], a['tipo'], a.get('severidade'),
                 sorted(a['cidades']), a['inicio'], a['fim']]
     return hashlib.sha256(json.dumps(material, ensure_ascii=False).encode()).hexdigest()[:24]
@@ -91,6 +128,12 @@ def verificar(agora=None):
             a = dict(a, chave=chave_aviso(a))
             if not any(v['chave'] == a['chave'] for v in avisos):
                 avisos.append(a)
+    # Um CAP de inundação vigente tem prioridade sobre o status da mesma cidade.
+    cobertas = {n.casefold() for a in avisos if a['tipo'] in ('inundacao','alagamento','enxurrada')
+                for n in a['cidades']}
+    for a in avisos_painel_hidrologico(oficiais, agora, cidades_oficiais):
+        if not any(n.casefold() in cobertas for n in a['cidades']):
+            avisos.append(dict(a, chave=chave_aviso(a)))
     avisos.sort(key=lambda a: (a['fonte'] != 'Defesa Civil',
         -{'Extreme': 4, 'Severe': 3, 'Moderate': 2, 'Minor': 1}.get(a.get('severidade'), 0), a['inicio'], a['chave']))
     if avisos or os.getenv('SULFLU_SOMENTE_OFICIAL') == '1':
@@ -111,7 +154,17 @@ def verificar(agora=None):
         chave = 'oficial-' + hashlib.sha256('|'.join(chaves).encode()).hexdigest()[:24]
         eventos = [dict(tipo=a['tipo'], local=a['cidades'][0], inicio=a['inicio'],
                        fim=a['fim'], aviso_id=a['id']) for a in novos]
+        # Registro editorial verificado, limitado ao dia da ocorrência.
+        arquivo = Path('data/ocorrencias_editoriais.json')
+        ocorrencias = []
+        if arquivo.exists():
+            for o in json.loads(arquivo.read_text(encoding='utf-8')):
+                if o.get('data') == agora.date().isoformat() and any(
+                        o.get('cidade') in a['cidades'] and a['tipo'] in ('inundacao','alagamento','enxurrada')
+                        for a in novos):
+                    ocorrencias.append(o)
         return dict(emitido_em=agora.isoformat(), data=agora.date().isoformat(),
+                    ocorrencias_confirmadas=ocorrencias,
                     fonte=novos[0]['url'] if novos else '', modelos=[], eventos=eventos,
                     publicar=bool(novos), modo='aviso_oficial_regional',
                     aviso_oficial=novos[0] if novos else None, avisos_novos=novos,

@@ -40,6 +40,8 @@ def detalhes(rel):
         titulo = {"chuva":"CHUVA INTENSA", "temporal":"TEMPORAL", "inundacao":"INUNDAÇÃO",
                   "alagamento":"ALAGAMENTO", "enxurrada":"ENXURRADA", "deslizamento":"DESLIZAMENTO",
                   "tornado":"TORNADO", "vento":"VENTOS FORTES", "granizo":"GRANIZO", "ciclone":"CICLONE"}.get(a["tipo"], "RISCO OFICIAL")
+        if a.get("observacao_painel"):
+            return "RISCO", "HIDROLÓGICO", (255, 94, 94), "SUL FLUMINENSE", datetime.fromisoformat(rel["emitido_em"]), "DEFESA CIVIL / CEMADEN-RJ"
         return "ALERTA OFICIAL", titulo, (255, 94, 94), "SUL FLUMINENSE", datetime.fromisoformat(a["fim"]), a["fonte"].upper()
     if rel.get("modo") == "aviso_oficial_inmet":
         av = rel.get("aviso_oficial") or {}
@@ -92,7 +94,8 @@ def gerar_capa(rel, destino):
     d.text((96, 1004), "REGIÃO / MUNICÍPIO", font=fonte(34), fill=(183, 201, 220))
     d.text((94, 1066), local, font=ajustar(d, local, 890, 63, 38), fill=(255, 255, 255))
     # Mostrar a data real do término: não usar 'hoje' se o risco termina amanhã.
-    vencimento = f"ATÉ {fim:%d/%m} ÀS {fim:%H:%M}"
+    painel = bool((rel.get("avisos_novos") or [{}])[0].get("observacao_painel"))
+    vencimento = f"CONSULTA {fim:%d/%m}" if painel else f"ATÉ {fim:%d/%m} ÀS {fim:%H:%M}"
     d.text((95, 1191), vencimento, font=ajustar(d, vencimento, 890, 56, 42), fill=cor)
     d.rounded_rectangle((94, 1303, 984, 1420), radius=24, fill=(32, 65, 94))
     d.text((116, 1338), base, font=ajustar(d, base, 840, 42, 33), fill=(235, 242, 250))

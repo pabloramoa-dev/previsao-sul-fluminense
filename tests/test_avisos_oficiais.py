@@ -53,4 +53,24 @@ class Oficiais(unittest.TestCase):
                 self.assertTrue(r['publicar'])
                 validar(r,NOW)
                 self.assertEqual(r['modo'],'aviso_oficial_regional')
+    def test_painel_hidrologico_dispara_sem_cap_e_sem_validade_inventada(self):
+        from tools.alerta_14h import avisos_painel_hidrologico, chave_aviso
+        from padrao_alertas import montar
+        from datetime import timedelta
+        rows=[dict(local='Rio Claro',nivel='MUITO ALTO',atualizado_em_local='2026-11-20T10:00:00')]
+        fontes={'risco_hidrologico':{'status':'ok','dados':rows}}
+        oficiais={'fontes':fontes,'completa':False}
+        a=avisos_painel_hidrologico(oficiais,NOW,C)[0]
+        b=avisos_painel_hidrologico(oficiais,NOW+timedelta(minutes=15),C)[0]
+        self.assertEqual(chave_aviso(a),chave_aviso(b))
+        self.assertFalse(a['validade_explicita'])
+        beats,legenda,_=montar([a],'Sul Fluminense','@previsaosulflu',NOW,TZ)
+        self.assertIn('status do painel', ' '.join(x['fala'] for x in beats))
+        self.assertNotIn('Válido para',legenda)
+        self.assertIn('não comprova transbordamento',legenda)
+        with patch('tools.avisos_oficiais.coletar',return_value=oficiais),patch('tools.alerta_14h._get_json',side_effect=AssertionError('não consultar modelos')):
+            r=verificar(NOW);self.assertTrue(r['publicar']);validar(r,NOW)
+        self.assertEqual(avisos_painel_hidrologico(oficiais,NOW+timedelta(days=4),C),[])
+        rows[0]['nivel']='MODERADO'
+        self.assertEqual(avisos_painel_hidrologico(oficiais,NOW,C),[])
 if __name__=='__main__':unittest.main()
