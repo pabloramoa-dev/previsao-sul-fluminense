@@ -71,7 +71,15 @@ def chave_aviso(a):
 def verificar(agora=None):
     agora = agora or datetime.now(TZ)
     from tools.avisos_oficiais import coletar, correspondentes
-    oficiais = coletar(CIDADES, agora)
+    # Cobertura oficial ampliada: toda a bacia do Médio Paraíba do Sul,
+    # além de Angra dos Reis, sem alterar a coleta numérica das dez cidades.
+    # Referência: https://www.cbhmedioparaiba.org.br/area-atuacao.php
+    extras = ('Valença', 'Rio das Flores', 'Comendador Levy Gasparian',
+              'Vassouras', 'Miguel Pereira', 'Paty do Alferes', 'Paraíba do Sul',
+              'Três Rios', 'Mendes', 'Angra dos Reis')
+    cidades_oficiais = CIDADES + [{'nome': nome} for nome in extras
+                                 if nome not in {c['nome'] for c in CIDADES}]
+    oficiais = coletar(cidades_oficiais, agora)
     # CAP oficial válido basta; falhas de outras fontes não anulam o comunicado.
     avisos = []
     for fonte in ('defesa_civil', 'inmet'):
@@ -108,7 +116,7 @@ def verificar(agora=None):
                     publicar=bool(novos), modo='aviso_oficial_regional',
                     aviso_oficial=novos[0] if novos else None, avisos_novos=novos,
                     chave_publicacao=chave, avisos_chaves=chaves,
-                    cidades_consultadas=len(CIDADES), oficiais=oficiais,
+                    cidades_consultadas=len(cidades_oficiais), oficiais=oficiais,
                     avisos_oficiais_correspondentes=novos)
     respostas = {}
     for modelo in MODELOS:
