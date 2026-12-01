@@ -66,7 +66,7 @@ jobs:
           test -s "$OUT_DIR/REEL.mp4"
           cat "$OUT_DIR/consulta.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Checar validade antes de publicar
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publicar)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publicar) || (github.event_name == 'push' && github.event.head_commit.message == 'Recuperar boletim Serra das Araras 01-12-2026 autorizado')
         run: |
           python - <<'PY'
           import json,datetime as d
@@ -74,13 +74,15 @@ jobs:
           r=json.load(open("saida/consulta.json"))
           now=d.datetime.now(ZoneInfo("America/Sao_Paulo"))
           assert 0 <= (now-d.datetime.fromisoformat(r["checked"])).total_seconds() < 7200
+          if "${{ github.event_name }}" == "push":
+              assert now.date() == d.date(2026,12,1), "Recuperação excepcional fora da data autorizada"
           assert all(d.datetime.combine(d.date.fromisoformat(x[0]),d.time(x[1]),now.tzinfo)>now for x in r["rows"])
           PY
           test "$(gh repo view "$GITHUB_REPOSITORY" --json visibility -q .visibility)" = PUBLIC
           gh release create "$TAG" saida/REEL.mp4 saida/CAPA.jpg --target "$GITHUB_SHA" --title "$TAG" --notes "Boletim semanal de trânsito"
       - name: Publicar Reel na conta verificada
         id: publicar
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publicar)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publicar) || (github.event_name == 'push' && github.event.head_commit.message == 'Recuperar boletim Serra das Araras 01-12-2026 autorizado')
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
