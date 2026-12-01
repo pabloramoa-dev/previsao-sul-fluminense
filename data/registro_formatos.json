@@ -719,5 +719,30 @@
     "estrategia": "rodizio_10_municipios_gancho_numero_cta_contextual",
     "media_id": "18250954828314517",
     "publicado_em_utc": "2026-12-01T09:01:21.332009+00:00"
+  },
+  {
+    "formato": "amanha_sulflu_20_25",
+    "gancho": "Porto Real, máxima prevista amanhã: 31 graus. Bairro em foco: Bulhões.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Porto Real, máxima prevista amanhã: 31 graus. Bairro em foco: Bulhões.",
+      "tema": "temperatura",
+      "turno": "noite"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Porto Real",
+    "bairro_destaque": "Bulhões",
+    "cidade_maior_chuva": "Barra do Piraí",
+    "bairro_maior_chuva": "Parque Santana",
+    "maior_chuva_mm": 8.2,
+    "temperatura_destaque": 31,
+    "dia_previsao": "2026-12-02",
+    "quando": "amanhã",
+    "cta": "Manda pra quem vai sair amanhã.",
+    "horario_brt": "18:00",
+    "estrategia": "rodizio_10_municipios_gancho_numero_cta_contextual",
+    "media_id": "18111332801195253",
+    "publicado_em_utc": "2026-12-01T21:00:50.292440+00:00"
   }
 ]
