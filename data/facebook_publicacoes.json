@@ -71,6 +71,18 @@
     "video_id": "1462815185294110",
     "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/alerta-sulflu-oficial-d9dbb5f952f725cb5b02ed4f/ALERTA.mp4"
   },
+  "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|reel|oficial-f7e73dd2d21b4e3e8b9f5a78": {
+    "attempts": 1,
+    "caption_sha": "9d4bf8dbf8bc7dea",
+    "finish_sent": true,
+    "page": "Previsão Sul Fluminense",
+    "permalink": "/reel/1697574035427359/",
+    "published_at": "2026-12-01T15:43:48-03:00",
+    "status": "published",
+    "updated_at": "2026-12-01T15:43:47-03:00",
+    "video_id": "1697574035427359",
+    "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/alerta-sulflu-oficial-f7e73dd2d21b4e3e8b9f5a78/ALERTA.mp4"
+  },
   "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|reel|radar-4502d4abe40e6005c4e5f932fd7eec50-3df30a3634f3eda1962bce0a": {
     "attempts": 1,
     "caption_sha": "85c65b2a8694d718",
@@ -172,6 +184,19 @@
     "updated_at": "2026-11-30T20:21:47-03:00",
     "video_id": "4424018077909327",
     "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/alerta-sulflu-oficial-d9dbb5f952f725cb5b02ed4f/ALERTA.mp4"
+  },
+  "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|story|oficial-f7e73dd2d21b4e3e8b9f5a78": {
+    "attempts": 1,
+    "caption_sha": "9d4bf8dbf8bc7dea",
+    "finish_sent": true,
+    "page": "Previsão Sul Fluminense",
+    "permalink": "/122145844041359388/videos/1470253204532119",
+    "post_id": "1012464364660473",
+    "published_at": "2026-12-01T15:44:03-03:00",
+    "status": "published",
+    "updated_at": "2026-12-01T15:44:03-03:00",
+    "video_id": "1470253204532119",
+    "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/alerta-sulflu-oficial-f7e73dd2d21b4e3e8b9f5a78/ALERTA.mp4"
   },
   "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|story|radar-4502d4abe40e6005c4e5f932fd7eec50-3df30a3634f3eda1962bce0a": {
     "attempts": 1,
