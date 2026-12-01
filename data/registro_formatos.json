@@ -694,5 +694,30 @@
     "estrategia": "rodizio_10_municipios_gancho_numero_cta_contextual",
     "media_id": "17908269540604047",
     "publicado_em_utc": "2026-11-30T21:00:44.329518+00:00"
+  },
+  {
+    "formato": "manha_sulflu_20_25",
+    "gancho": "Resende: previsão de 10,9 milímetros de chuva hoje.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Resende: previsão de 10,9 milímetros de chuva hoje.",
+      "tema": "chuva",
+      "turno": "manha"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Quatis",
+    "bairro_destaque": "Alto Paraíso",
+    "cidade_maior_chuva": "Rio Claro",
+    "bairro_maior_chuva": "Passa Três",
+    "maior_chuva_mm": 22.5,
+    "temperatura_destaque": 27,
+    "dia_previsao": "2026-12-01",
+    "quando": "hoje",
+    "cta": "De qual bairro você nos acompanha?",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_10_municipios_gancho_numero_cta_contextual",
+    "media_id": "18250954828314517",
+    "publicado_em_utc": "2026-12-01T09:01:21.332009+00:00"
   }
 ]
