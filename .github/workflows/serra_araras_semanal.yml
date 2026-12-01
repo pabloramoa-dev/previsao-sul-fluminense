@@ -44,15 +44,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Instalar dependências originais e navegador de consulta
+      - name: Instalar Crawl4AI e Chromium (mesma versão do Direita na Pauta)
         working-directory: motor-rj
         run: |
           sudo apt-get update -q
           sudo apt-get install -y -q ffmpeg espeak-ng libpango1.0-dev libcairo2-dev pkg-config
-          pip install -r requirements/test.txt -r requirements/characters.txt requests beautifulsoup4 playwright lxml
+          pip install -r requirements/test.txt -r requirements/characters.txt requests beautifulsoup4 playwright lxml 'crawl4ai==0.9.6'
           python -m playwright install --with-deps chromium
-          npm ci --prefix video
-          cd video && npx --no-install hyperframes browser ensure
+          if [ "$GITHUB_EVENT_NAME" != push ]; then
+            npm ci --prefix video
+            cd video && npx --no-install hyperframes browser ensure
+          fi
       - name: Consultar Motiva e renderizar cronograma válido
         working-directory: motor-rj
         run: |
@@ -62,11 +64,13 @@ jobs:
             if [ "$tentativa" = 3 ]; then exit 1; fi
             sleep 60
           done
-          python hyperframes/serra_araras_semanal.py --usar-consulta
-          test -s "$OUT_DIR/REEL.mp4"
           cat "$OUT_DIR/consulta.json" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$GITHUB_EVENT_NAME" != push ]; then
+            python hyperframes/serra_araras_semanal.py --usar-consulta
+            test -s "$OUT_DIR/REEL.mp4"
+          fi
       - name: Checar validade antes de publicar
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publicar) || (github.event_name == 'push' && github.event.head_commit.message == 'Recuperar boletim Serra das Araras 01-12-2026 autorizado')
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publicar)
         run: |
           python - <<'PY'
           import json,datetime as d
@@ -74,15 +78,13 @@ jobs:
           r=json.load(open("saida/consulta.json"))
           now=d.datetime.now(ZoneInfo("America/Sao_Paulo"))
           assert 0 <= (now-d.datetime.fromisoformat(r["checked"])).total_seconds() < 7200
-          if "${{ github.event_name }}" == "push":
-              assert now.date() == d.date(2026,12,1), "Recuperação excepcional fora da data autorizada"
           assert all(d.datetime.combine(d.date.fromisoformat(x[0]),d.time(x[1]),now.tzinfo)>now for x in r["rows"])
           PY
           test "$(gh repo view "$GITHUB_REPOSITORY" --json visibility -q .visibility)" = PUBLIC
           gh release create "$TAG" saida/REEL.mp4 saida/CAPA.jpg --target "$GITHUB_SHA" --title "$TAG" --notes "Boletim semanal de trânsito"
       - name: Publicar Reel na conta verificada
         id: publicar
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publicar) || (github.event_name == 'push' && github.event.head_commit.message == 'Recuperar boletim Serra das Araras 01-12-2026 autorizado')
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publicar)
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
