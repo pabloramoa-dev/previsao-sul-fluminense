@@ -35,8 +35,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: pabloramoa-dev/previsao-rj
-          ref: main
+          ref: 91e8aa72e9947575126a92b53cea8f3c5002fff9
           path: motor-rj
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: pabloramoa-dev/previsao-rj
+          ref: 84c05d48ed88c8c1e60600d8c0b04ad1228f87a4
+          path: coleta-rj
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -51,24 +57,56 @@ jobs:
           sudo apt-get install -y -q ffmpeg espeak-ng libpango1.0-dev libcairo2-dev pkg-config
           pip install -r requirements/test.txt -r requirements/characters.txt requests beautifulsoup4 playwright lxml 'crawl4ai==0.9.6'
           python -m playwright install --with-deps chromium
-          if [ "$GITHUB_EVENT_NAME" != push ]; then
-            npm ci --prefix video
-            cd video && npx --no-install hyperframes browser ensure
-          fi
+          npm ci --prefix video
+          (cd video && npx --no-install hyperframes browser ensure)
+          # Mesmo estúdio, identidade e vozes usados pelo boletim SulFlu.
+          # Preservar a entrada de roteiro de trânsito (não chamar coleta meteorológica).
+          git apply --exclude=hyperframes/gerar_hf.py ../estudio/regional.patch
+          git apply ../estudio/bairros_visual.patch
+          git apply ../estudio/vozes.patch
+          python ../estudio/aplicar_pronuncia_horas.py
+          cp ../coleta-rj/hyperframes/serra_araras_semanal.py hyperframes/
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("hyperframes/compor.py")
+          s=p.read_text()
+          old='  tl.fromTo(trilho, {{ x: 0 }}, {{ x: -trilho.scrollWidth / 2, duration: D.dur, ease: "none" }}, 0);'
+          new='  tl.fromTo(trilho, {{ x: 0 }}, {{ x: -Math.min(trilho.scrollWidth / 2, 32 * D.dur), duration: D.dur, ease: "none" }}, 0);'
+          if old in s: p.write_text(s.replace(old,new,1))
+          assert "'bira': {'nome': 'BIRA'," in s and "'bia': {'nome': 'BIA'," in s
+          PY
       - name: Consultar Motiva e renderizar cronograma válido
         working-directory: motor-rj
         run: |
           export OUT_DIR="$GITHUB_WORKSPACE/saida"
-          for tentativa in 1 2 3; do
-            if python hyperframes/serra_araras_semanal.py --consultar; then break; fi
-            if [ "$tentativa" = 3 ]; then exit 1; fi
-            sleep 60
-          done
-          cat "$OUT_DIR/consulta.json" >> "$GITHUB_STEP_SUMMARY"
-          if [ "$GITHUB_EVENT_NAME" != push ]; then
-            python hyperframes/serra_araras_semanal.py --usar-consulta
-            test -s "$OUT_DIR/REEL.mp4"
+          mkdir -p "$OUT_DIR"
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$(TZ=America/Sao_Paulo date +%F)" = "2026-12-01" ]; then
+            # Edição de recuperação para revisão: transcrição humana dos dois
+            # comunicados oficiais conferidos em 01/12; nunca publica por push.
+            python - <<'PY'
+          import datetime as d,json,os
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          now=d.datetime.now(ZoneInfo("America/Sao_Paulo"))
+          base="https://rodovias.motiva.com.br/riosp/noticias/2026/novembro/"
+          sources=[base+"desmontes-de-rochas-na-serra-das-araras-acontecem-nos-dias-1---3/",base+"serra-das-araras-atinge-marco-de-91--das-obras-com-lancamento-de/"]
+          rows=[("2026-12-01",13,15,"Ambos os sentidos","km 233"),("2026-12-01",13,15,"São Paulo","km 225"),("2026-12-02",13,15,"São Paulo","km 233"),("2026-12-03",13,15,"São Paulo","km 225"),("2026-12-03",13,15,"São Paulo","km 233"),("2026-12-05",16,18,"São Paulo","km 225"),("2026-12-05",16,18,"São Paulo","km 233")]
+          rows=[r for r in rows if d.datetime.combine(d.date.fromisoformat(r[0]),d.time(r[1]),now.tzinfo)>now]
+          assert rows
+          report={"rows":rows,"source":sources[0],"sources":sources,"published":"2026-11-27","checked":now.isoformat(),"evidence":[{"url":sources[0],"date":"2026-11-27"},{"url":sources[1],"date":"2026-11-24"}],"mode":"revisao_manual_sem_publicacao"}
+          Path(os.environ["OUT_DIR"],"consulta.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          PY
+          else
+            for tentativa in 1 2 3; do
+              if python hyperframes/serra_araras_semanal.py --consultar; then break; fi
+              if [ "$tentativa" = 3 ]; then exit 1; fi
+              sleep 60
+            done
           fi
+          cat "$OUT_DIR/consulta.json" >> "$GITHUB_STEP_SUMMARY"
+          python hyperframes/serra_araras_semanal.py --usar-consulta
+          test -s "$OUT_DIR/REEL.mp4"
+          test -s "$OUT_DIR/CAPA.jpg"
       - name: Checar validade antes de publicar
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publicar)
         run: |
@@ -142,6 +180,16 @@ jobs:
         if: always()
         with:
           name: serra-araras-semanal
-          path: saida/
+          path: |
+            saida/REEL.mp4
+            saida/REEL_preview_720p.mp4
+            saida/CAPA.jpg
+            saida/LEGENDA.txt
+            saida/consulta.json
+            saida/REEL.quality.json
+            saida/REEL.layout.json
+            saida/REEL.json
+            saida/recibo.json
+            saida/diagnostico-*.txt
           if-no-files-found: warn
           retention-days: 3
