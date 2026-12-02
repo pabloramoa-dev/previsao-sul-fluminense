@@ -107,6 +107,18 @@
     "video_id": "1728148858640977",
     "video_url": "https://github.com/pabloramoa-dev/previsao-modelo/releases/download/radar-dc-a6877def0bbe0f639f4b4a00-46532231784/REEL.mp4"
   },
+  "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|reel|radar-49326850fecf13cd38163a883607e01d-e9451cae6757144a01cce35b": {
+    "attempts": 1,
+    "caption_sha": "9ae8aabcd03cb984",
+    "finish_sent": true,
+    "page": "Previsão Sul Fluminense",
+    "permalink": "/reel/29681083368215264/",
+    "published_at": "2026-12-02T04:33:18-03:00",
+    "status": "published",
+    "updated_at": "2026-12-02T04:33:18-03:00",
+    "video_id": "29681083368215264",
+    "video_url": "https://github.com/pabloramoa-dev/previsao-modelo/releases/download/radar-cemaden-previsao-sul-fluminense-2026-12-02-7154627e35-46832120321/REEL.mp4"
+  },
   "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|reel|teste-facebook-2026-11-29": {
     "attempts": 1,
     "caption_sha": "e94f6ff996b864f8",
@@ -235,5 +247,18 @@
     "updated_at": "2026-11-30T21:08:05-03:00",
     "video_id": "1805924797191416",
     "video_url": "https://github.com/pabloramoa-dev/previsao-modelo/releases/download/radar-dc-a6877def0bbe0f639f4b4a00-46532231784/REEL.mp4"
+  },
+  "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|story|radar-49326850fecf13cd38163a883607e01d-e9451cae6757144a01cce35b": {
+    "attempts": 1,
+    "caption_sha": "9ae8aabcd03cb984",
+    "finish_sent": true,
+    "page": "Previsão Sul Fluminense",
+    "permalink": "/122145844041359388/videos/1797112161355237",
+    "post_id": "2400425504059582",
+    "published_at": "2026-12-02T04:33:31-03:00",
+    "status": "published",
+    "updated_at": "2026-12-02T04:33:31-03:00",
+    "video_id": "1797112161355237",
+    "video_url": "https://github.com/pabloramoa-dev/previsao-modelo/releases/download/radar-cemaden-previsao-sul-fluminense-2026-12-02-7154627e35-46832120321/REEL.mp4"
   }
 }
