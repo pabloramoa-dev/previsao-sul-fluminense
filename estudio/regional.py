@@ -191,6 +191,8 @@ def preparar_boletim(dia, personagem, destino):
         cidade["bairro"] = bairro_do_dia(cidade["nome"], data_publicacao, personagem)
     quando = "hoje" if manha else "amanhã"
     nome = "Bira" if manha else "Bia"
+    # Piloto editorial: somente o boletim noturno de 02/12/2026 (previsão de 03/12).
+    piloto_rj = not manha and str(dia["data"])[:10] == "2026-12-03" and data_publicacao.isoformat() == "2026-12-02"
     destaque = cidades[0]
     temperatura = round(destaque["max"])
     bairro = destaque.get("bairro")
@@ -199,7 +201,7 @@ def preparar_boletim(dia, personagem, destino):
     if info["tema"] == "temperatura":
         info = gancho_info([destaque], dia["data"], quando, ancora=destaque, canal="sulflu")
     abertura = info["fala"]
-    if bairro and info["local"] == destaque["nome"]:
+    if bairro and info["local"] == destaque["nome"] and not piloto_rj:
         abertura += f" Bairro em foco: {bairro}."
     # Minima e maxima continuam visiveis; fala resumida abre espaco para os bairros.
     outras = [f"{c['nome']}, {num2words(round(c['max']), lang='pt_BR')}"
@@ -238,6 +240,9 @@ def preparar_boletim(dia, personagem, destino):
     else:
         frase_chuva = "Sem chuva significativa prevista entre as cidades monitoradas."
         texto_chuva = frase_chuva
+    if piloto_rj and not fortes and tem_chuva:
+        frase_chuva = (f"Maior chuva em {pico['nome']}: "
+                       f"{num2words(mm, lang='pt_BR')} milímetros.")
     # CTA único, útil e atrelado aos dados reais do boletim.
     if tem_chuva and pico["nome"] == destaque["nome"]:
         chamada = f"Envia pra quem mora em {destaque['nome']} e precisa se preparar pra chuva."
@@ -279,6 +284,25 @@ def preparar_boletim(dia, personagem, destino):
     legenda.extend(["", "☔ " + texto_chuva,
                     "Bairros são referências locais; a chuva é prevista para o município."])
     legenda += ["", chamada, "", "@previsaosulflu #SulFluminense #PrevisãoDoTempo"]
+    if piloto_rj and not fortes:
+        mais_fria = min(cidades, key=lambda c: c["max"])
+        mais_quente = max(cidades, key=lambda c: c["max"])
+        baixa, alta = round(mais_fria["max"]), round(mais_quente["max"])
+        faixa = (f"Máxima de {alta}° nas cinco cidades exibidas" if baixa == alta else
+                 f"Máximas entre {baixa}° em {mais_fria['nome']} e {alta}° em {mais_quente['nome']}")
+        legenda = ["Amanhã no Sul Fluminense: o tempo fica assim.", "", "🌡️ " + faixa,
+                   "☔ " + texto_chuva]
+        ventos = [c for c in dia["cidades"] if isinstance(c.get("rajada_kmh"), (int, float))
+                  and not isinstance(c.get("rajada_kmh"), bool) and isfinite(c["rajada_kmh"])]
+        if ventos:
+            vento = max(ventos, key=lambda c: c["rajada_kmh"])
+            legenda.append(f"💨 Rajadas de até {vento['rajada_kmh']:g} km/h em {vento['nome']}")
+        legenda += [""] + [f"📍 {c['nome']}: {round(c['min'])}° / {round(c['max'])}°" for c in cidades]
+        legenda += ["", "Amanhã cedo tem atualização. " + chamada]
+        fonte = dia.get("fonte")
+        if fonte in ("open-meteo", "met.no"):
+            legenda += ["", "📊 Fonte dos dados: " + ("Open-Meteo" if fonte == "open-meteo" else "MET Norway (met.no)")]
+        legenda += ["", "@previsaosulflu #PrevisaoSulFlu #TempoAmanha #SulFluminense"]
     (destino / "LEGENDA.txt").write_text("\n".join(legenda) + "\n", encoding="utf-8")
     ficha = {
         "formato": "manha_sulflu_20_25" if manha else "amanha_sulflu_20_25",
@@ -298,7 +322,8 @@ def preparar_boletim(dia, personagem, destino):
         "quando": quando,
         "cta": chamada,
         "horario_brt": "06:00" if manha else "18:00",
-        "estrategia": "rodizio_10_municipios_gancho_numero_cta_contextual",
+        "estrategia": ("piloto_rj_noturno_20261202" if piloto_rj and not fortes else
+                       "rodizio_10_municipios_gancho_numero_cta_contextual"),
     }
     (destino / "REEL.metadata.json").write_text(
         json.dumps(ficha, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
