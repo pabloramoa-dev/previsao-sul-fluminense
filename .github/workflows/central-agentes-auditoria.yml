@@ -1,0 +1,55 @@
+name: Central de agentes - auditoria piloto
+on:
+  workflow_dispatch:
+  schedule:
+    # Horário de Brasília (UTC-3): 05:30, 06:40, 11:30, 18:40 e 21:00
+    - cron: '30 8 * * *'
+    - cron: '40 9 * * *'
+    - cron: '30 14 * * *'
+    - cron: '40 21 * * *'
+    - cron: '0 0 * * *'
+  pull_request:
+    paths:
+      - 'scripts/central_agentes_auditoria.py'
+      - '.github/workflows/central-agentes-auditoria.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: central-agentes-auditoria
+  cancel-in-progress: false
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validar sintaxe e regras de classificação
+        run: |
+          python3 -m py_compile scripts/central_agentes_auditoria.py
+          python3 - <<'PY'
+          import runpy
+          m = runpy.run_path('scripts/central_agentes_auditoria.py')
+          classify = m['classify']
+          assert classify({'status':'in_progress'}) == 'PENDENTE'
+          assert classify({'status':'completed','conclusion':'failure'}) == 'FALHA'
+          assert classify({'status':'completed','conclusion':'success'}) == 'WORKFLOW_OK'
+          assert classify({'status':'completed','conclusion':'skipped'}) == 'REVISAR'
+          PY
+      - name: Supervisor e diagnóstico dos nove repositórios
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/central_agentes_auditoria.py
+      - name: Guardar relatório
+        if: github.event_name != 'pull_request' && success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: central-relatorio
+          path: |
+            central-relatorio.md
+            central-relatorio.json
+          retention-days: 3
+          if-no-files-found: error
