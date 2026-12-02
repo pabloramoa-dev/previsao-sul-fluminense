@@ -744,5 +744,30 @@
     "estrategia": "rodizio_10_municipios_gancho_numero_cta_contextual",
     "media_id": "18111332801195253",
     "publicado_em_utc": "2026-12-01T21:00:50.292440+00:00"
+  },
+  {
+    "formato": "manha_sulflu_20_25",
+    "gancho": "Em Barra Mansa, hoje, máxima de 32 graus. Bairro em foco: Vila Coringa.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Em Barra Mansa, hoje, máxima de 32 graus. Bairro em foco: Vila Coringa.",
+      "tema": "temperatura",
+      "turno": "manha"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Barra Mansa",
+    "bairro_destaque": "Vila Coringa",
+    "cidade_maior_chuva": "Barra do Piraí",
+    "bairro_maior_chuva": "Parque Santana",
+    "maior_chuva_mm": 9.8,
+    "temperatura_destaque": 32,
+    "dia_previsao": "2026-12-02",
+    "quando": "hoje",
+    "cta": "Acompanhe o perfil para novos boletins.",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_10_municipios_gancho_numero_cta_contextual",
+    "media_id": "18082168574768445",
+    "publicado_em_utc": "2026-12-02T09:00:46.297237+00:00"
   }
 ]
