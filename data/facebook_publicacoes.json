@@ -131,6 +131,17 @@
     "video_id": "2212129816342018",
     "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/alerta-sulflu-oficial-4b6b673927972ffaf8996d10/ALERTA.mp4"
   },
+  "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|reel|oficial-5075091307f6202a08c0d101": {
+    "attempts": 1,
+    "caption_sha": "5217b9d4e9112483",
+    "error": "confirmação: ID/PARÂMETRO: HTTP 400 code=100 sub=33 GraphMethodException: Unsupported get request. Object with ID '1847729233546447' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+    "finish_sent": true,
+    "page": "Previsão Sul Fluminense",
+    "status": "unknown",
+    "updated_at": "2026-12-03T11:02:03-03:00",
+    "video_id": "1847729233546447",
+    "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/alerta-sulflu-oficial-5075091307f6202a08c0d101/ALERTA.mp4"
+  },
   "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|reel|oficial-807c264f2704f212f78126da": {
     "attempts": 1,
     "caption_sha": "0fc4aa3e6155afc3",
@@ -369,6 +380,19 @@
     "updated_at": "2026-11-30T11:15:36-03:00",
     "video_id": "1839272267014174",
     "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/alerta-sulflu-oficial-4b6b673927972ffaf8996d10/ALERTA.mp4"
+  },
+  "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|story|oficial-5075091307f6202a08c0d101": {
+    "attempts": 1,
+    "caption_sha": "5217b9d4e9112483",
+    "finish_sent": true,
+    "page": "Previsão Sul Fluminense",
+    "permalink": "/122145844041359388/videos/1687180272985627",
+    "post_id": "1508562711197350",
+    "published_at": "2026-12-03T11:02:16-03:00",
+    "status": "published",
+    "updated_at": "2026-12-03T11:02:16-03:00",
+    "video_id": "1687180272985627",
+    "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/alerta-sulflu-oficial-5075091307f6202a08c0d101/ALERTA.mp4"
   },
   "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|story|oficial-807c264f2704f212f78126da": {
     "attempts": 1,
