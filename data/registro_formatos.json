@@ -819,5 +819,30 @@
     "estrategia": "rodizio_10_municipios_gancho_numero_cta_contextual",
     "media_id": "18102082568221434",
     "publicado_em_utc": "2026-12-03T09:00:53.060944+00:00"
+  },
+  {
+    "formato": "amanha_sulflu_20_25",
+    "gancho": "Barra do Piraí, o termômetro pode chegar a 21 graus amanhã. Bairro em foco: Roseira.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Barra do Piraí, o termômetro pode chegar a 21 graus amanhã. Bairro em foco: Roseira.",
+      "tema": "temperatura",
+      "turno": "noite"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Barra do Piraí",
+    "bairro_destaque": "Roseira",
+    "cidade_maior_chuva": "Barra do Piraí",
+    "bairro_maior_chuva": "Roseira",
+    "maior_chuva_mm": 2.0,
+    "temperatura_destaque": 21,
+    "dia_previsao": "2026-12-04",
+    "quando": "amanhã",
+    "cta": "Manda pra quem vai sair amanhã.",
+    "horario_brt": "18:00",
+    "estrategia": "rodizio_10_municipios_gancho_numero_cta_contextual",
+    "media_id": "17927065866451867",
+    "publicado_em_utc": "2026-12-03T21:00:48.527033+00:00"
   }
 ]
