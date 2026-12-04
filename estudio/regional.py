@@ -118,32 +118,12 @@ def gancho_rotativo(locs, data, quando, *, ancora=None, canal=""):
     return gancho_info(locs, data, quando, ancora=ancora, canal=canal)["fala"]
 
 
-def engajamento_rotativo(data, quando, local="", canal=""):
-    """Um pedido útil por edição, com rodízio independente do gancho."""
-    from datetime import date, timedelta
-    try:
-        dia = date.fromisoformat(str(data)[:10])
-    except (ValueError, TypeError):
-        dia = date.today()
-    noite = quando == "amanhã"
-    # Retenção: um CTA contextual; preserva o pedido de compartilhamento noturno.
-    if noite:
-        return "Manda pra quem vai sair amanhã."
+CTA_PREVISAO = "Digite aqui o nome da sua cidade ou do seu bairro que eu te falo a previsão."
 
-    pub = dia - timedelta(days=int(noite))
-    slot = pub.toordinal() * 2 + int(noite) + sum(ord(ch) for ch in canal)
-    familias = (
-        ("Envie a previsão a quem vai sair.", "Compartilhe com quem mora na região.", "Manda pra quem precisa dessa previsão.", "Envie para quem vai viajar."),
-        ("Qual sua cidade? Comente aqui.", "Como está o tempo aí? Comente.", "De qual bairro você nos acompanha?", "Qual cidade quer ver por aqui?"),
-        ("Salve para consultar antes de sair.", "Guarde esta previsão para seu dia.", "Salve o boletim para planejar.", "Salve para conferir mais tarde."),
-        ("Siga para acompanhar a previsão diária.", "Siga e acompanhe o tempo na região.", "Acompanhe o perfil para novos boletins.", "Siga para conferir a próxima previsão."),
-    )
-    if local and slot % len(familias) == 0:
-        return (f"Envie a previsão para alguém de {local}.",
-                f"Manda pra quem mora em {local} conferir a previsão.",
-                f"Compartilhe com quem vai sair em {local}.",
-                f"Envie para quem conhece alguém de {local}.")[(slot // len(familias)) % 4]
-    return familias[slot % len(familias)][(slot // len(familias)) % 4]
+
+def engajamento_rotativo(data, quando, local="", canal=""):
+    """Convite fixo no encerramento de todos os boletins."""
+    return CTA_PREVISAO
 
 
 def escolher_destaque(cidades, data_publicacao=None, personagem="bira"):
@@ -243,27 +223,15 @@ def preparar_boletim(dia, personagem, destino):
     if piloto_rj and not fortes and tem_chuva:
         frase_chuva = (f"Maior chuva em {pico['nome']}: "
                        f"{num2words(mm, lang='pt_BR')} milímetros.")
-    # CTA único, útil e atrelado aos dados reais do boletim.
-    if tem_chuva and pico["nome"] == destaque["nome"]:
-        chamada = f"Envia pra quem mora em {destaque['nome']} e precisa se preparar pra chuva."
-    elif tem_chuva:
-        chamada = f"Envia pra quem conhece alguém em {pico['nome']}."
-    elif temperatura >= 32:
-        chamada = f"Envia pra quem vai sair no calor de {destaque['nome']}."
-    elif temperatura <= 17:
-        chamada = f"Envia pra quem vai sair cedo em {destaque['nome']}."
-    else:
-        chamada = f"Envia pra alguém de {destaque['nome']} conferir a previsão."
-    chamada = engajamento_rotativo(dia["data"], quando, destaque["nome"], "sulflu")
-    if fortes:
-        chamada = "Compartilhe com quem mora nessas regiões."
+    # O CTA é fixo, inclusive em dia de chuva intensa.
+    chamada = CTA_PREVISAO
     def batida(tipo, fala, **dados):
         return {"tipo": tipo, "fala": fala, "legenda": fala, "dados": dados}
     batidas = [
         batida("frase", abertura),
         batida("resumo", previsoes, cidades=cidades, titulo="CIDADES E BAIRROS"),
         batida("frase", frase_chuva),
-        batida("cta", chamada, chamada="ACOMPANHE A PREVISÃO"),
+        batida("cta", chamada, chamada="DIGITE SUA CIDADE OU BAIRRO"),
     ]
     bloco = {"date": dia["data"], "locations": [
         {"max_c": c["max"], "rain_mm": c.get("chuva_mm", 0)} for c in cidades
@@ -323,7 +291,7 @@ def preparar_boletim(dia, personagem, destino):
         "cta": chamada,
         "horario_brt": "06:00" if manha else "18:00",
         "estrategia": ("piloto_rj_noturno_20261202" if piloto_rj and not fortes else
-                       "rodizio_10_municipios_gancho_numero_cta_contextual"),
+                       "rodizio_10_municipios_gancho_numero_cta_fixo"),
     }
     (destino / "REEL.metadata.json").write_text(
         json.dumps(ficha, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
