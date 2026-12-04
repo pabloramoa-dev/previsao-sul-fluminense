@@ -4,6 +4,9 @@ from datetime import datetime
 from pathlib import Path
 from tools.areas_alagamento import resumo, cidades_com_chuva_intensa
 
+CTA_PREVISAO = "Digite aqui o nome da sua cidade ou do seu bairro que eu te falo a previsão."
+CTA_TELA = "DIGITE SUA CIDADE OU BAIRRO"
+
 NOMES = {'temporal': 'risco de temporal', 'chuva': 'chuva intensa',
          'granizo': 'possibilidade de granizo', 'vento': 'ventos fortes', 'ciclone': 'aviso de ciclone'}
 
@@ -39,7 +42,7 @@ def preparar_boletim(rel, personagem, destino):
                 f"Atenção em {e['local']}: {trechos}. "
                 "São áreas com histórico de alagamento, não uma cheia confirmada."))
     batidas += [batida('frase', fechamento),
-                batida('cta', 'Compartilhe com quem está nessa região.', chamada='COMPARTILHE')]
+                batida('cta', CTA_PREVISAO, chamada=CTA_TELA)]
     destino = Path(destino)
     destino.mkdir(parents=True, exist_ok=True)
     linhas = [abertura, detalhe, fechamento, '', 'Outras previsões corroboradas:']
@@ -97,12 +100,12 @@ def preparar_ciclone_oficial(rel, destino):
                "A presença do fenômeno e seus efeitos não são uniformes.")
     cautela = ("Confira as orientações do INMET e da Defesa Civil. "
                "Evite áreas expostas a ventos intensos e não atravesse locais alagados.")
-    fecho = "Compartilhe este aviso com quem mora na região."
+    fecho = CTA_PREVISAO
     def b(tipo, fala, **dados):
         return {'tipo':tipo, 'fala':fala, 'legenda':fala, 'dados':dados}
     batidas = [b('frase',abertura),
                b('alerta',detalhe,titulo='AVISO OFICIAL DE CICLONE',detalhe=locais),
-               b('frase',cautela),b('cta',fecho,chamada='COMPARTILHE')]
+               b('frase',cautela),b('cta',fecho,chamada=CTA_TELA)]
     destino = Path(destino)
     destino.mkdir(parents=True,exist_ok=True)
     legenda = ('AVISO OFICIAL INMET — CICLONE | SUL FLUMINENSE\\n\\n'
@@ -139,7 +142,7 @@ def preparar_aviso_oficial(rel, destino):
                "ventos de 40 a 60 quilômetros por hora e queda de granizo.")
     cautela = ("O nível amarelo indica perigo potencial. Não significa temporal certo em toda a região. "
                "Durante rajadas, evite ficar sob árvores e acompanhe a Defesa Civil.")
-    fecho = "Compartilhe este aviso com quem mora no Sul Fluminense."
+    fecho = CTA_PREVISAO
     def b(tipo, fala, **dados):
         return {'tipo': tipo, 'fala': fala, 'legenda': fala, 'dados': dados}
     # Rodízio editorial ENTRE municípios cobertos pelo aviso; a escolha não
@@ -151,7 +154,7 @@ def preparar_aviso_oficial(rel, destino):
     batidas = [b('frase', abertura), b('alerta', detalhe, titulo='ALERTA AMARELO DO INMET',
                  detalhe='RISCO DE TEMPESTADE'),
                b('frase', contexto),
-               b('frase', cautela), b('cta', fecho, chamada='COMPARTILHE')]
+               b('frase', cautela), b('cta', fecho, chamada=CTA_TELA)]
     destino = Path(destino)
     destino.mkdir(parents=True, exist_ok=True)
     cidades = ', '.join(aviso['cidades'])
@@ -189,11 +192,11 @@ def preparar_defesa_civil(rel, destino):
     abertura = f"Atenção, {locais}! A Defesa Civil emitiu aviso de {evento.lower()}, nível {nivel}."
     detalhe = f"O aviso vale {periodo}. Não significa ocorrência confirmada."
     cautela = (aviso.get('instrucoes') or "Acompanhe as orientações da Defesa Civil.")[:350]
-    fecho = "Em emergência, ligue 199 ou 193. Compartilhe com quem mora na região."
+    fecho = "Em emergência, ligue 199 ou 193. " + CTA_PREVISAO
     def b(tipo, fala, **dados):
         return {'tipo':tipo,'fala':fala,'legenda':fala,'dados':dados}
     batidas = [b('frase',abertura), b('alerta',detalhe,titulo='AVISO DEFESA CIVIL',detalhe=locais),
-               b('frase',cautela), b('cta',fecho,chamada='COMPARTILHE')]
+               b('frase',cautela), b('cta',fecho,chamada=CTA_TELA)]
     destino = Path(destino)
     destino.mkdir(parents=True,exist_ok=True)
     legenda = f"AVISO OFICIAL DEFESA CIVIL — {evento} | {nivel}. Validade {periodo}. Municípios: " + ', '.join(nomes)
@@ -238,6 +241,10 @@ def preparar_avisos_regionais(rel, destino):
                        "Publicação somente com autorização. Não se exponha a riscos.")
         if len(legenda+complemento)<=2200:
             legenda+=complemento
+    # Depois das orientações e da colaboração segura, o convite sempre encerra o vídeo.
+    batidas.append(dict(tipo="cta", fala=CTA_PREVISAO, legenda=CTA_PREVISAO,
+                        quem="bira" if batidas[-1].get("quem")=="bia" else "bia",
+                        dados=dict(chamada=CTA_TELA)))
     destino=Path(destino)
     destino.mkdir(parents=True,exist_ok=True)
     (destino/'LEGENDA.txt').write_text(legenda,encoding='utf-8')
