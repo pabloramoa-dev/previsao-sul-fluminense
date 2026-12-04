@@ -281,6 +281,10 @@ def _get(caminho, params, timeout=60):
         raise SystemExit(f"erro da Graph API em {caminho}: HTTP {e.code}\n{e.read().decode()}")
 
 
+class ContainerFalhou(SystemExit):
+    """Estado terminal antes de enviar media_publish."""
+
+
 def esperar_container(cid, token, limite=900, intervalo=6):
     """Vídeo demora pra processar. Sem esta espera, o media_publish falha.
 
@@ -297,30 +301,64 @@ def esperar_container(cid, token, limite=900, intervalo=6):
         if st == "FINISHED":
             print(f"  container pronto em {int(time.time()-inicio)}s")
             return True
+        if st == "PUBLISHED":
+            raise SystemExit("Container já publicado; reconciliar ID sem novo envio.")
         if st in ("ERROR", "EXPIRED"):
-            raise SystemExit(f"container falhou: {st} — {r.get('status')}")
+            raise ContainerFalhou(f"container falhou: {st} — {r.get('status')}")
         print(f"  processando... ({st}, {int(time.time()-inicio)}s)")
         time.sleep(intervalo)
     raise SystemExit(f"container não ficou pronto em {limite}s")
 
 
-def publicar_com_retentativa(ig_user, cid, token, tentativas=4, espera=15):
-    """Republica se o media_publish falhar logo após o container ficar pronto.
+def publicar_com_retentativa(ig_user, cid, token, tentativas=2, espera=15):
+    """Uma segunda tentativa só para Media Not Found e container ainda FINISHED."""
+    try:
+        return _post(f"{ig_user}/media_publish",
+                     {"creation_id": cid, "access_token": token})
+    except SystemExit as exc:
+        msg = str(exc).casefold()
+        if tentativas < 2 or "media not found" not in msg or "http 400" not in msg:
+            raise
+        time.sleep(espera)
+        estado = _get(cid, {"fields": "status_code", "access_token": token})
+        if estado.get("status_code") != "FINISHED":
+            raise SystemExit("Container não está FINISHED; não repetir media_publish.")
+        return _post(f"{ig_user}/media_publish",
+                     {"creation_id": cid, "access_token": token})
 
-    É uma inconsistência conhecida da Meta: o container é reportado FINISHED mas
-    o publish ainda responde "Media Not Found" por alguns segundos. O bot de
-    imagens já tratava isso nos stories; para Reels vale o mesmo cuidado.
-    """
-    for n in range(1, tentativas + 1):
-        try:
-            return _post(f"{ig_user}/media_publish",
-                         {"creation_id": cid, "access_token": token})
-        except SystemExit as e:
-            if n == tentativas:
-                raise
-            print(f"  publish falhou (tentativa {n}/{tentativas}): {e}")
-            print(f"  repetindo em {espera}s...")
-            time.sleep(espera)
+
+def criar_e_preparar(ig_user, corpo, token, video_local=None):
+    """Fallback único para upload local após erro terminal ANTES de publicar."""
+    cid = str(_post(f"{ig_user}/media", corpo)["id"])
+    print(f"  container {cid}")
+    try:
+        esperar_container(cid, token)
+        return cid
+    except ContainerFalhou:
+        if not video_local:
+            raise
+        video = Path(video_local)
+        if not video.is_file() or video.stat().st_size <= 0:
+            raise SystemExit("MP4 local ausente; sem novo envio.")
+        print("Container de URL falhou antes de publicar; um único upload local.")
+        payload = dict(corpo)
+        payload.pop("video_url", None)
+        payload["upload_type"] = "resumable"
+        novo = _post(f"{ig_user}/media", payload)
+        cid, uri = str(novo["id"]), novo.get("uri", "")
+        destino = urllib.parse.urlparse(uri)
+        if not cid.isdecimal() or destino.scheme != "https" or destino.hostname != "rupload.facebook.com":
+            raise SystemExit("Destino de upload inválido; sem novo envio.")
+        import requests
+        with video.open("rb") as stream:
+            resposta = requests.post(uri, headers={"Authorization": "OAuth " + token,
+                "offset": "0", "file_size": str(video.stat().st_size),
+                "Content-Type": "application/octet-stream"}, data=stream,
+                timeout=180, allow_redirects=False)
+        if not resposta.ok:
+            raise SystemExit(f"Upload local rejeitado: HTTP {resposta.status_code}")
+        esperar_container(cid, token)
+        return cid
 
 
 def texto_primeiro_comentario(dia: dict, voz: str = "ranzinza") -> str:
@@ -362,6 +400,7 @@ def cota(ig_user, token):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--video", required=True, help="URL pública do MP4")
+    ap.add_argument("--video-local", help="MP4 validado para um fallback seguro de upload")
     ap.add_argument("--dados", help="dia.json — dispensável com --legenda-arquivo")
     ap.add_argument("--legenda-arquivo",
                     help="legenda já pronta (ex.: LEGENDA.txt do Mito ou Verdade); "
@@ -427,12 +466,7 @@ def main():
     if a.capa_url:
         print(f"  capa: imagem {a.capa_url}")
         corpo_reel["cover_url"] = a.capa_url
-    r = _post(f"{ig_user}/media", corpo_reel)
-    cid = r["id"]
-    print(f"  container {cid}")
-
-    print("[2/3] aguardando o processamento do vídeo")
-    esperar_container(cid, token)
+    cid = criar_e_preparar(ig_user, corpo_reel, token, a.video_local)
 
     print("[3/3] publicando")
     pub = publicar_com_retentativa(ig_user, cid, token)
@@ -456,15 +490,12 @@ def main():
     if not a.sem_stories:
         try:
             print("[4/5] criando o container do Story")
-            rs = _post(f"{ig_user}/media", {
+            sid = criar_e_preparar(ig_user, {
                 "media_type": "STORIES",
                 "video_url": a.video,
                 "access_token": token,
-            })
-            sid = rs["id"]
-            print(f"  container {sid}")
-            print("[5/5] aguardando o processamento e publicando o Story")
-            esperar_container(sid, token)
+            }, token, a.video_local)
+            print("[5/5] publicando o Story")
             pubs = publicar_com_retentativa(ig_user, sid, token)
             print(f"story publicado: media id {pubs.get('id')}")
         except SystemExit as e:
