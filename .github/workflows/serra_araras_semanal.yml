@@ -68,6 +68,14 @@ jobs:
           cp ../coleta-rj/hyperframes/serra_araras_semanal.py hyperframes/
           python - <<'PY'
           from pathlib import Path
+          # O coletor de trânsito fica fixado no SHA aprovado; adaptar apenas o encerramento SulFlu.
+          transito = Path("hyperframes/serra_araras_semanal.py")
+          codigo = transito.read_text(encoding="utf-8")
+          antigo_cta = 'Consulte a concessionária antes de viajar. Envie para quem vai dirigir na Via Dutra nessa semana!'
+          novo_cta = antigo_cta + ' Digite aqui o nome da sua cidade ou do seu bairro que eu te falo a previsão.'
+          if codigo.count(antigo_cta) != 1:
+              raise RuntimeError('Encerramento do trânsito mudou; conferir antes de publicar')
+          transito.write_text(codigo.replace(antigo_cta, novo_cta, 1), encoding="utf-8")
           p=Path("hyperframes/compor.py")
           s=p.read_text()
           old='  tl.fromTo(trilho, {{ x: 0 }}, {{ x: -trilho.scrollWidth / 2, duration: D.dur, ease: "none" }}, 0);'
