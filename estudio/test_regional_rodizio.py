@@ -51,6 +51,21 @@ class RodizioRegional(unittest.TestCase):
             self.assertEqual(meta["cta"], batidas[-1]["fala"])
             self.assertEqual(len([b for b in batidas if b["tipo"] == "cta"]), 1)
 
+    def test_encerramento_fixo_em_ambos_os_turnos_e_chuva_intensa(self):
+        esperado = "Digite aqui o nome da sua cidade ou do seu bairro que eu te falo a previsão."
+        for personagem in ("bira", "bia"):
+            for chuva in (0, 60):
+                dados = {"data": "2026-11-16", "cidades": fixture()}
+                dados["cidades"][0]["chuva_mm"] = chuva
+                with self.subTest(personagem=personagem, chuva=chuva), tempfile.TemporaryDirectory() as tmp:
+                    with patch("regional.datetime") as tempo:
+                        tempo.now.return_value.date.return_value = date(2026, 11, 16)
+                        _, _, batidas = preparar_boletim(dados, personagem, tmp)
+                    self.assertEqual(batidas[-1]["fala"], esperado)
+                    self.assertEqual(batidas[-1]["tipo"], "cta")
+                    self.assertEqual(batidas[-1]["dados"]["chamada"], "DIGITE SUA CIDADE OU BAIRRO")
+                    self.assertEqual(sum(b["fala"] == esperado for b in batidas), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
