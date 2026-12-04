@@ -52,7 +52,7 @@ class RodizioRegional(unittest.TestCase):
             self.assertEqual(len([b for b in batidas if b["tipo"] == "cta"]), 1)
 
     def test_encerramento_fixo_em_ambos_os_turnos_e_chuva_intensa(self):
-        esperado = "Digite aqui o nome da sua cidade ou do seu bairro que eu te falo a previsão."
+        esperado = "Digite aqui o nome da sua cidade que eu te falo a previsão atualizada."
         for personagem in ("bira", "bia"):
             for chuva in (0, 60):
                 dados = {"data": "2026-11-16", "cidades": fixture()}

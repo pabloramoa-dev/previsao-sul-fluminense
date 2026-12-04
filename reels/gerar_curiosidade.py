@@ -161,9 +161,9 @@ def montar_roteiro(item, personagem, data=None):
 
     # 7. fecho + CTA duplo (seguir + bairro)
     add(rnd.choice(FECHOS[personagem]))
-    add(rnd.choice(CTA_DUPLO[personagem]), tipo="cta",
-        chamada="SEGUE + BAIRRO NA DM",
-        sub="manda o nome e recebe hoje + amanhã")
+    add("Digite aqui o nome da sua cidade que eu te falo a previsão atualizada.", tipo="cta",
+        chamada="COMENTE SUA CIDADE",
+        sub="Previsão atualizada")
     return batidas
 
 

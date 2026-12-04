@@ -764,8 +764,8 @@ def montar_roteiro(dados):
             tipo="chuva", cidade=pico)
 
     add(rnd.choice(FECHOS), tipo="fecho")
-    add(rnd.choice(CTA), tipo="cta", chamada="TEU BAIRRO NA DM",
-        sub="manda o nome e recebe hoje + amanhã")
+    add("Digite aqui o nome da sua cidade que eu te falo a previsão atualizada.", tipo="cta", chamada="COMENTE SUA CIDADE",
+        sub="Previsão atualizada")
     return batidas
 
 
