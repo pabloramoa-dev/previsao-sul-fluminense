@@ -126,7 +126,7 @@ def _publicado_registro_formatos(registro, turno, dia):
     quando = "hoje" if turno == "manha" else "amanhã"
     for item in reversed(registro or []):
         em = item.get("publicado_em_utc")
-        if not (item.get("media_id") and em and item.get("quando") == quando):
+        if not (item.get("media_id") and em and str(item.get("quando", "")).replace("ã", "a") == quando.replace("ã", "a")):
             continue
         if datetime.fromisoformat(em.replace("Z", "+00:00")).astimezone(FUSO).date().isoformat() == dia:
             return item
