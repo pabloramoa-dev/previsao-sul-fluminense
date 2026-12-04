@@ -149,7 +149,7 @@ jobs:
           # de postar: se o Instagram falhar, o Facebook ainda publica.
           echo "video_url=$url/REEL.mp4" >> "$GITHUB_OUTPUT"
           echo "dedupe_key=boletim-$PERSONAGEM-$(date +%F)" >> "$GITHUB_OUTPUT"
-          python reels/postar_reel.py --video "$url/REEL.mp4" --capa-url "$url/CAPA.jpg" --metadata-arquivo saida/REEL.metadata.json --legenda-arquivo saida/LEGENDA.txt
+          python reels/postar_reel.py --video "$url/REEL.mp4" --video-local saida/REEL.mp4 --capa-url "$url/CAPA.jpg" --metadata-arquivo saida/REEL.metadata.json --legenda-arquivo saida/LEGENDA.txt
           # Com o Facebook ligado, quem apaga o Release é o job `facebook`, depois
           # de publicar (sobra apagada pelo limpeza-releases.yml em 2 dias).
           if [ "$FACEBOOK_PUBLISH_ENABLED" != "true" ]; then
