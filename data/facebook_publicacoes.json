@@ -119,6 +119,18 @@
     "video_id": "1946466726519242",
     "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/alerta-sulflu-oficial-25079fade8c70b8fa936e4a7/ALERTA.mp4"
   },
+  "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|reel|oficial-2978772eb60052abef614e4d": {
+    "attempts": 1,
+    "caption_sha": "1d2b6b95010ac9bd",
+    "finish_sent": true,
+    "page": "Previsão Sul Fluminense",
+    "permalink": "/reel/1180793364369611/",
+    "published_at": "2026-12-03T23:01:26-03:00",
+    "status": "published",
+    "updated_at": "2026-12-03T23:01:25-03:00",
+    "video_id": "1180793364369611",
+    "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/alerta-sulflu-oficial-2978772eb60052abef614e4d/ALERTA.mp4"
+  },
   "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|reel|oficial-3d361b0565e8c0b4c4e2b103": {
     "attempts": 1,
     "caption_sha": "b126a02014042a8d",
@@ -379,6 +391,19 @@
     "updated_at": "2026-12-02T08:51:02-03:00",
     "video_id": "1960847371451604",
     "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/alerta-sulflu-oficial-25079fade8c70b8fa936e4a7/ALERTA.mp4"
+  },
+  "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|story|oficial-2978772eb60052abef614e4d": {
+    "attempts": 1,
+    "caption_sha": "1d2b6b95010ac9bd",
+    "finish_sent": true,
+    "page": "Previsão Sul Fluminense",
+    "permalink": "/122145844041359388/videos/1335604201992564",
+    "post_id": "1819881469110288",
+    "published_at": "2026-12-03T23:01:39-03:00",
+    "status": "published",
+    "updated_at": "2026-12-03T23:01:39-03:00",
+    "video_id": "1335604201992564",
+    "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/alerta-sulflu-oficial-2978772eb60052abef614e4d/ALERTA.mp4"
   },
   "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|story|oficial-3d361b0565e8c0b4c4e2b103": {
     "attempts": 1,
