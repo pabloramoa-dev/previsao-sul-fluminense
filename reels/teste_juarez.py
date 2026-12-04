@@ -143,11 +143,11 @@ print("o FECHO fixo — a ultima fala de todo Reel, nos dois modos:")
 # paridade, ou deixar de ser o ultimo, o habito que ele constroi some junto — e
 # isso nao aparece em lugar nenhum, so no numero de seguidores tres semanas
 # depois. Por isso esta travado aqui.
-FRASE = "Siga o canal para não ser pego de surpresa."
+FRASE = "Digite aqui o nome da sua cidade que eu te falo a previsão atualizada."
 checar("a frase e exatamente a pedida", J.FECHO_CANAL[0], FRASE)
 for nome, bb in [("rotina", b), ("alerta", ba)]:
     checar(f"{nome}: a ultima fala e o fecho", bb[-1]["fala"], FRASE)
-    checar(f"{nome}: com o cartaz de seguir", bb[-1]["dados"]["chamada"], "SEGUE O CANAL")
+    checar(f"{nome}: com o cartaz de comentário", bb[-1]["dados"]["chamada"], "COMENTE SUA CIDADE")
 # nos 14 dias do experimento, nos dois modos, sem excecao
 todos = []
 for n in range(8, 22):
