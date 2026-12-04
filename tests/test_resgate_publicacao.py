@@ -149,3 +149,10 @@ def test_workflow_e_campos_por_canal(monkeypatch):
     assert R.workflow_do_turno("manha") == "reel_manha.yml"
     assert R.campos_extras("noite") == ["-f", "turno=amanhã"]
     assert R.campos_extras("manha") == []
+
+
+@pytest.mark.parametrize("quando", ["amanha", "amanhã"])
+def test_recibo_noturno_sulflu_com_ou_sem_acento(quando):
+    reg = [{"quando": quando, "media_id": "123", "publicado_em_utc": "2026-12-04T21:00:00Z"}]
+    assert R._publicado_registro_formatos(reg, "noite", "2026-12-04")["media_id"] == "123"
+    assert R._publicado_registro_formatos(reg, "manha", "2026-12-04") is None
