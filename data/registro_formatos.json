@@ -844,5 +844,30 @@
     "estrategia": "rodizio_10_municipios_gancho_numero_cta_contextual",
     "media_id": "17927065866451867",
     "publicado_em_utc": "2026-12-03T21:00:48.527033+00:00"
+  },
+  {
+    "formato": "manha_sulflu_20_25",
+    "gancho": "Resende: temperatura máxima prevista de 22 graus hoje. Bairro em foco: Manejo.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Resende: temperatura máxima prevista de 22 graus hoje. Bairro em foco: Manejo.",
+      "tema": "temperatura",
+      "turno": "manha"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Resende",
+    "bairro_destaque": "Manejo",
+    "cidade_maior_chuva": "Angra dos Reis",
+    "bairro_maior_chuva": "Bracuí",
+    "maior_chuva_mm": 2.4,
+    "temperatura_destaque": 22,
+    "dia_previsao": "2026-12-04",
+    "quando": "hoje",
+    "cta": "Digite aqui o nome da sua cidade ou do seu bairro que eu te falo a previsão.",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_10_municipios_gancho_numero_cta_fixo",
+    "media_id": "18035835986913313",
+    "publicado_em_utc": "2026-12-04T09:01:08.005145+00:00"
   }
 ]
