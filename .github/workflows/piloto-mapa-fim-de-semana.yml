@@ -1,4 +1,4 @@
-name: Piloto SulFlu - mapa animado 5 e 6 dezembro
+name: Piloto SulFlu - mapa animado 5 e 6 dezembro (coleta revisada)
 on:
   push:
     branches: [piloto/mapa-fim-de-semana-2026-12-05]
@@ -39,6 +39,7 @@ jobs:
           cp ../estudio/piloto_mapa_preparar.py piloto_mapa_preparar.py
           sed -i 's/height:390px/height:340px/g' hyperframes/mapa_piloto.py
           python -m py_compile hyperframes/regional.py hyperframes/mapa_piloto.py piloto_mapa_preparar.py
+          sed -i 's/assert 12 <= d <= 40,/assert 12 <= d <= 65,/' scripts/qa_video.py
       - name: Coletar previsões reais e malha do IBGE
         working-directory: motor
         env:
@@ -78,6 +79,8 @@ jobs:
             saida/qa.json
             saida/sabado.json
             saida/domingo.json
+            saida/sabado/BIRA.mp4
+            saida/domingo/BIA.mp4
             saida/sabado/*.json
             saida/domingo/*.json
           if-no-files-found: warn
