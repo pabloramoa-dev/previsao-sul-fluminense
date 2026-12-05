@@ -310,6 +310,18 @@
     "video_id": "1062225240238838",
     "video_url": "https://github.com/pabloramoa-dev/previsao-modelo/releases/download/radar-cemaden-previsao-sul-fluminense-2026-12-03-7154627e35-47102657835/REEL.mp4"
   },
+  "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|reel|radar-2f0df35af486d8a15cbc1fb2f1646491-d20862459bf899c7548260c0": {
+    "attempts": 1,
+    "caption_sha": "0045cf156f3b78c5",
+    "finish_sent": true,
+    "page": "Previsão Sul Fluminense",
+    "permalink": "/reel/2350284902478609/",
+    "published_at": "2026-12-05T16:17:03-03:00",
+    "status": "published",
+    "updated_at": "2026-12-05T16:17:03-03:00",
+    "video_id": "2350284902478609",
+    "video_url": "https://github.com/pabloramoa-dev/previsao-modelo/releases/download/radar-dc-ad9adf6cdaac3c69aadf87e1-47554005893/REEL.mp4"
+  },
   "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|reel|radar-4502d4abe40e6005c4e5f932fd7eec50-3df30a3634f3eda1962bce0a": {
     "attempts": 1,
     "caption_sha": "85c65b2a8694d718",
@@ -683,6 +695,19 @@
     "updated_at": "2026-12-03T09:20:18-03:00",
     "video_id": "1557039549519166",
     "video_url": "https://github.com/pabloramoa-dev/previsao-modelo/releases/download/radar-cemaden-previsao-sul-fluminense-2026-12-03-7154627e35-47102657835/REEL.mp4"
+  },
+  "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|story|radar-2f0df35af486d8a15cbc1fb2f1646491-d20862459bf899c7548260c0": {
+    "attempts": 1,
+    "caption_sha": "0045cf156f3b78c5",
+    "finish_sent": true,
+    "page": "Previsão Sul Fluminense",
+    "permalink": "/122145844041359388/videos/1159643900255715",
+    "post_id": "1212163314578553",
+    "published_at": "2026-12-05T16:17:17-03:00",
+    "status": "published",
+    "updated_at": "2026-12-05T16:17:16-03:00",
+    "video_id": "1159643900255715",
+    "video_url": "https://github.com/pabloramoa-dev/previsao-modelo/releases/download/radar-dc-ad9adf6cdaac3c69aadf87e1-47554005893/REEL.mp4"
   },
   "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|story|radar-4502d4abe40e6005c4e5f932fd7eec50-3df30a3634f3eda1962bce0a": {
     "attempts": 1,
