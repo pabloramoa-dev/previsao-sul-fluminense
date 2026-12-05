@@ -5015,13 +5015,335 @@
         "horario_brt": "18:00",
         "cta": "Manda pra quem vai sair amanhã."
       }
+    },
+    {
+      "media_id": "18125559704471908",
+      "window": "24h",
+      "age_hours": 28.81,
+      "collected_at": "2026-12-05T22:18:34.921775+00:00",
+      "metrics": {
+        "reach": 40,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 48,
+        "follows": null,
+        "ig_reels_avg_watch_time": 8330,
+        "ig_reels_video_view_total_time": 366535,
+        "reels_skip_rate": 54.8,
+        "likes_per_1000_reached": 0.0,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 0,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      }
+    },
+    {
+      "media_id": "18035835986913313",
+      "window": "24h",
+      "age_hours": 37.29,
+      "collected_at": "2026-12-05T22:18:34.921775+00:00",
+      "metrics": {
+        "reach": 71,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 1,
+        "shares_per_1000_reached": 0.0,
+        "views": 76,
+        "follows": null,
+        "ig_reels_avg_watch_time": 4661,
+        "ig_reels_video_view_total_time": 330969,
+        "reels_skip_rate": 60.6,
+        "likes_per_1000_reached": 0.0,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Resende: temperatura máxima prevista de 22 graus hoje. Bairro em foco: Manejo.",
+        "tema": "temperatura",
+        "turno": "manha",
+        "formato": "manha_sulflu_20_25"
+      },
+      "editorial": {
+        "formato": "manha_sulflu_20_25",
+        "gancho": "Resende: temperatura máxima prevista de 22 graus hoje. Bairro em foco: Manejo.",
+        "cidade_destaque": "Resende",
+        "horario_brt": "06:00",
+        "cta": "Digite aqui o nome da sua cidade ou do seu bairro que eu te falo a previsão."
+      }
+    },
+    {
+      "media_id": "18216783061362511",
+      "window": "24h",
+      "age_hours": 37.61,
+      "collected_at": "2026-12-05T22:18:34.921775+00:00",
+      "metrics": {
+        "reach": 10,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 11,
+        "follows": null,
+        "ig_reels_avg_watch_time": 4362,
+        "ig_reels_video_view_total_time": 56715,
+        "reels_skip_rate": 81.8,
+        "likes_per_1000_reached": 0.0,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 0,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      }
+    },
+    {
+      "media_id": "18047818910646847",
+      "window": "24h",
+      "age_hours": 37.73,
+      "collected_at": "2026-12-05T22:18:34.921775+00:00",
+      "metrics": {
+        "reach": 18,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 22,
+        "follows": null,
+        "ig_reels_avg_watch_time": 6383,
+        "ig_reels_video_view_total_time": 127673,
+        "reels_skip_rate": 50,
+        "likes_per_1000_reached": 0.0,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 0,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      }
+    },
+    {
+      "media_id": "17973265560195937",
+      "window": "24h",
+      "age_hours": 44.32,
+      "collected_at": "2026-12-05T22:18:34.921775+00:00",
+      "metrics": {
+        "reach": 109,
+        "shares": 0,
+        "saved": 1,
+        "likes": 4,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 123,
+        "follows": null,
+        "ig_reels_avg_watch_time": 8932,
+        "ig_reels_video_view_total_time": 991466,
+        "reels_skip_rate": 56.8,
+        "likes_per_1000_reached": 36.7,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 9.17,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 0,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      }
+    },
+    {
+      "media_id": "18143487451628798",
+      "window": "72h",
+      "age_hours": 73.3,
+      "collected_at": "2026-12-05T22:18:34.921775+00:00",
+      "metrics": {
+        "reach": 111,
+        "shares": 0,
+        "saved": 0,
+        "likes": 5,
+        "comments": 1,
+        "shares_per_1000_reached": 0.0,
+        "views": 124,
+        "follows": null,
+        "ig_reels_avg_watch_time": 7163,
+        "ig_reels_video_view_total_time": 816582,
+        "reels_skip_rate": 58.4,
+        "likes_per_1000_reached": 45.05,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Itatiaia: previsão de 10,2 milímetros de chuva amanhã.",
+        "tema": "chuva",
+        "turno": "noite",
+        "formato": "amanha_sulflu_20_25"
+      },
+      "editorial": {
+        "formato": "amanha_sulflu_20_25",
+        "gancho": "Itatiaia: previsão de 10,2 milímetros de chuva amanhã.",
+        "cidade_destaque": "Rio Claro",
+        "horario_brt": "18:00",
+        "cta": "Manda pra quem vai sair amanhã."
+      }
+    },
+    {
+      "media_id": "18019457033755078",
+      "window": "72h",
+      "age_hours": 82.48,
+      "collected_at": "2026-12-05T22:18:34.921775+00:00",
+      "metrics": {
+        "reach": 17,
+        "shares": 0,
+        "saved": 0,
+        "likes": 1,
+        "comments": 2,
+        "shares_per_1000_reached": 0.0,
+        "views": 26,
+        "follows": null,
+        "ig_reels_avg_watch_time": 15604,
+        "ig_reels_video_view_total_time": 296489,
+        "reels_skip_rate": 52.9,
+        "likes_per_1000_reached": 58.82,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 1,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      }
+    },
+    {
+      "media_id": "18082168574768445",
+      "window": "72h",
+      "age_hours": 85.3,
+      "collected_at": "2026-12-05T22:18:34.921775+00:00",
+      "metrics": {
+        "reach": 108,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 1,
+        "shares_per_1000_reached": 0.0,
+        "views": 125,
+        "follows": null,
+        "ig_reels_avg_watch_time": 6214,
+        "ig_reels_video_view_total_time": 683597,
+        "reels_skip_rate": 42.7,
+        "likes_per_1000_reached": 0.0,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Em Barra Mansa, hoje, máxima de 32 graus. Bairro em foco: Vila Coringa.",
+        "tema": "temperatura",
+        "turno": "manha",
+        "formato": "manha_sulflu_20_25"
+      },
+      "editorial": {
+        "formato": "manha_sulflu_20_25",
+        "gancho": "Em Barra Mansa, hoje, máxima de 32 graus. Bairro em foco: Vila Coringa.",
+        "cidade_destaque": "Barra Mansa",
+        "horario_brt": "06:00",
+        "cta": "Acompanhe o perfil para novos boletins."
+      }
+    },
+    {
+      "media_id": "18129600778905654",
+      "window": "72h",
+      "age_hours": 86.46,
+      "collected_at": "2026-12-05T22:18:34.921775+00:00",
+      "metrics": {
+        "reach": 43,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 51,
+        "follows": null,
+        "ig_reels_avg_watch_time": 7803,
+        "ig_reels_video_view_total_time": 343353,
+        "reels_skip_rate": 77.3,
+        "likes_per_1000_reached": 0.0,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 0,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      }
+    },
+    {
+      "media_id": "18146952661594720",
+      "window": "72h",
+      "age_hours": 86.76,
+      "collected_at": "2026-12-05T22:18:34.921775+00:00",
+      "metrics": {
+        "reach": 11,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 21,
+        "follows": null,
+        "ig_reels_avg_watch_time": 15040,
+        "ig_reels_video_view_total_time": 165443,
+        "reels_skip_rate": 27.3,
+        "likes_per_1000_reached": 0.0,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 0,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      }
     }
   ],
   "status": "ok",
   "errors": [],
-  "updated_at": "2026-12-04T22:30:10.776504+00:00",
+  "updated_at": "2026-12-05T22:18:34.921775+00:00",
   "account": "previsaosulflu",
-  "organicos_atualizados_em_utc": "2026-12-04T22:30:28.543987+00:00",
+  "organicos_atualizados_em_utc": "2026-12-05T22:18:54.995857+00:00",
   "comparacao_semanal_ganchos": [
     {
       "tema": "chuva",
@@ -5058,28 +5380,28 @@
       "formato": "amanha_sulflu_20_25",
       "turno": "noite",
       "janela": "72h",
-      "amostra": 1,
+      "amostra": 2,
       "interpretacao": "amostra pequena",
       "indicadores": {
         "shares_per_1000_reached": {
-          "mediana": 8.47,
-          "n": 1
+          "mediana": 4.24,
+          "n": 2
         },
         "likes_per_1000_reached": {
-          "mediana": 8.47,
-          "n": 1
+          "mediana": 26.76,
+          "n": 2
         },
         "saved_per_1000_reached": {
           "mediana": 0.0,
-          "n": 1
+          "n": 2
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 5015,
-          "n": 1
+          "mediana": 6089.0,
+          "n": 2
         },
         "reels_skip_rate": {
-          "mediana": 60.5,
-          "n": 1
+          "mediana": 59.45,
+          "n": 2
         }
       }
     },
@@ -5208,6 +5530,36 @@
       "formato": "manha_sulflu_20_25",
       "turno": "manha",
       "janela": "24h",
+      "amostra": 2,
+      "interpretacao": "amostra pequena",
+      "indicadores": {
+        "shares_per_1000_reached": {
+          "mediana": 0.0,
+          "n": 2
+        },
+        "likes_per_1000_reached": {
+          "mediana": 0.0,
+          "n": 2
+        },
+        "saved_per_1000_reached": {
+          "mediana": 0.0,
+          "n": 2
+        },
+        "ig_reels_avg_watch_time": {
+          "mediana": 5437.5,
+          "n": 2
+        },
+        "reels_skip_rate": {
+          "mediana": 51.65,
+          "n": 2
+        }
+      }
+    },
+    {
+      "tema": "temperatura",
+      "formato": "manha_sulflu_20_25",
+      "turno": "manha",
+      "janela": "72h",
       "amostra": 1,
       "interpretacao": "amostra pequena",
       "indicadores": {
