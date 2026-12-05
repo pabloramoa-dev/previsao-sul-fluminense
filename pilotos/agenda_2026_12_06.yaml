@@ -1,0 +1,143 @@
+{
+  "tipo": "evento",
+  "apresenta": "bira",
+  "validade": "2026-12-06T23:59",
+  "titulo": "AGENDA DO DOMINGO",
+  "etiquetas": [
+    "SUL FLUMINENSE",
+    "6 DE DEZEMBRO"
+  ],
+  "selo": "AGENDA",
+  "ceu": "sol",
+  "trilha": true,
+  "fonte": "Prefeituras e organizadores — links na legenda",
+  "ticker": [
+    "DOMINGO • 6 DE DEZEMBRO",
+    "CONFIRA OS HORÁRIOS ANTES DE SAIR"
+  ],
+  "falas": [
+    {
+      "cena": "abertura",
+      "quem": "bira",
+      "fala": "Ainda não decidiu o que fazer neste domingo? Olha quanta coisa legal vai acontecer no Sul Fluminense!"
+    },
+    {
+      "cena": "cartaz",
+      "quem": "bia",
+      "rotulo": "VOLTA REDONDA",
+      "nome": "Natal da Cidadania",
+      "quando": "18h às 22h",
+      "onde": "Praça Brasil",
+      "detalhe": "Vila Santa Cecília",
+      "selo": "GRÁTIS",
+      "fala": "Em Volta Redonda, tem Natal da Cidadania na Praça Brasil, das seis às dez da noite.",
+      "foto": "https://www.voltaredonda.rj.gov.br/images/2026/12_dezembro/aberturadonatal.jpg",
+      "lat": -22.52,
+      "lon": -44.1,
+      "fonte": "https://www.voltaredonda.rj.gov.br/comunicacao/noticias/25-secom/13031-prefeitura-de-volta-redonda-abre-natal-da-cidadania-nesta-sexta-feira-4-preparada-para-atender-25-mil-crian%C3%A7as/"
+    },
+    {
+      "cena": "cartaz",
+      "quem": "bira",
+      "rotulo": "BARRA MANSA",
+      "nome": "Natal dos Sonhos",
+      "quando": "18h às 22h",
+      "onde": "Jardim das Preguiças",
+      "detalhe": "Decoração de Natal",
+      "selo": "",
+      "fala": "Em Barra Mansa, o Jardim das Preguiças recebe o Natal dos Sonhos, das seis às dez da noite.",
+      "foto": "",
+      "lat": -22.54,
+      "lon": -44.17,
+      "fonte": "https://portal.barramansa.rj.gov.br/todas-as-noticias/170b6a77-82fe-4cdc-aa2c-89d48206afdb"
+    },
+    {
+      "cena": "cartaz",
+      "quem": "bia",
+      "rotulo": "RESENDE",
+      "nome": "Natal Mágico",
+      "quando": "Consulte horários",
+      "onde": "Ecoparque",
+      "detalhe": "Trenzinho e carrossel",
+      "selo": "GRÁTIS",
+      "fala": "Em Resende, o Natal Mágico tem carrossel, trenzinho, patinação e atrações para a família no Ecoparque.",
+      "foto": "https://resende.rj.gov.br/img/noticias/1795116263233.png",
+      "lat": -22.47,
+      "lon": -44.45,
+      "fonte": "https://resende.rj.gov.br/index.php/noticias/programacao-do-natal-magico-fortalece-turismo-de-resende-e-fomenta-alta-na-ocupacao-hoteleira"
+    },
+    {
+      "cena": "cartaz",
+      "quem": "bira",
+      "rotulo": "ITATIAIA · PENEDO",
+      "nome": "Feira Macaco Arteiro",
+      "quando": "12h às 18h",
+      "onde": "Rua das Velas, 82",
+      "detalhe": "Artesanato e oficinas",
+      "selo": "GRÁTIS",
+      "fala": "Em Penedo, tem feira de artesanato, oficinas e recreação infantil, do meio-dia às seis da tarde.",
+      "foto": "https://itatiaia.rj.gov.br/wp-content/uploads/2026/12/macaco-arteiro-arquivo-pmi3-770x1024.jpeg",
+      "lat": -22.44,
+      "lon": -44.52,
+      "fonte": "https://itatiaia.rj.gov.br/noticias/penedo-recebera-primeira-feira-macaco-arteiro-a-partir-desta-sexta-feira-4"
+    },
+    {
+      "cena": "cartaz",
+      "quem": "bia",
+      "rotulo": "RIO CLARO",
+      "nome": "Festa beneficente",
+      "quando": "A partir das 11h30",
+      "onde": "Parque de Exposições",
+      "detalhe": "Almoço, bingo e música",
+      "selo": "",
+      "fala": "Em Rio Claro, tem festa beneficente, churrasco, bingo e música ao vivo, a partir das onze e meia da manhã.",
+      "foto": "",
+      "lat": -22.72,
+      "lon": -44.14,
+      "fonte": "https://rioclaro.rj.gov.br/leilao-de-gados-da-paroquia-nossa-senhora-da-piedade-sera-realizado-em-dezembro/"
+    },
+    {
+      "cena": "cartaz",
+      "quem": "bira",
+      "rotulo": "ANGRA DOS REIS",
+      "nome": "Vila do Noel",
+      "quando": "17h às 22h",
+      "onde": "Praça do Porto",
+      "detalhe": "Música às 19h30",
+      "selo": "GRÁTIS",
+      "fala": "Em Angra dos Reis, visite a Vila do Noel, na Praça do Porto, a partir das cinco da tarde, com música à noite.",
+      "foto": "",
+      "lat": -23.01,
+      "lon": -44.32,
+      "fonte": "https://leiaaqui.com.br/2026/12/03/fim-de-semana-em-angra-expo-costa-verde-dia-do-samba-com-leandro-sapucahy-e-natal-na-praca/"
+    },
+    {
+      "cena": "cartaz",
+      "quem": "bia",
+      "rotulo": "PARATY",
+      "nome": "Luzes de Natal",
+      "quando": "20h",
+      "onde": "Cinema da Praça",
+      "detalhe": "Orquestra de Câmara",
+      "selo": "",
+      "fala": "E em Paraty, às oito da noite, tem acendimento das luzes de Natal e apresentação da Orquestra de Câmara.",
+      "foto": "",
+      "lat": -23.22,
+      "lon": -44.71,
+      "fonte": "https://www.guiadeparaty.net/pt/eventos/feliz-cidade"
+    },
+    {
+      "cena": "frase",
+      "quem": "bia",
+      "fala": "Antes de sair, confira a previsão do tempo e confirme a programação com os organizadores."
+    },
+    {
+      "cena": "cta",
+      "quem": "bira",
+      "chamada": "COMPARTILHE COM A TURMA",
+      "sub": "{arroba} · Agenda do domingo",
+      "fala": "Digite aqui o nome da sua cidade que eu te falo a previsão atualizada. Compartilhe com quem vai passear com você neste domingo!"
+    }
+  ],
+  "legenda": "Agenda de domingo, 6 de dezembro de 2026. Confira os horários com os organizadores antes de sair.\nVOLTA REDONDA — Natal da Cidadania — 18h às 22h\nhttps://www.voltaredonda.rj.gov.br/comunicacao/noticias/25-secom/13031-prefeitura-de-volta-redonda-abre-natal-da-cidadania-nesta-sexta-feira-4-preparada-para-atender-25-mil-crian%C3%A7as/\nBARRA MANSA — Natal dos Sonhos — 18h às 22h\nhttps://portal.barramansa.rj.gov.br/todas-as-noticias/170b6a77-82fe-4cdc-aa2c-89d48206afdb\nRESENDE — Natal Mágico — Consulte horários\nhttps://resende.rj.gov.br/index.php/noticias/programacao-do-natal-magico-fortalece-turismo-de-resende-e-fomenta-alta-na-ocupacao-hoteleira\nITATIAIA · PENEDO — Feira Macaco Arteiro — 12h às 18h\nhttps://itatiaia.rj.gov.br/noticias/penedo-recebera-primeira-feira-macaco-arteiro-a-partir-desta-sexta-feira-4\nRIO CLARO — Festa beneficente — A partir das 11h30\nhttps://rioclaro.rj.gov.br/leilao-de-gados-da-paroquia-nossa-senhora-da-piedade-sera-realizado-em-dezembro/\nANGRA DOS REIS — Vila do Noel — 17h às 22h\nhttps://leiaaqui.com.br/2026/12/03/fim-de-semana-em-angra-expo-costa-verde-dia-do-samba-com-leandro-sapucahy-e-natal-na-praca/\nPARATY — Luzes de Natal — 20h\nhttps://www.guiadeparaty.net/pt/eventos/feliz-cidade\n@previsaosulflu #SulFluminense #Agenda #Natal"
+}
