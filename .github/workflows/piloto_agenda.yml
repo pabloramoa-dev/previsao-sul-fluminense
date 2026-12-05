@@ -48,7 +48,7 @@ jobs:
       - name: Verificar MP4
         working-directory: motor
         run: |
-          python scripts/qa_video.py output/REEL.mp4
+          QA_DUR_MIN=12 QA_DUR_MAX=120 python scripts/qa_video.py output/REEL.mp4
           python - <<'PY'
           import json,subprocess
           p=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_format','-show_streams','-of','json','output/REEL.mp4']))
