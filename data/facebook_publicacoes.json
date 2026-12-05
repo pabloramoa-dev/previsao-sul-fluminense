@@ -322,6 +322,18 @@
     "video_id": "2350284902478609",
     "video_url": "https://github.com/pabloramoa-dev/previsao-modelo/releases/download/radar-dc-ad9adf6cdaac3c69aadf87e1-47554005893/REEL.mp4"
   },
+  "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|reel|radar-35df2095538f69b191c839af6d74955b-5c17d97b9150a8dd04db8343": {
+    "attempts": 1,
+    "caption_sha": "e2e501defdcb4269",
+    "finish_sent": true,
+    "page": "Previsão Sul Fluminense",
+    "permalink": "/reel/1457992412603191/",
+    "published_at": "2026-12-05T16:24:15-03:00",
+    "status": "published",
+    "updated_at": "2026-12-05T16:24:14-03:00",
+    "video_id": "1457992412603191",
+    "video_url": "https://github.com/pabloramoa-dev/previsao-modelo/releases/download/radar-dc-df78294b5876413992c01bbf-47554005893/REEL.mp4"
+  },
   "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|reel|radar-4502d4abe40e6005c4e5f932fd7eec50-3df30a3634f3eda1962bce0a": {
     "attempts": 1,
     "caption_sha": "85c65b2a8694d718",
@@ -708,6 +720,19 @@
     "updated_at": "2026-12-05T16:17:16-03:00",
     "video_id": "1159643900255715",
     "video_url": "https://github.com/pabloramoa-dev/previsao-modelo/releases/download/radar-dc-ad9adf6cdaac3c69aadf87e1-47554005893/REEL.mp4"
+  },
+  "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|story|radar-35df2095538f69b191c839af6d74955b-5c17d97b9150a8dd04db8343": {
+    "attempts": 1,
+    "caption_sha": "e2e501defdcb4269",
+    "finish_sent": true,
+    "page": "Previsão Sul Fluminense",
+    "permalink": "/122145844041359388/videos/1825059961875253",
+    "post_id": "4617207495186898",
+    "published_at": "2026-12-05T16:24:40-03:00",
+    "status": "published",
+    "updated_at": "2026-12-05T16:24:40-03:00",
+    "video_id": "1825059961875253",
+    "video_url": "https://github.com/pabloramoa-dev/previsao-modelo/releases/download/radar-dc-df78294b5876413992c01bbf-47554005893/REEL.mp4"
   },
   "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|story|radar-4502d4abe40e6005c4e5f932fd7eec50-3df30a3634f3eda1962bce0a": {
     "attempts": 1,
