@@ -894,5 +894,30 @@
     "estrategia": "rodizio_10_municipios_gancho_numero_cta_fixo",
     "media_id": "18140781514629771",
     "publicado_em_utc": "2026-12-05T09:01:33.240751+00:00"
+  },
+  {
+    "formato": "amanha_sulflu_20_25",
+    "gancho": "Porto Real: previsão de 20,3 milímetros de chuva amanhã.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Porto Real: previsão de 20,3 milímetros de chuva amanhã.",
+      "tema": "chuva",
+      "turno": "noite"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Volta Redonda",
+    "bairro_destaque": "Retiro",
+    "cidade_maior_chuva": "Quatis",
+    "bairro_maior_chuva": "Mirandópolis",
+    "maior_chuva_mm": 21.8,
+    "temperatura_destaque": 22,
+    "dia_previsao": "2026-12-06",
+    "quando": "amanhã",
+    "cta": "Digite aqui o nome da sua cidade que eu te falo a previsão atualizada.",
+    "horario_brt": "18:00",
+    "estrategia": "rodizio_10_municipios_gancho_numero_cta_fixo",
+    "media_id": "18132909484847263",
+    "publicado_em_utc": "2026-12-05T21:01:44.562046+00:00"
   }
 ]
