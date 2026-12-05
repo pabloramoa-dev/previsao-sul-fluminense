@@ -1,0 +1,70 @@
+name: Piloto agenda SulFlu (sem publicar)
+on:
+  push:
+    branches: [piloto/agenda-2026-12-06]
+    paths: ['pilotos/**', '.github/workflows/piloto_agenda.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    if: github.ref_name == 'piloto/agenda-2026-12-06'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      TZ: America/Sao_Paulo
+      HYPERFRAMES_NO_TELEMETRY: '1'
+      DO_NOT_TRACK: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: pabloramoa-dev/previsao-modelo
+          ref: 06bd257166985da1b1ddab18f6250a677d45d06a
+          path: motor
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Instalar motor oficial
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg espeak-ng
+          pip install -r motor/requirements/test.txt -r motor/requirements/comunicado.txt pillow requests pyyaml
+          npm ci --prefix motor/video
+          (cd motor/video && npx --no-install hyperframes browser ensure)
+      - name: Preparar roteiro, identidade, fotos e mapa
+        run: python pilotos/preparar_agenda.py motor pilotos/agenda_2026_12_06.yaml
+      - name: Validar e renderizar sem publicar
+        working-directory: motor
+        run: |
+          python hyperframes/comunicado_dupla.py ../pilotos/agenda_2026_12_06.yaml --so-validar --ignorar-validade
+          python hyperframes/comunicado_dupla.py ../pilotos/agenda_2026_12_06.yaml --out output/REEL.mp4 --ignorar-validade
+      - name: Verificar MP4
+        working-directory: motor
+        run: |
+          python scripts/qa_video.py output/REEL.mp4
+          python - <<'PY'
+          import json,subprocess
+          p=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_format','-show_streams','-of','json','output/REEL.mp4']))
+          video=next(s for s in p['streams'] if s['codec_type']=='video')
+          assert (video['width'],video['height'])==(1080,1920)
+          assert any(s['codec_type']=='audio' for s in p['streams'])
+          assert float(p['format']['duration'])<=120
+          print("MP4 validado",p['format']['duration'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agenda-sulflu-piloto-20261206
+          path: |
+            motor/output/REEL.mp4
+            motor/output/CAPA.jpg
+            motor/output/LEGENDA.txt
+            motor/output/work_comunicado/roteiro.txt
+          if-no-files-found: error
+          retention-days: 7
