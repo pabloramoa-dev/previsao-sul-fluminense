@@ -181,5 +181,18 @@
     "REELS": "18151653154576014",
     "STORIES_container": "18165103135566222",
     "STORIES": "18437975311145130"
+  },
+  "oficial-320ed9281a274ecaad504587": {
+    "avisos_chaves": [
+      "0fa29a28c7a5942f96980666",
+      "22c7ffcda1df540d8a7f1e4e",
+      "2b28cc8fc5aeaeba89f711e0",
+      "6a44f741ff1bb46f0c25a1d4",
+      "8497ad28b4ec5f4675b08fe0"
+    ],
+    "REELS_container": "18165201361566222",
+    "REELS": "18103118345393844",
+    "STORIES_container": "18165201523566222",
+    "STORIES": "17987756940103945"
   }
 }
