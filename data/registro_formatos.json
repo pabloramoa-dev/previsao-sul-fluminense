@@ -869,5 +869,30 @@
     "estrategia": "rodizio_10_municipios_gancho_numero_cta_fixo",
     "media_id": "18035835986913313",
     "publicado_em_utc": "2026-12-04T09:01:08.005145+00:00"
+  },
+  {
+    "formato": "manha_sulflu_20_25",
+    "gancho": "Volta Redonda: previsão de 27,8 milímetros de chuva hoje.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Volta Redonda: previsão de 27,8 milímetros de chuva hoje.",
+      "tema": "chuva",
+      "turno": "manha"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Piraí",
+    "bairro_destaque": "Centro",
+    "cidade_maior_chuva": "Quatis",
+    "bairro_maior_chuva": "São Benedito",
+    "maior_chuva_mm": 31.4,
+    "temperatura_destaque": 24,
+    "dia_previsao": "2026-12-05",
+    "quando": "hoje",
+    "cta": "Digite aqui o nome da sua cidade que eu te falo a previsão atualizada.",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_10_municipios_gancho_numero_cta_fixo",
+    "media_id": "18140781514629771",
+    "publicado_em_utc": "2026-12-05T09:01:33.240751+00:00"
   }
 ]
