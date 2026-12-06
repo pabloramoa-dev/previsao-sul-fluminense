@@ -131,9 +131,7 @@ def verificar(agora=None):
     # Um CAP de inundação vigente tem prioridade sobre o status da mesma cidade.
     cobertas = {n.casefold() for a in avisos if a['tipo'] in ('inundacao','alagamento','enxurrada')
                 for n in a['cidades']}
-    for a in avisos_painel_hidrologico(oficiais, agora, cidades_oficiais):
-        if not any(n.casefold() in cobertas for n in a['cidades']):
-            avisos.append(dict(a, chave=chave_aviso(a)))
+    # Painéis sem validade explícita permanecem apenas como contexto.
     avisos.sort(key=lambda a: (a['fonte'] != 'Defesa Civil',
         -{'Extreme': 4, 'Severe': 3, 'Moderate': 2, 'Minor': 1}.get(a.get('severidade'), 0), a['inicio'], a['chave']))
     if avisos or os.getenv('SULFLU_SOMENTE_OFICIAL') == '1':

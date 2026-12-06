@@ -68,8 +68,8 @@ class Oficiais(unittest.TestCase):
         self.assertIn('status do painel', ' '.join(x['fala'] for x in beats))
         self.assertNotIn('Válido para',legenda)
         self.assertIn('não comprova transbordamento',legenda)
-        with patch('tools.avisos_oficiais.coletar',return_value=oficiais),patch('tools.alerta_14h._get_json',side_effect=AssertionError('não consultar modelos')):
-            r=verificar(NOW);self.assertTrue(r['publicar']);validar(r,NOW)
+        with patch.dict('os.environ', {'SULFLU_SOMENTE_OFICIAL':'1'}), patch('tools.avisos_oficiais.coletar',return_value=oficiais),patch('tools.alerta_14h._get_json',side_effect=AssertionError('não consultar modelos')):
+            r=verificar(NOW);self.assertFalse(r['publicar'])
         self.assertEqual(avisos_painel_hidrologico(oficiais,NOW+timedelta(days=4),C),[])
         rows[0]['nivel']='MODERADO'
         self.assertEqual(avisos_painel_hidrologico(oficiais,NOW,C),[])
