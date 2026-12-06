@@ -919,5 +919,30 @@
     "estrategia": "rodizio_10_municipios_gancho_numero_cta_fixo",
     "media_id": "18132909484847263",
     "publicado_em_utc": "2026-12-05T21:01:44.562046+00:00"
+  },
+  {
+    "formato": "manha_sulflu_20_25",
+    "gancho": "Itatiaia: previsão de 21,2 milímetros de chuva hoje.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Itatiaia: previsão de 21,2 milímetros de chuva hoje.",
+      "tema": "chuva",
+      "turno": "manha"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Barra do Piraí",
+    "bairro_destaque": "Areal",
+    "cidade_maior_chuva": "Barra Mansa",
+    "bairro_maior_chuva": "Vista Alegre",
+    "maior_chuva_mm": 22.3,
+    "temperatura_destaque": 22,
+    "dia_previsao": "2026-12-06",
+    "quando": "hoje",
+    "cta": "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga nosso perfil e compartilhe.",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "18190692856422046",
+    "publicado_em_utc": "2026-12-06T09:00:39.059382+00:00"
   }
 ]
