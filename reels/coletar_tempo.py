@@ -20,9 +20,9 @@ RODÍZIO DIÁRIO (desde 2026-08-22)
 ---------------------------------
 Volta Redonda era fixa na primeira posição, porque é a maior audiência do
 perfil. O efeito colateral apareceu na grade: todo vídeo abria pela mesma
-cidade, e quem mora nas outras nove nunca via o nome do seu município. A lista
+cidade, e quem mora nas outras dez nunca via o nome do seu município. A lista
 agora GIRA por data — a cidade principal muda todo dia e cada uma volta a cada
-dez dias, sem repetir na sequência.
+onze dias, sem repetir na sequência.
 
 O giro é determinístico (função da data), então rodar duas vezes no mesmo dia
 dá exatamente o mesmo vídeo — a mesma garantia que a semente do roteiro já dava.
@@ -52,15 +52,16 @@ CIDADES = [
     ("Rio Claro",     -22.7203, -44.1400),
     ("Barra do Piraí", -22.4711, -43.8256),
     ("Itatiaia",      -22.4906, -44.5636),
+    ("Valença",       -22.2456, -43.7003),
 ]
 
 # Angra dos Reis entra como cidade convidada nos boletins PUBLICADOS na sexta
-# e no domingo, sem alterar o rodízio das dez cidades regulares. As mesmas
+# e no domingo, sem alterar o rodízio das onze cidades regulares. As mesmas
 # coordenadas já são usadas para Angra no serviço de previsão por DM.
 ANGRA_DOS_REIS = ("Angra dos Reis", -23.0067, -44.3181)
 DIAS_ANGRA = frozenset((4, 6))  # date.weekday(): sexta=4, domingo=6
 
-# Deslocamento do vídeo da tarde. Com 10 cidades, 5 é a metade exata da volta:
+# Deslocamento do vídeo da tarde. Com 11 cidades, o deslocamento de 5 separa os turnos:
 # a Dona Maria fica sempre no lado oposto do rodízio, então nunca cai na mesma
 # cidade que o Ranzinza destacou de manhã.
 DESLOCA_TARDE = 5
@@ -87,7 +88,7 @@ def ordem_do_dia(cidades, data=None, desloca=0):
 def cidades_para_publicacao(data=None, desloca=0, sem_rodizio=False):
     """Seleciona as cidades conforme a data LOCAL de publicação do boletim.
 
-    Em sextas e domingos Angra entra como destaque, à frente das dez cidades
+    Em sextas e domingos Angra entra como destaque, à frente das onze cidades
     regulares. Nos demais dias não entra na coleta nem no resumo. Isto vale
     tanto para o Reel de hoje quanto para o card de amanhã: os dois são
     publicados no dia de execução, não na data prevista no card.
@@ -103,6 +104,7 @@ def cidades_para_publicacao(data=None, desloca=0, sem_rodizio=False):
 # independentemente do rodízio: o rodízio existe pra dar palco às pequenas, não
 # pra tirar o palco das grandes. Um vídeo que não diz a temperatura de Volta
 # Redonda perde a maior parte de quem assiste.
+CIDADE_FIXA_DIARIA = "Valença"
 MAIORES = ["Volta Redonda", "Barra Mansa", "Resende", "Barra do Piraí", "Itatiaia"]
 
 # Quantas cidades o resumo mostra. Cinco é o teto do cartão: acima disso as
@@ -115,12 +117,13 @@ def resumo_cinco(cidades, n=N_RESUMO):
 
     Sem isto o vídeo fala de UMA cidade só. Foi o que aconteceu no Reel da Dona
     Maria de 2026-08-22: o rodízio pôs Piraí na primeira posição e o roteiro,
-    que só lia `cidades[0]`, falou de Piraí do começo ao fim — as outras nove
+    que só lia `cidades[0]`, falou de Piraí do começo ao fim — as outras dez
     sumiram. O rodízio não era o problema; ele só revelou que o roteiro nunca
     tinha olhado além da primeira.
 
     A regra tem duas metades, e as duas importam:
       - a cidade da VEZ abre, porque é dela o selo e a chamada do dia;
+      - Valença entra todos os dias;
       - as MAIORES vêm logo atrás, sempre, porque são a maior parte do público.
     Quando a cidade da vez já é uma das maiores, a lista simplesmente desce mais
     um degrau (entra a seguinte de MAIORES) — o resumo tem sempre `n` cidades.
@@ -138,6 +141,7 @@ def resumo_cinco(cidades, n=N_RESUMO):
             saida.append(c)
 
     juntar(cidades[0])                      # a cidade da vez abre o resumo
+    juntar(por_nome.get(CIDADE_FIXA_DIARIA))  # presença diária, sem duplicar a abertura
     for nome in MAIORES:                    # depois as maiores audiências
         if len(saida) >= n:
             break
@@ -464,7 +468,7 @@ def main():
                     help="posições extras no rodízio. Padrão: 0 pra hoje (Ranzinza) "
                          f"e {DESLOCA_TARDE} pra amanhã (Dona Maria)")
     ap.add_argument("--sem-rodizio", action="store_true",
-                    help="mantém a ordem das dez cidades regulares; Angra abre sextas e domingos")
+                    help="mantém a ordem das onze cidades regulares; Angra abre sextas e domingos")
     a = ap.parse_args()
 
     if a.cidades:

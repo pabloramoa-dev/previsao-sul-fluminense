@@ -4,7 +4,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from num2words import num2words
-from coletar_tempo import MAIORES, CIDADES
+from coletar_tempo import MAIORES, CIDADES, CIDADE_FIXA_DIARIA
 from bairros_foco import bairro_do_dia
 
 TZ = ZoneInfo("America/Sao_Paulo")
@@ -127,7 +127,7 @@ def engajamento_rotativo(data, quando, local="", canal=""):
 
 
 def escolher_destaque(cidades, data_publicacao=None, personagem="bira"):
-    """Alterna a abertura entre os dez municípios, distinguindo manhã e tarde.
+    """Alterna a abertura entre os onze municípios, distinguindo manhã e tarde.
 
     Mantém as maiores audiências no quadro de cinco cidades, sem duplicações.
     A escolha é determinística por data de publicação e personagem.
@@ -144,9 +144,9 @@ def escolher_destaque(cidades, data_publicacao=None, personagem="bira"):
         raise ValueError("Personagem desconhecido")
     deslocamento = 5 if personagem == "bia" else 0
     nome = disponiveis[(data_publicacao.toordinal() + deslocamento) % len(disponiveis)]
-    # A cidade principal abre. As outras quatro priorizam as maiores audiências.
+    # A cidade principal abre, Valença é fixa e as demais vagas priorizam as maiores audiências.
     escolhidas = [dict(por_nome[nome], vento_kmh=por_nome[nome].get("rajada_kmh"))]
-    for candidata in MAIORES:
+    for candidata in [CIDADE_FIXA_DIARIA, *MAIORES]:
         if len(escolhidas) == 5:
             break
         if candidata in por_nome and candidata != nome:
@@ -185,7 +185,7 @@ def preparar_boletim(dia, personagem, destino):
         abertura += f" Bairro em foco: {bairro}."
     # Minima e maxima continuam visiveis; fala resumida abre espaco para os bairros.
     outras = [f"{c['nome']}, {num2words(round(c['max']), lang='pt_BR')}"
-              for c in cidades if c["nome"] != info["local"] or info["tema"] not in ("temperatura", "calor")]
+              for c in cidades if c["nome"] == CIDADE_FIXA_DIARIA or c["nome"] != info["local"] or info["tema"] not in ("temperatura", "calor")]
     previsoes = "; ".join(outras) + " graus."
     # Compara TODAS as cidades coletadas, nao apenas as cinco mostradas.
     # Um bairro em foco nao e uma estacao meteorologica: o dado e municipal.
@@ -291,7 +291,7 @@ def preparar_boletim(dia, personagem, destino):
         "cta": chamada,
         "horario_brt": "06:00" if manha else "18:00",
         "estrategia": ("piloto_rj_noturno_20261202" if piloto_rj and not fortes else
-                       "rodizio_10_municipios_gancho_numero_cta_fixo"),
+                       "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo"),
     }
     (destino / "REEL.metadata.json").write_text(
         json.dumps(ficha, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

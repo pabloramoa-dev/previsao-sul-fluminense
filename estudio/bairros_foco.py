@@ -25,6 +25,7 @@ BAIRROS_EM_FOCO = {
     "Rio Claro": ("Lídice", "Passa Três", "Getulândia", "Centro",
                   "São João Marcos"),
     "Piraí": ("Arrozal", "Monumento", "Ribeirão das Lajes", "Centro"),
+    "Valença": ("Centro", "Benfica", "Cambota", "Carambita", "Jardim Valença", "Conservatória", "Barão de Juparanã"),
     "Angra dos Reis": ("Japuíba", "Frade", "Bracuí", "Jacuecanga",
                        "Mambucaba", "Parque Mambucaba", "Balneário", "Camorim"),
 }

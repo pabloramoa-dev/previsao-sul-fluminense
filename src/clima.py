@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 clima.py - Coleta de dados meteorologicos do Open-Meteo para o
-@previsaosulflu. Cobre 10 cidades do Sul Fluminense.
+@previsaosulflu. Cobre 11 cidades do Sul Fluminense.
 
 Endpoints usados (todos gratuitos, sem chave):
 - /v1/forecast    : previsao diaria + horaria + sol/UV
@@ -27,7 +27,7 @@ AIR_QUALITY_URL = "https://air-quality-api.open-meteo.com/v1/air-quality"
 TIMEZONE = "America/Sao_Paulo"
 _TZ = ZoneInfo(TIMEZONE)
 TIMEOUT = 30
-# Pausa entre uma cidade e a proxima em coletar_todas(). Com 10 cidades
+# Pausa entre uma cidade e a proxima em coletar_todas(). Com 11 cidades
 # (2 requisicoes cada) a rajada fazia o Open-Meteo parar de responder no meio
 # da lista e estourar o timeout de leitura. Espalhar as chamadas custa ~15s
 # por execucao e evita o engasgo.
@@ -55,6 +55,7 @@ CIDADES = [
     {"nome": "Quatis", "lat": -22.4064, "lon": -44.2578},
     {"nome": "Pinheiral", "lat": -22.5136, "lon": -44.0022},
     {"nome": "Rio Claro", "lat": -22.7203, "lon": -44.1400},
+    {"nome": "Valença", "lat": -22.2456, "lon": -43.7003},
 ]
 
 # Dias e meses em portugues (runner do Actions nao tem locale pt_BR)

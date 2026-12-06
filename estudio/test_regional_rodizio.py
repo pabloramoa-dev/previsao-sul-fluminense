@@ -20,10 +20,10 @@ def fixture():
 
 
 class RodizioRegional(unittest.TestCase):
-    def test_dez_municipios_em_dez_dias_por_turno(self):
+    def test_onze_municipios_em_onze_dias_por_turno(self):
         inicio = date(2026, 11, 16)
         vistos_bira, vistos_bia = set(), set()
-        for i in range(10):
+        for i in range(len(CIDADES)):
             dia = inicio + timedelta(days=i)
             manha = escolher_destaque(fixture(), dia, "bira")
             tarde = escolher_destaque(fixture(), dia, "bia")
@@ -33,7 +33,10 @@ class RodizioRegional(unittest.TestCase):
             self.assertNotEqual(manha[0]["nome"], tarde[0]["nome"])
             vistos_bira.add(manha[0]["nome"])
             vistos_bia.add(tarde[0]["nome"])
-            self.assertGreaterEqual(len({c["nome"] for c in manha} & set(MAIORES)), 4)
+            for quadro in (manha, tarde):
+                self.assertIn('Valença', {c['nome'] for c in quadro})
+                self.assertEqual(len({c['nome'] for c in quadro}), 5)
+                self.assertGreaterEqual(len({c['nome'] for c in quadro} & set(MAIORES)), 3)
         self.assertEqual(vistos_bira, {x[0] for x in CIDADES})
         self.assertEqual(vistos_bia, vistos_bira)
 
@@ -48,11 +51,13 @@ class RodizioRegional(unittest.TestCase):
             self.assertIn(cidades[0]["nome"], batidas[0]["fala"])
             self.assertEqual(meta["cidade_destaque"], cidades[0]["nome"])
             self.assertIn(cidades[0]["nome"], legenda.splitlines()[0])
+            self.assertIn('Valença', legenda)
+            self.assertIn('Valença', ' '.join(b['fala'] for b in batidas))
             self.assertEqual(meta["cta"], batidas[-1]["fala"])
             self.assertEqual(len([b for b in batidas if b["tipo"] == "cta"]), 1)
 
     def test_encerramento_fixo_em_ambos_os_turnos_e_chuva_intensa(self):
-        esperado = "Digite aqui o nome da sua cidade que eu te falo a previsão atualizada."
+        esperado = "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga nosso perfil e compartilhe."
         for personagem in ("bira", "bia"):
             for chuva in (0, 60):
                 dados = {"data": "2026-11-16", "cidades": fixture()}
@@ -61,6 +66,8 @@ class RodizioRegional(unittest.TestCase):
                     with patch("regional.datetime") as tempo:
                         tempo.now.return_value.date.return_value = date(2026, 11, 16)
                         _, _, batidas = preparar_boletim(dados, personagem, tmp)
+                    self.assertIn('Valença', ' '.join(b['fala'] for b in batidas))
+                    self.assertIn('Valença', (Path(tmp) / 'LEGENDA.txt').read_text())
                     self.assertEqual(batidas[-1]["fala"], esperado)
                     self.assertEqual(batidas[-1]["tipo"], "cta")
                     self.assertEqual(batidas[-1]["dados"]["chamada"], "DIGITE SUA CIDADE OU BAIRRO")
