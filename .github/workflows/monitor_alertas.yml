@@ -1,10 +1,7 @@
-name: Monitor de alertas oficiais SulFlu — 24h (15 min)
+name: Alerta diário — 10h BRT
 on:
   schedule:
-    - cron: '0 10,14,18,22 * * *'
-    - cron: '0 1 * * *'
-    # Plantão oficial contínuo, inclusive madrugada; fora do pico da hora.
-    - cron: '7,22,37,52 * * * *'
+    - cron: '0 13 * * *' # 10h de Brasília (UTC-3)
   workflow_dispatch:
     inputs:
       dry_run:
@@ -35,7 +32,7 @@ jobs:
       dedupe_key: ${{ steps.ig_alerta.outputs.dedupe_key }}
     env:
       TZ: America/Sao_Paulo
-      PREVISAO_RJ_HORA_ALVO: '11'
+      PREVISAO_RJ_HORA_ALVO: '10'
       SULFLU_CRON: ${{ github.event.schedule || '' }}
       # O estúdio copiado de previsao-rj precisa ler a base regional do SulFlu.
       PYTHONPATH: ${{ github.workspace }}
