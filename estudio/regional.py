@@ -118,7 +118,7 @@ def gancho_rotativo(locs, data, quando, *, ancora=None, canal=""):
     return gancho_info(locs, data, quando, ancora=ancora, canal=canal)["fala"]
 
 
-CTA_PREVISAO = "Digite aqui o nome da sua cidade que eu te falo a previsão atualizada."
+CTA_PREVISAO = "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga nosso perfil e compartilhe."
 
 
 def engajamento_rotativo(data, quando, local="", canal=""):
