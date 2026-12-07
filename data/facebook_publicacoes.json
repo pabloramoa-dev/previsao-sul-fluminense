@@ -179,6 +179,17 @@
     "video_id": "2318449908946554",
     "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/boletim-bira-47626907704/REEL.mp4"
   },
+  "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|reel|boletim-bira-2026-12-07": {
+    "attempts": 1,
+    "caption_sha": "2f2afe7f85dbabbe",
+    "error": "confirmação: ID/PARÂMETRO: HTTP 400 code=100 sub=33 GraphMethodException: Unsupported get request. Object with ID '1664642598459455' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+    "finish_sent": true,
+    "page": "Previsão Sul Fluminense",
+    "status": "unknown",
+    "updated_at": "2026-12-07T06:02:02-03:00",
+    "video_id": "1664642598459455",
+    "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/boletim-bira-47778664747/REEL.mp4"
+  },
   "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|reel|oficial-25079fade8c70b8fa936e4a7": {
     "attempts": 1,
     "caption_sha": "20a1d289bc191c62",
@@ -624,6 +635,19 @@
     "updated_at": "2026-12-06T06:01:47-03:00",
     "video_id": "1786453545795780",
     "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/boletim-bira-47626907704/REEL.mp4"
+  },
+  "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|story|boletim-bira-2026-12-07": {
+    "attempts": 1,
+    "caption_sha": "2f2afe7f85dbabbe",
+    "finish_sent": true,
+    "page": "Previsão Sul Fluminense",
+    "permalink": "/122145844041359388/videos/1816996372904973",
+    "post_id": "3595535133983409",
+    "published_at": "2026-12-07T06:02:13-03:00",
+    "status": "published",
+    "updated_at": "2026-12-07T06:02:12-03:00",
+    "video_id": "1816996372904973",
+    "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/boletim-bira-47778664747/REEL.mp4"
   },
   "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|story|oficial-25079fade8c70b8fa936e4a7": {
     "attempts": 1,
