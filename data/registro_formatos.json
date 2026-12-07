@@ -969,5 +969,30 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "18117403613624457",
     "publicado_em_utc": "2026-12-06T21:01:35.663410+00:00"
+  },
+  {
+    "formato": "manha_sulflu_20_25",
+    "gancho": "Valença: previsão de 12,5 milímetros de chuva hoje.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Valença: previsão de 12,5 milímetros de chuva hoje.",
+      "tema": "chuva",
+      "turno": "manha"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Itatiaia",
+    "bairro_destaque": "Fazenda Penedo",
+    "cidade_maior_chuva": "Valença",
+    "bairro_maior_chuva": "Benfica",
+    "maior_chuva_mm": 12.5,
+    "temperatura_destaque": 26,
+    "dia_previsao": "2026-12-07",
+    "quando": "hoje",
+    "cta": "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga nosso perfil e compartilhe.",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "17925208821454332",
+    "publicado_em_utc": "2026-12-07T09:00:37.198470+00:00"
   }
 ]
