@@ -5785,13 +5785,363 @@
         "auto_comments_estimate": 1,
         "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
       }
+    },
+    {
+      "media_id": "18143339566628097",
+      "window": "24h",
+      "age_hours": 31.1,
+      "collected_at": "2026-12-08T04:23:18.120838+00:00",
+      "metrics": {
+        "reach": 70,
+        "shares": 0,
+        "saved": 0,
+        "likes": 5,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 85,
+        "follows": null,
+        "ig_reels_avg_watch_time": 7120,
+        "ig_reels_video_view_total_time": 519813,
+        "reels_skip_rate": 47.2,
+        "likes_per_1000_reached": 71.43,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 0,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      }
+    },
+    {
+      "media_id": "18117403613624457",
+      "window": "24h",
+      "age_hours": 31.36,
+      "collected_at": "2026-12-08T04:23:18.120838+00:00",
+      "metrics": {
+        "reach": 108,
+        "shares": 0,
+        "saved": 0,
+        "likes": 3,
+        "comments": 1,
+        "shares_per_1000_reached": 0.0,
+        "views": 129,
+        "follows": null,
+        "ig_reels_avg_watch_time": 7386,
+        "ig_reels_video_view_total_time": 819853,
+        "reels_skip_rate": 55.5,
+        "likes_per_1000_reached": 27.78,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Valença: previsão de 11,5 milímetros de chuva amanhã.",
+        "tema": "chuva",
+        "turno": "noite",
+        "formato": "amanha_sulflu_20_25"
+      },
+      "editorial": {
+        "formato": "amanha_sulflu_20_25",
+        "gancho": "Valença: previsão de 11,5 milímetros de chuva amanhã.",
+        "cidade_destaque": "Barra Mansa",
+        "horario_brt": "18:00",
+        "cta": "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga nosso perfil e compartilhe."
+      }
+    },
+    {
+      "media_id": "17917419060514551",
+      "window": "24h",
+      "age_hours": 38.22,
+      "collected_at": "2026-12-08T04:23:18.120838+00:00",
+      "metrics": {
+        "reach": 8,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 8,
+        "follows": null,
+        "ig_reels_avg_watch_time": 14019,
+        "ig_reels_video_view_total_time": 140196,
+        "reels_skip_rate": 50,
+        "likes_per_1000_reached": 0.0,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 0,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      }
+    },
+    {
+      "media_id": "18190692856422046",
+      "window": "24h",
+      "age_hours": 43.38,
+      "collected_at": "2026-12-08T04:23:18.120838+00:00",
+      "metrics": {
+        "reach": 58,
+        "shares": 0,
+        "saved": 0,
+        "likes": 1,
+        "comments": 1,
+        "shares_per_1000_reached": 0.0,
+        "views": 66,
+        "follows": null,
+        "ig_reels_avg_watch_time": 4214,
+        "ig_reels_video_view_total_time": 261278,
+        "reels_skip_rate": 55.7,
+        "likes_per_1000_reached": 17.24,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Itatiaia: previsão de 21,2 milímetros de chuva hoje.",
+        "tema": "chuva",
+        "turno": "manha",
+        "formato": "manha_sulflu_20_25"
+      },
+      "editorial": {
+        "formato": "manha_sulflu_20_25",
+        "gancho": "Itatiaia: previsão de 21,2 milímetros de chuva hoje.",
+        "cidade_destaque": "Barra do Piraí",
+        "horario_brt": "06:00",
+        "cta": "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga nosso perfil e compartilhe."
+      }
+    },
+    {
+      "media_id": "18151653154576014",
+      "window": "72h",
+      "age_hours": 72.79,
+      "collected_at": "2026-12-08T04:23:18.120838+00:00",
+      "metrics": {
+        "reach": 81,
+        "shares": 0,
+        "saved": 0,
+        "likes": 2,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 99,
+        "follows": null,
+        "ig_reels_avg_watch_time": 10562,
+        "ig_reels_video_view_total_time": 866164,
+        "reels_skip_rate": 50,
+        "likes_per_1000_reached": 24.69,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 0,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      }
+    },
+    {
+      "media_id": "18582749998079603",
+      "window": "72h",
+      "age_hours": 76.86,
+      "collected_at": "2026-12-08T04:23:18.120838+00:00",
+      "metrics": {
+        "reach": 33,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 1,
+        "shares_per_1000_reached": 0.0,
+        "views": 42,
+        "follows": null,
+        "ig_reels_avg_watch_time": 12828,
+        "ig_reels_video_view_total_time": 448981,
+        "reels_skip_rate": 57.6,
+        "likes_per_1000_reached": 0.0,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      }
+    },
+    {
+      "media_id": "18125559704471908",
+      "window": "72h",
+      "age_hours": 82.89,
+      "collected_at": "2026-12-08T04:23:18.120838+00:00",
+      "metrics": {
+        "reach": 40,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 48,
+        "follows": null,
+        "ig_reels_avg_watch_time": 8330,
+        "ig_reels_video_view_total_time": 366535,
+        "reels_skip_rate": 54.8,
+        "likes_per_1000_reached": 0.0,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 0,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      }
+    },
+    {
+      "media_id": "18035835986913313",
+      "window": "72h",
+      "age_hours": 91.37,
+      "collected_at": "2026-12-08T04:23:18.120838+00:00",
+      "metrics": {
+        "reach": 71,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 1,
+        "shares_per_1000_reached": 0.0,
+        "views": 76,
+        "follows": null,
+        "ig_reels_avg_watch_time": 4661,
+        "ig_reels_video_view_total_time": 330969,
+        "reels_skip_rate": 60.6,
+        "likes_per_1000_reached": 0.0,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Resende: temperatura máxima prevista de 22 graus hoje. Bairro em foco: Manejo.",
+        "tema": "temperatura",
+        "turno": "manha",
+        "formato": "manha_sulflu_20_25"
+      },
+      "editorial": {
+        "formato": "manha_sulflu_20_25",
+        "gancho": "Resende: temperatura máxima prevista de 22 graus hoje. Bairro em foco: Manejo.",
+        "cidade_destaque": "Resende",
+        "horario_brt": "06:00",
+        "cta": "Digite aqui o nome da sua cidade ou do seu bairro que eu te falo a previsão."
+      }
+    },
+    {
+      "media_id": "18216783061362511",
+      "window": "72h",
+      "age_hours": 91.68,
+      "collected_at": "2026-12-08T04:23:18.120838+00:00",
+      "metrics": {
+        "reach": 10,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 11,
+        "follows": null,
+        "ig_reels_avg_watch_time": 4362,
+        "ig_reels_video_view_total_time": 56715,
+        "reels_skip_rate": 81.8,
+        "likes_per_1000_reached": 0.0,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 0,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      }
+    },
+    {
+      "media_id": "18047818910646847",
+      "window": "72h",
+      "age_hours": 91.81,
+      "collected_at": "2026-12-08T04:23:18.120838+00:00",
+      "metrics": {
+        "reach": 18,
+        "shares": 0,
+        "saved": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 22,
+        "follows": null,
+        "ig_reels_avg_watch_time": 6383,
+        "ig_reels_video_view_total_time": 127673,
+        "reels_skip_rate": 50,
+        "likes_per_1000_reached": 0.0,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 0,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      }
+    },
+    {
+      "media_id": "17973265560195937",
+      "window": "72h",
+      "age_hours": 98.4,
+      "collected_at": "2026-12-08T04:23:18.120838+00:00",
+      "metrics": {
+        "reach": 109,
+        "shares": 0,
+        "saved": 1,
+        "likes": 4,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 123,
+        "follows": null,
+        "ig_reels_avg_watch_time": 8932,
+        "ig_reels_video_view_total_time": 991466,
+        "reels_skip_rate": 56.8,
+        "likes_per_1000_reached": 36.7,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 9.17,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 0,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      }
     }
   ],
   "status": "ok",
   "errors": [],
-  "updated_at": "2026-12-06T22:22:18.133778+00:00",
+  "updated_at": "2026-12-08T04:23:18.120838+00:00",
   "account": "previsaosulflu",
-  "organicos_atualizados_em_utc": "2026-12-06T22:22:52.980347+00:00",
+  "organicos_atualizados_em_utc": "2026-12-08T04:23:38.720797+00:00",
   "comparacao_semanal_ganchos": [
     {
       "tema": "chuva",
@@ -5806,7 +6156,7 @@
           "n": 3
         },
         "likes_per_1000_reached": {
-          "mediana": 24.39,
+          "mediana": 27.78,
           "n": 3
         },
         "saved_per_1000_reached": {
@@ -5814,11 +6164,11 @@
           "n": 3
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 6165,
+          "mediana": 7163,
           "n": 3
         },
         "reels_skip_rate": {
-          "mediana": 58.4,
+          "mediana": 55.5,
           "n": 3
         }
       }
@@ -5828,28 +6178,28 @@
       "formato": "amanha_sulflu_20_25",
       "turno": "noite",
       "janela": "72h",
-      "amostra": 2,
+      "amostra": 1,
       "interpretacao": "amostra pequena",
       "indicadores": {
         "shares_per_1000_reached": {
-          "mediana": 4.24,
-          "n": 2
+          "mediana": 0.0,
+          "n": 1
         },
         "likes_per_1000_reached": {
-          "mediana": 26.76,
-          "n": 2
+          "mediana": 45.05,
+          "n": 1
         },
         "saved_per_1000_reached": {
           "mediana": 0.0,
-          "n": 2
+          "n": 1
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 6089.0,
-          "n": 2
+          "mediana": 7163,
+          "n": 1
         },
         "reels_skip_rate": {
-          "mediana": 59.45,
-          "n": 2
+          "mediana": 58.4,
+          "n": 1
         }
       }
     },
@@ -5866,7 +6216,7 @@
           "n": 4
         },
         "likes_per_1000_reached": {
-          "mediana": 10.31,
+          "mediana": 8.62,
           "n": 4
         },
         "saved_per_1000_reached": {
@@ -5874,7 +6224,7 @@
           "n": 4
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 5562.0,
+          "mediana": 4318.5,
           "n": 4
         },
         "reels_skip_rate": {
@@ -5888,28 +6238,28 @@
       "formato": "manha_sulflu_20_25",
       "turno": "manha",
       "janela": "72h",
-      "amostra": 3,
+      "amostra": 2,
       "interpretacao": "amostra pequena",
       "indicadores": {
         "shares_per_1000_reached": {
           "mediana": 0.0,
-          "n": 3
+          "n": 2
         },
         "likes_per_1000_reached": {
           "mediana": 0.0,
-          "n": 3
+          "n": 2
         },
         "saved_per_1000_reached": {
           "mediana": 0.0,
-          "n": 3
+          "n": 2
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 4770,
-          "n": 3
+          "mediana": 4217.0,
+          "n": 2
         },
         "reels_skip_rate": {
-          "mediana": 63.6,
-          "n": 3
+          "mediana": 73.4,
+          "n": 2
         }
       }
     },
@@ -6008,28 +6358,28 @@
       "formato": "manha_sulflu_20_25",
       "turno": "manha",
       "janela": "72h",
-      "amostra": 1,
+      "amostra": 2,
       "interpretacao": "amostra pequena",
       "indicadores": {
         "shares_per_1000_reached": {
           "mediana": 0.0,
-          "n": 1
+          "n": 2
         },
         "likes_per_1000_reached": {
           "mediana": 0.0,
-          "n": 1
+          "n": 2
         },
         "saved_per_1000_reached": {
           "mediana": 0.0,
-          "n": 1
+          "n": 2
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 6214,
-          "n": 1
+          "mediana": 5437.5,
+          "n": 2
         },
         "reels_skip_rate": {
-          "mediana": 42.7,
-          "n": 1
+          "mediana": 51.65,
+          "n": 2
         }
       }
     }
