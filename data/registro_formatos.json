@@ -1019,5 +1019,30 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "18477424156188425",
     "publicado_em_utc": "2026-12-07T21:00:39.161720+00:00"
+  },
+  {
+    "formato": "manha_sulflu_20_25",
+    "gancho": "Valença: previsão de 13,2 milímetros de chuva hoje. Bairro em foco: Cambota.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Valença: previsão de 13,2 milímetros de chuva hoje. Bairro em foco: Cambota.",
+      "tema": "chuva",
+      "turno": "manha"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Valença",
+    "bairro_destaque": "Cambota",
+    "cidade_maior_chuva": "Quatis",
+    "bairro_maior_chuva": "Barrinha",
+    "maior_chuva_mm": 20.6,
+    "temperatura_destaque": 29,
+    "dia_previsao": "2026-12-08",
+    "quando": "hoje",
+    "cta": "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga nosso perfil e compartilhe.",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "18105731252403062",
+    "publicado_em_utc": "2026-12-08T09:00:52.428583+00:00"
   }
 ]
