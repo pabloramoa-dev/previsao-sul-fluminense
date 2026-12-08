@@ -1044,5 +1044,30 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "18105731252403062",
     "publicado_em_utc": "2026-12-08T09:00:52.428583+00:00"
+  },
+  {
+    "formato": "amanha_sulflu_20_25",
+    "gancho": "Resende: previsão de 11,7 milímetros de chuva amanhã. Bairro em foco: Morada do Contorno.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Resende: previsão de 11,7 milímetros de chuva amanhã. Bairro em foco: Morada do Contorno.",
+      "tema": "chuva",
+      "turno": "noite"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Resende",
+    "bairro_destaque": "Morada do Contorno",
+    "cidade_maior_chuva": "Resende",
+    "bairro_maior_chuva": "Morada do Contorno",
+    "maior_chuva_mm": 11.7,
+    "temperatura_destaque": 28,
+    "dia_previsao": "2026-12-09",
+    "quando": "amanhã",
+    "cta": "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga nosso perfil e compartilhe.",
+    "horario_brt": "18:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "18014325281779480",
+    "publicado_em_utc": "2026-12-08T21:01:10.073569+00:00"
   }
 ]
