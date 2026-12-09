@@ -1069,5 +1069,30 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "18014325281779480",
     "publicado_em_utc": "2026-12-08T21:01:10.073569+00:00"
+  },
+  {
+    "formato": "manha_sulflu_20_25",
+    "gancho": "Hoje, Volta Redonda pode chegar a 30 graus. Bairro em foco: Jardim Amália.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Hoje, Volta Redonda pode chegar a 30 graus. Bairro em foco: Jardim Amália.",
+      "tema": "temperatura",
+      "turno": "manha"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Volta Redonda",
+    "bairro_destaque": "Jardim Amália",
+    "cidade_maior_chuva": "Resende",
+    "bairro_maior_chuva": "Morada do Contorno",
+    "maior_chuva_mm": 6.9,
+    "temperatura_destaque": 30,
+    "dia_previsao": "2026-12-09",
+    "quando": "hoje",
+    "cta": "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga nosso perfil e compartilhe.",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "18173764825473899",
+    "publicado_em_utc": "2026-12-09T09:01:15.706893+00:00"
   }
 ]
