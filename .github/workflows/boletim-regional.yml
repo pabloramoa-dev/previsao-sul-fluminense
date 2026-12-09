@@ -41,6 +41,8 @@ jobs:
           git apply ../estudio/vozes.patch
           python ../estudio/aplicar_pronuncia_horas.py
           cp ../estudio/regional.py ../estudio/bairros_foco.py hyperframes/
+          python -m unittest discover -s ../estudio -p test_mapa_visual.py
+          python ../estudio/aplicar_mapa.py .
           # O acabamento pode acelerar o vídeo até 1,4x: 32 px/s vira no máximo 44,8 px/s.
           python - <<'PY'
           from pathlib import Path
