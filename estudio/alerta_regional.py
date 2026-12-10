@@ -4,7 +4,7 @@ from datetime import datetime
 from pathlib import Path
 from tools.areas_alagamento import resumo, cidades_com_chuva_intensa
 
-CTA_PREVISAO = "Digite aqui o nome da sua cidade que eu te falo a previsão atualizada."
+CTA_PREVISAO = "Comente sua cidade que a gente responde."
 CTA_TELA = "DIGITE SUA CIDADE OU BAIRRO"
 
 NOMES = {'temporal': 'risco de temporal', 'chuva': 'chuva intensa',
