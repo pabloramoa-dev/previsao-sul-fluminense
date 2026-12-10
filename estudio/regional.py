@@ -204,6 +204,21 @@ def preparar_boletim(dia, personagem, destino):
         partes.append(f"chuva {periodo}" if periodo else "chance de chuva")
     if partes:
         abertura = f"{quando.capitalize()} no Sul Fluminense: " + " e ".join(partes) + "."
+    comp = ""
+    # Regra do canal (10/12/2026): às 18h sempre comparar amanhã com hoje.
+    # Com MET o 'hoje' já está incompleto às 18h; aí a temperatura não é comparada.
+    if not manha and dia.get("fonte") != "met.no":
+        deltas = [c["delta_max"] for c in cidades if _num(c.get("delta_max"))]
+        if deltas:
+            d = sum(deltas) / len(deltas)
+            n = round(abs(d))
+            if d >= 1.5:
+                comp = f"Em relação a hoje, fica mais quente: as máximas sobem cerca de {n} {'grau' if n == 1 else 'graus'}."
+            elif d <= -1.5:
+                comp = f"Em relação a hoje, fica menos quente: as máximas caem cerca de {n} {'grau' if n == 1 else 'graus'}."
+            else:
+                comp = "A temperatura fica parecida com a de hoje."
+            abertura = ((abertura + " ") if abertura else "") + comp
     # Uma fala por cidade mantém mapa e gesto sincronizados.
     falas = []
     for c in cidades:
@@ -239,6 +254,8 @@ def preparar_boletim(dia, personagem, destino):
         volume = f"{chuva_max:g}".replace(".", ",")
         abertura = (f"Se você mora em {nomes}, preste atenção! "
                     f"Grande volume de chuva {quando}: até {volume} milímetros em 24 horas.")
+        if comp:
+            abertura += " " + comp
     bairro_chuva = bairro_do_dia(pico["nome"], data_publicacao, personagem)
     tem_chuva = chuva_max >= 1.0
     mm = int(round(chuva_max))
