@@ -1119,5 +1119,30 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "18501228619105316",
     "publicado_em_utc": "2026-12-09T21:00:48.233689+00:00"
+  },
+  {
+    "formato": "manha_sulflu_20_25",
+    "gancho": "Valença: previsão de 14,6 milímetros de chuva hoje.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Valença: previsão de 14,6 milímetros de chuva hoje.",
+      "tema": "chuva",
+      "turno": "manha"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Quatis",
+    "bairro_destaque": "Centro",
+    "cidade_maior_chuva": "Barra Mansa",
+    "bairro_maior_chuva": "Ano Bom",
+    "maior_chuva_mm": 20.7,
+    "temperatura_destaque": 28,
+    "dia_previsao": "2026-12-10",
+    "quando": "hoje",
+    "cta": "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga nosso perfil e compartilhe.",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "18614647747068397",
+    "publicado_em_utc": "2026-12-10T09:00:50.528040+00:00"
   }
 ]
