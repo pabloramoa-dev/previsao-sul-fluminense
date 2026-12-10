@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Acabamento/QA de Reels SulFlu: gancho visual seguro, capa e duração 20–25s."""
+"""Acabamento/QA de Reels SulFlu: gancho visual seguro, capa e duração de até 120s."""
 import argparse
 import json
 import subprocess
@@ -30,11 +30,10 @@ def finalizar(video, metadata):
     antiga = duracao(video)
     if antiga <= 0:
         raise ValueError("MP4 sem duração")
-    # Não acelerar demais a fala: erros de roteiro exigem revisão, não truncamento.
-    fator = max(1.0, antiga / 23.5) if antiga > 25 else 1.0
-    if fator > 1.4:
-        raise ValueError(f"Roteiro longo demais ({antiga:.1f}s); não acelerar >40%")
-    alvo = antiga / fator
+    if antiga > 120:
+        raise ValueError(f'Roteiro excede 120 segundos ({antiga:.1f}s)')
+    fator = 1.0
+    alvo = antiga
     extensao = max(0.0, 20.5 - alvo)
     titulo = video.parent / "cidade_destaque.txt"
     numero = video.parent / "temperatura_destaque.txt"
@@ -53,7 +52,7 @@ def finalizar(video, metadata):
     # Textfile elimina escapamento de acentos, dois-pontos e símbolos.
     fundo = "0x8B2020" if alerta else "0x0B2039"
     def visual():
-        fx = [f"setpts=(PTS-STARTPTS)/{fator:.5f}", "fps=25"]
+        fx = [f"setpts=(PTS-STARTPTS)/{fator:.5f}", "fps=30"]
         if extensao > 0:
             fx.append(f"tpad=stop_mode=clone:stop_duration={extensao:.3f}")
         fx += [
@@ -72,13 +71,13 @@ def finalizar(video, metadata):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video),
                     "-filter_complex", filtros, "-map", "[v]", "-map", "[a]",
                     "-t", f"{limite:.3f}", "-c:v", "libx264", "-preset", "veryfast",
-                    "-crf", "24", "-pix_fmt", "yuv420p", "-r", "25",
+                    "-crf", "24", "-pix_fmt", "yuv420p", "-r", "30",
                     "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
                     str(tmp)], check=True)
     tmp.replace(video)
     final = duracao(video)
-    if not 20 <= final <= 25.05:
-        raise ValueError(f"Reel fora de 20–25 segundos: {final:.2f}s")
+    if not 20 <= final <= 120.05:
+        raise ValueError(f"Reel fora de 20–120 segundos: {final:.2f}s")
     cap = video.with_name("CAPA.jpg")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.35",
                     "-i", str(video), "-frames:v", "1", "-q:v", "3", str(cap)], check=True)

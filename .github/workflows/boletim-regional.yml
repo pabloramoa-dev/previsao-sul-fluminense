@@ -43,6 +43,7 @@ jobs:
           cp ../estudio/regional.py ../estudio/bairros_foco.py hyperframes/
           python -m unittest discover -s ../estudio -p test_mapa_visual.py
           python ../estudio/aplicar_mapa.py .
+          python ../estudio/aplicar_detalhes.py .
           # O acabamento pode acelerar o vídeo até 1,4x: 32 px/s vira no máximo 44,8 px/s.
           python - <<'PY'
           from pathlib import Path
@@ -98,7 +99,7 @@ jobs:
           if [[ "$PERSONAGEM" == bia ]]; then quando=amanha; formato=amanha_no_rio; fi
           python reels/coletar_tempo.py --quando "$quando" --saida "$RUNNER_TEMP/dia.json"
           PYTHONPATH="$GITHUB_WORKSPACE/reels" python motor/hyperframes/gerar_hf.py --snapshot "$RUNNER_TEMP/dia.json" --personagem "$PERSONAGEM" --format "$formato" --out "$GITHUB_WORKSPACE/saida/REEL.mp4"
-      - name: Garantir 20–25s, abertura com cidade e capa segura
+      - name: Validar até 120s, abertura com cidade e capa segura
         if: steps.trava_turno.outputs.pular != 'true'
         run: python tools/finalizar_reel_sulflu.py --video saida/REEL.mp4 --meta saida/REEL.metadata.json
       - uses: actions/upload-artifact@v4

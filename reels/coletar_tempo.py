@@ -237,6 +237,7 @@ def _url_openmeteo(cidades, dias):
         "hourly": "relative_humidity_2m,precipitation",
         "timezone": TZ,
         "forecast_days": dias,
+        "past_days": 1,
     })
 
 
@@ -250,6 +251,12 @@ def _openmeteo(cidades, dias, timeout):
                                 f"para {len(cidades)} cidades")
     for r in respostas:
         r["fonte"] = "open-meteo"
+        # Isolar ontem para a comparação sem alterar índices dos consumidores.
+        hoje_local = datetime.datetime.now(ZoneInfo(TZ)).date().isoformat()
+        if len(r['daily'].get('time',[])) == dias + 1 and r['daily']['time'][0] < hoje_local:
+            r['max_ontem'] = r['daily']['temperature_2m_max'][0]
+            r['daily'] = {k:v[1:] for k,v in r['daily'].items()}
+            r['hourly'] = {k:v[24:] for k,v in r.get('hourly',{}).items()}
     return respostas
 
 
@@ -388,6 +395,9 @@ def primeira_chuva_da_tarde(precip_horaria, indice_dia, limiar=0.2,
 
 def montar(cidades, respostas, indice_dia):
     """indice_dia: 0 = hoje, 1 = amanhã."""
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'estudio'))
+    from detalhes_previsao import detalhes
     saida, umidades = [], []
     for (nome, _la, _lo), r in zip(cidades, respostas):
         d = r["daily"]
@@ -408,11 +418,16 @@ def montar(cidades, respostas, indice_dia):
             "rajada_kmh": round(float(rajada)) if rajada is not None else None,
             "wmo": code,
         })
+        saida[-1].update(detalhes(r, indice_dia))
+        # Preservar precisão para que o painel e a diferença de máxima concordem.
+        saida[-1]['min'] = round(tmin, 1)
+        saida[-1]['max'] = round(tmax, 1)
         # umidade mínima do dia: 24 horas a partir do dia escolhido
         h = r.get("hourly", {}).get("relative_humidity_2m") or []
         fatia = h[indice_dia * 24:(indice_dia + 1) * 24]
-        if fatia:
-            umidades.append(min(x for x in fatia if x is not None))
+        validos = [x for x in fatia if x is not None]
+        if validos:
+            umidades.append(min(validos))
 
     # --- campos do dia, tirados da cidade principal (a primeira da lista) ---
     r0 = respostas[0]
@@ -499,7 +514,7 @@ def main():
     if dia["chuva_hora"] is not None:
         print(f"  chuva prevista a partir das {dia['chuva_hora']}h")
     for c in dia["cidades"][:4]:
-        print(f"  {c['nome']:16s} {c['min']:3d}° / {c['max']:3d}°  {c['cond']:11s} "
+        print(f"  {c['nome']:16s} {c['min']:4.1f}° / {c['max']:4.1f}°  {c['cond']:11s} "
               f"chuva {c['chuva_mm']}mm")
 
 

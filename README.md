@@ -146,3 +146,21 @@ fenômeno, cidade e período do vídeo entram na legenda com link e validade.
 Níveis de risco hidrológico/geológico sem validade explícita ficam como contexto;
 não são transformados em previsão de tempestade ou granizo. Notícias antigas e
 sites não oficiais não alimentam o gatilho automático.
+
+
+### Boletim detalhado — atualização de 10/12/2026
+
+Os boletins principais de Bia e Bira usam o mapa municipal aprovado, com uma fala
+por cidade para sincronizar destaque e gesto. Valença continua presente diariamente.
+A chuva é agrupada em madrugada (00–05h), manhã (06–11h), tarde (12–17h) e noite
+(18–23h), no horário de Brasília, com destaque dos períodos que somam pelo menos
+0,5 mm. O período representa tendência municipal, não horário garantido.
+
+A máxima mantém uma casa decimal no mapa. À noite, a diferença compara amanhã
+com hoje; pela manhã, compara hoje com ontem. O dia anterior vem na mesma chamada
+Open-Meteo, sem uma consulta adicional por município. Se faltarem dados horários
+ou a máxima de referência, o vídeo mantém os dados diários disponíveis sem
+inventar períodos secos ou diferenças de temperatura.
+
+O acabamento permite até 120 segundos, a 30 fps, sem acelerar a voz. O instalador
+`estudio/aplicar_detalhes.py` atua só no checkout do motor usado pelo SulFlu.

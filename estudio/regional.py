@@ -183,10 +183,22 @@ def preparar_boletim(dia, personagem, destino):
     abertura = info["fala"]
     if bairro and info["local"] == destaque["nome"] and not piloto_rj:
         abertura += f" Bairro em foco: {bairro}."
-    # Minima e maxima continuam visiveis; fala resumida abre espaco para os bairros.
-    outras = [f"{c['nome']}, {num2words(round(c['max']), lang='pt_BR')}"
-              for c in cidades if c["nome"] == CIDADE_FIXA_DIARIA or c["nome"] != info["local"] or info["tema"] not in ("temperatura", "calor")]
-    previsoes = "; ".join(outras) + " graus."
+    # Uma fala por cidade mantém mapa e gesto sincronizados.
+    falas = []
+    for c in cidades:
+        fala = f"{c['nome']}: máxima de {num2words(round(c['max']), lang='pt_BR')} graus"
+        delta = c.get('delta_max')
+        if isinstance(delta, (int,float)):
+            ref = c.get('comparacao_referencia', 'hoje' if not manha else 'ontem')
+            if abs(delta) < .1:
+                fala += f", sem mudança na máxima em relação a {ref}"
+            else:
+                valor = num2words(abs(delta), lang='pt_BR')
+                fala += f", {valor} graus a {'mais' if delta > 0 else 'menos'} que {ref}"
+        fala += '.'
+        if c.get('chuva_fala'):
+            fala += ' ' + c['chuva_fala'] + '.'
+        falas.append(fala)
     # Compara TODAS as cidades coletadas, nao apenas as cinco mostradas.
     # Um bairro em foco nao e uma estacao meteorologica: o dado e municipal.
     valores = [(c, float(c.get("chuva_mm") or 0)) for c in dia["cidades"]]
@@ -229,7 +241,7 @@ def preparar_boletim(dia, personagem, destino):
         return {"tipo": tipo, "fala": fala, "legenda": fala, "dados": dados}
     batidas = [
         batida("frase", abertura),
-        batida("resumo", previsoes, cidades=cidades, titulo="CIDADES E BAIRROS"),
+        *[batida("resumo", fala, cidades=cidades, titulo="CHUVA E TEMPERATURA") for fala in falas],
         batida("frase", frase_chuva),
         batida("cta", chamada, chamada="DIGITE SUA CIDADE OU BAIRRO"),
     ]
@@ -249,6 +261,14 @@ def preparar_boletim(dia, personagem, destino):
         if c.get("bairro") else f"{c['nome']}: {round(c['min'])}° a {round(c['max'])}°"
         for c in cidades
     )
+    for c in cidades:
+        detalhes = []
+        if c.get('chuva_periodo'):
+            detalhes.append('chuva: ' + c['chuva_periodo'].lower())
+        if c.get('delta_max') is not None:
+            detalhes.append('máxima ' + format(c['delta_max'], '+g').replace('.', ',') + '° vs. ' + c.get('comparacao_referencia','hoje'))
+        if detalhes:
+            legenda.append(c['nome'] + ' — ' + '; '.join(detalhes))
     legenda.extend(["", "☔ " + texto_chuva,
                     "Bairros são referências locais; a chuva é prevista para o município."])
     legenda += ["", chamada, "", "@previsaosulflu #SulFluminense #PrevisãoDoTempo"]
@@ -273,7 +293,8 @@ def preparar_boletim(dia, personagem, destino):
         legenda += ["", "@previsaosulflu #PrevisaoSulFlu #TempoAmanha #SulFluminense"]
     (destino / "LEGENDA.txt").write_text("\n".join(legenda) + "\n", encoding="utf-8")
     ficha = {
-        "formato": "manha_sulflu_20_25" if manha else "amanha_sulflu_20_25",
+        "formato": "manha_sulflu_detalhado" if manha else "amanha_sulflu_detalhado",
+        "versao_detalhes": 1,
         "gancho": abertura,
         "retencao": {"versao": "gancho_factual_v2", "gancho": abertura,
                      "tema": "chuva" if fortes else info["tema"],

@@ -132,7 +132,7 @@ def test_met_norway_como_fonte_alternativa_sem_inventar(monkeypatch):
     assert dia["data"] == "2026-11-28" and dia["fonte"] == "met.no"
     c = dia["cidades"][0]
     assert c["chuva_mm"] == 4.0 and c["cond"] == "chuva" and c["rajada_kmh"] == 32
-    assert c["min"] == 15 and c["max"] == round(15 + 23 / 2)
+    assert c["min"] == 15 and c["max"] == round(15 + 23 / 2, 1)
     # MET não tem sol, UV real nem sensação: ausentes, não zero.
     for chave in ("sol_h", "uv_max", "sensacao_max"):
         assert chave not in dia

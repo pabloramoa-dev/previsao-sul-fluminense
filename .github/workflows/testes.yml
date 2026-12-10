@@ -74,3 +74,8 @@ jobs:
 
       - name: Rodizio das cidades e CTA contextual
         run: python estudio/test_regional_rodizio.py
+
+      - name: Períodos de chuva, comparações e mapa detalhado
+        run: |
+          python -m unittest discover -s estudio -p test_detalhes_previsao.py -v
+          python -m unittest discover -s estudio -p test_mapa_visual.py -v
