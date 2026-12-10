@@ -118,7 +118,7 @@ def gancho_rotativo(locs, data, quando, *, ancora=None, canal=""):
     return gancho_info(locs, data, quando, ancora=ancora, canal=canal)["fala"]
 
 
-CTA_PREVISAO = "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga nosso perfil e compartilhe."
+CTA_PREVISAO = "Comente sua cidade que a gente responde."   # boletim útil (10/12/2026): CTA curto
 
 
 def engajamento_rotativo(data, quando, local="", canal=""):
@@ -181,14 +181,36 @@ def preparar_boletim(dia, personagem, destino):
     if info["tema"] == "temperatura":
         info = gancho_info([destaque], dia["data"], quando, ancora=destaque, canal="sulflu")
     abertura = info["fala"]
-    if bairro and info["local"] == destaque["nome"] and not piloto_rj:
-        abertura += f" Bairro em foco: {bairro}."
+    # Boletim útil (10/12/2026): abre com o fato do dia (calor real e hora da chuva).
+    from math import isfinite as _fin
+    def _num(v):
+        return isinstance(v, (int, float)) and not isinstance(v, bool) and _fin(v)
+    PREP = {"de madrugada": "de madrugada", "manhã": "pela manhã", "tarde": "à tarde", "noite": "à noite"}
+    chuvosas = [c for c in dia["cidades"] if _num(c.get("chuva_mm")) and c["chuva_mm"] >= 1
+                and c.get("chuva_periodo") and c["chuva_periodo"] != "SEM CHUVA SIGNIFICATIVA"]
+    periodo = None
+    if chuvosas:
+        primeiro = chuvosas[0]["chuva_periodo"].split(" / ")[0].lower()
+        periodo = PREP.get(primeiro, PREP.get(primeiro.replace("madrugada", "de madrugada")))
+    t_max = max(round(c["max"]) for c in dia["cidades"])
+    sens = dia.get("sensacao_max")
+    calor_sens = _num(sens) and sens >= 32 and sens - t_max >= 3
+    partes = []
+    if calor_sens:
+        partes.append(f"sensação de até {round(sens)} graus")
+    elif t_max >= 35:
+        partes.append(f"calor forte, com até {t_max} graus")
+    if chuvosas:
+        partes.append(f"chuva {periodo}" if periodo else "chance de chuva")
+    if partes:
+        abertura = f"{quando.capitalize()} no Sul Fluminense: " + " e ".join(partes) + "."
     # Uma fala por cidade mantém mapa e gesto sincronizados.
     falas = []
     for c in cidades:
         fala = f"{c['nome']}: máxima de {num2words(round(c['max']), lang='pt_BR')} graus"
         delta = c.get('delta_max')
-        if isinstance(delta, (int,float)):
+        # Boletim útil: a comparação só entra quando muda o dia (3 graus ou mais).
+        if isinstance(delta, (int,float)) and abs(delta) >= 3:
             ref = c.get('comparacao_referencia', 'hoje' if not manha else 'ontem')
             if abs(delta) < .1:
                 fala += f", sem mudança na máxima em relação a {ref}"
@@ -196,7 +218,7 @@ def preparar_boletim(dia, personagem, destino):
                 valor = num2words(abs(delta), lang='pt_BR')
                 fala += f", {valor} graus a {'mais' if delta > 0 else 'menos'} que {ref}"
         fala += '.'
-        if c.get('chuva_fala'):
+        if c.get('chuva_fala') and not c['chuva_fala'].startswith('Sem chuva'):
             fala += ' ' + c['chuva_fala'] + '.'
         falas.append(fala)
     # Compara TODAS as cidades coletadas, nao apenas as cinco mostradas.
@@ -224,14 +246,19 @@ def preparar_boletim(dia, personagem, destino):
         frase_chuva = "Evite áreas alagadas e acompanhe a Defesa Civil."
         texto_chuva = f"Grande volume previsto em {nomes}: até {volume} mm em 24 horas."
     elif tem_chuva:
-        frase_chuva = (f"Maior chuva prevista em {pico['nome']}: "
-                       f"{num2words(mm, lang='pt_BR')} milímetros. "
-                       f"Bairro da vez: {bairro_chuva}.")
-        texto_chuva = (f"Maior volume municipal previsto: {pico['nome']}, "
-                       f"cerca de {mm} mm. Bairro em foco: {bairro_chuva}.")
+        # Boletim útil: no lugar do "bairro da vez", uma dica prática com a hora.
+        dicas = []
+        if calor_sens or t_max >= 32:
+            dicas.append("beba água")
+        dicas.append(f"leve guarda-chuva se for sair {periodo}" if periodo else "leve guarda-chuva")
+        frase_chuva = (" e ".join(dicas) + ".").capitalize()
+        texto_chuva = (f"Maior volume previsto: {pico['nome']}, cerca de {mm} mm"
+                       + (f", chuva {periodo}." if periodo else "."))
     else:
         frase_chuva = "Sem chuva significativa prevista entre as cidades monitoradas."
-        texto_chuva = frase_chuva
+        if calor_sens or t_max >= 32:
+            frase_chuva += " Beba água e use protetor."
+        texto_chuva = "Sem chuva significativa prevista entre as cidades monitoradas."
     if piloto_rj and not fortes and tem_chuva:
         frase_chuva = (f"Maior chuva em {pico['nome']}: "
                        f"{num2words(mm, lang='pt_BR')} milímetros.")
@@ -243,7 +270,7 @@ def preparar_boletim(dia, personagem, destino):
         batida("frase", abertura),
         *[batida("resumo", fala, cidades=cidades, titulo="CHUVA E TEMPERATURA") for fala in falas],
         batida("frase", frase_chuva),
-        batida("cta", chamada, chamada="DIGITE SUA CIDADE OU BAIRRO"),
+        batida("cta", chamada, chamada="COMENTE SUA CIDADE"),
     ]
     bloco = {"date": dia["data"], "locations": [
         {"max_c": c["max"], "rain_mm": c.get("chuva_mm", 0)} for c in cidades
@@ -263,15 +290,21 @@ def preparar_boletim(dia, personagem, destino):
     )
     for c in cidades:
         detalhes = []
-        if c.get('chuva_periodo'):
+        # Boletim útil: só o que foge do padrão (chuva prevista, mudança de 3° ou mais).
+        if c.get('chuva_periodo') and c['chuva_periodo'] != 'SEM CHUVA SIGNIFICATIVA':
             detalhes.append('chuva: ' + c['chuva_periodo'].lower())
-        if c.get('delta_max') is not None:
+        if isinstance(c.get('delta_max'), (int, float)) and abs(c['delta_max']) >= 3:
             detalhes.append('máxima ' + format(c['delta_max'], '+g').replace('.', ',') + '° vs. ' + c.get('comparacao_referencia','hoje'))
         if detalhes:
             legenda.append(c['nome'] + ' — ' + '; '.join(detalhes))
-    legenda.extend(["", "☔ " + texto_chuva,
-                    "Bairros são referências locais; a chuva é prevista para o município."])
-    legenda += ["", chamada, "", "@previsaosulflu #SulFluminense #PrevisãoDoTempo"]
+    legenda.extend(["", "☔ " + texto_chuva])
+    if calor_sens:
+        legenda.append(f"🌡️ Sensação de até {round(sens)}°")
+    fonte_txt = {"open-meteo": "Open-Meteo", "met.no": "MET Norway (met.no), CC BY 4.0"}.get(dia.get("fonte"))
+    legenda += ["", chamada + " 👇"]
+    if fonte_txt:
+        legenda += ["", "📊 Dados: " + fonte_txt + ". Não substitui alertas da Defesa Civil."]
+    legenda += ["", "@previsaosulflu #SulFluminense #PrevisãoDoTempo"]
     if piloto_rj and not fortes:
         mais_fria = min(cidades, key=lambda c: c["max"])
         mais_quente = max(cidades, key=lambda c: c["max"])

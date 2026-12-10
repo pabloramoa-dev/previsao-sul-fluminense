@@ -65,6 +65,7 @@ class DetalhesTest(unittest.TestCase):
         self.assertIn('Valença',[c['nome'] for c in visiveis])
         self.assertIn('Grande volume',batidas[0]['fala'])
         self.assertEqual(batidas[-1]['tipo'],'cta')
-        self.assertIn('um vírgula quatro',batidas[1]['fala'])
+        # Boletim útil: variação menor que 3 graus em relação a ontem não é falada.
+        self.assertNotIn('um vírgula quatro',batidas[1]['fala'])
 
 if __name__=='__main__': unittest.main()
