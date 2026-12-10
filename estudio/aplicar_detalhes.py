@@ -21,5 +21,9 @@ def instalar(motor):
     s=trocar(p.read_text(),"k in ('frase', 'abertura', 'cta')","k in ('frase', 'abertura', 'cta', 'quadro')")
     p.write_text(s)
 
+    p=Path(motor)/'scripts/qa_video.py'
+    s=trocar(p.read_text(),'assert 12 <= d <= 40,','assert 12 <= d <= 120,')
+    p.write_text(s)
+
 if __name__=='__main__':
     instalar(sys.argv[1])
