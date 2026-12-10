@@ -225,5 +225,17 @@
     "REELS": "18144738979620712",
     "STORIES_container": "18165756109566222",
     "STORIES": "18104752127432798"
+  },
+  "oficial-23f8d099000698f4eddf155d": {
+    "avisos_chaves": [
+      "0e7ae5574a4361cbcc8dde13",
+      "2ebf3e80171851a4f739d3f3",
+      "a686e54eeaef7688cd4d600f",
+      "ec26889c8a5b8823d6068c47"
+    ],
+    "REELS_container": "18165950446566222",
+    "REELS": "18105511826529820",
+    "STORIES_container": "18165950497566222",
+    "STORIES": "18133326166967880"
   }
 }
