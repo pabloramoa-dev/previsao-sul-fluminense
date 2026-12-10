@@ -1144,5 +1144,31 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "18614647747068397",
     "publicado_em_utc": "2026-12-10T09:00:50.528040+00:00"
+  },
+  {
+    "formato": "amanha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Amanhã no Sul Fluminense: sensação de até 34 graus e chuva à tarde. A temperatura fica parecida com a de hoje.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Amanhã no Sul Fluminense: sensação de até 34 graus e chuva à tarde. A temperatura fica parecida com a de hoje.",
+      "tema": "chuva",
+      "turno": "noite"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Porto Real",
+    "bairro_destaque": "Centro",
+    "cidade_maior_chuva": "Valença",
+    "bairro_maior_chuva": "Conservatória",
+    "maior_chuva_mm": 19.9,
+    "temperatura_destaque": 29,
+    "dia_previsao": "2026-12-11",
+    "quando": "amanhã",
+    "cta": "Comente sua cidade que a gente responde.",
+    "horario_brt": "18:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "18104487992191672",
+    "publicado_em_utc": "2026-12-10T21:00:48.575099+00:00"
   }
 ]
