@@ -25,7 +25,7 @@ def preparar_boletim(rel, personagem, destino):
     abertura = f"Atenção, {e['local']}! Há previsão de {NOMES[e['tipo']]} {janela}."
     detalhe = (f"Os modelos indicam até {e['valor']:g} {e['unidade']}."
                if e['tipo'] in ('vento', 'chuva') else
-               'Dois modelos meteorológicos indicam esse risco para a cidade.')
+               'A previsão indica esse risco para a cidade.')
     # Nunca apresentar previsão como ocorrência garantida ou aviso oficial.
     fechamento = 'É uma previsão, não uma certeza. Acompanhe os avisos da Defesa Civil.'
     def batida(tipo, fala, **dados):

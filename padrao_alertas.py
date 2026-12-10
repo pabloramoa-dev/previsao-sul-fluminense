@@ -227,3 +227,20 @@ def tema_visual(b):
     if "nublado" in txt or "nuvens" in txt:
         return "nublado"
     return "tempo"
+
+
+# --- Política de alertas (10/12/2026): roteiro curto de 3 falas -----------------
+# Nível e significado; quando começa/termina e o que esperar; uma orientação.
+# A legenda e a lista completa continuam as do padrão acima. Qualquer erro volta
+# às falas antigas.
+_montar_original = montar
+
+
+def montar(avisos, local, canal, agora, tz=None):
+    beats, legenda, lista = _montar_original(avisos, local, canal, agora, tz)
+    try:
+        from politica_alertas import refazer_falas
+        beats = refazer_falas(beats, avisos, agora, tz)
+    except Exception as exc:  # pragma: no cover
+        print("[politica_alertas] falas antigas:", repr(exc))
+    return beats, legenda, lista

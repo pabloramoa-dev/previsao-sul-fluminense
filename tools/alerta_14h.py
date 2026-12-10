@@ -8,6 +8,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from src.clima import CIDADES, _get_json, FORECAST_URL
+from politica_alertas import filtrar_oficiais as _pol_oficiais, filtrar_modelos as _pol_modelos
 
 TZ = ZoneInfo('America/Sao_Paulo')
 MODELOS = ('icon_seamless', 'gfs_seamless')
@@ -128,6 +129,7 @@ def verificar(agora=None):
             a = dict(a, chave=chave_aviso(a))
             if not any(v['chave'] == a['chave'] for v in avisos):
                 avisos.append(a)
+    avisos, _motivo_politica = _pol_oficiais(avisos, agora)
     # Um CAP de inundação vigente tem prioridade sobre o status da mesma cidade.
     cobertas = {n.casefold() for a in avisos if a['tipo'] in ('inundacao','alagamento','enxurrada')
                 for n in a['cidades']}
@@ -185,6 +187,7 @@ def verificar(agora=None):
         eventos += confirmar(a, b, cidade['nome'])
     prioridade = {'granizo': 4, 'temporal': 3, 'chuva': 2, 'vento': 1}
     eventos.sort(key=lambda e: (-prioridade[e['tipo']], -e['valor'], e['inicio']))
+    eventos = _pol_modelos(eventos, agora)
     # Um aviso CAP de ciclone vigente na área pode fundamentar o plantão
     # independentemente dos modelos; nunca deduzir ciclone a partir de vento.
     aviso_ciclone = next((a for a in oficiais['fontes']['inmet']['dados']
