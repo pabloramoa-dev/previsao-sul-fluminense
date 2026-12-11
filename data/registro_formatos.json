@@ -1196,5 +1196,31 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "17993909865115503",
     "publicado_em_utc": "2026-12-11T09:00:44.396951+00:00"
+  },
+  {
+    "formato": "amanha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Amanhã no Sul Fluminense: sensação de até 36 graus e chuva à tarde. Em relação a hoje, fica menos quente: as máximas caem cerca de 2 graus.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Amanhã no Sul Fluminense: sensação de até 36 graus e chuva à tarde. Em relação a hoje, fica menos quente: as máximas caem cerca de 2 graus.",
+      "tema": "chuva",
+      "turno": "noite"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Rio Claro",
+    "bairro_destaque": "Getulândia",
+    "cidade_maior_chuva": "Rio Claro",
+    "bairro_maior_chuva": "Getulândia",
+    "maior_chuva_mm": 29.4,
+    "temperatura_destaque": 29,
+    "dia_previsao": "2026-12-12",
+    "quando": "amanhã",
+    "cta": "Comente sua cidade que a gente responde.",
+    "horario_brt": "18:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "18130804978908527",
+    "publicado_em_utc": "2026-12-11T21:00:50.569754+00:00"
   }
 ]
