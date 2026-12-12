@@ -1222,5 +1222,31 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "18130804978908527",
     "publicado_em_utc": "2026-12-11T21:00:50.569754+00:00"
+  },
+  {
+    "formato": "manha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Hoje no Sul Fluminense: sensação de até 36 graus e chuva à tarde.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Hoje no Sul Fluminense: sensação de até 36 graus e chuva à tarde.",
+      "tema": "chuva",
+      "turno": "manha"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Pinheiral",
+    "bairro_destaque": "Centro",
+    "cidade_maior_chuva": "Rio Claro",
+    "bairro_maior_chuva": "Getulândia",
+    "maior_chuva_mm": 20.8,
+    "temperatura_destaque": 30,
+    "dia_previsao": "2026-12-12",
+    "quando": "hoje",
+    "cta": "Comente sua cidade que a gente responde.",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "18193052998411472",
+    "publicado_em_utc": "2026-12-12T09:01:00.655660+00:00"
   }
 ]
