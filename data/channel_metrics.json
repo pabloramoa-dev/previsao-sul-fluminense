@@ -6863,13 +6863,237 @@
         "horario_brt": "06:00",
         "cta": "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga nosso perfil e compartilhe."
       }
+    },
+    {
+      "media_id": "18104487992191672",
+      "window": "24h",
+      "age_hours": 34.71,
+      "collected_at": "2026-12-12T07:43:00.021777+00:00",
+      "metrics": {
+        "reach": 296,
+        "shares": 2,
+        "saved": 0,
+        "likes": 19,
+        "comments": 3,
+        "shares_per_1000_reached": 6.76,
+        "views": 381,
+        "follows": null,
+        "ig_reels_avg_watch_time": 8908,
+        "ig_reels_video_view_total_time": 2841855,
+        "reels_skip_rate": 44.5,
+        "likes_per_1000_reached": 64.19,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 2,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Amanhã no Sul Fluminense: sensação de até 34 graus e chuva à tarde. A temperatura fica parecida com a de hoje.",
+        "tema": "chuva",
+        "turno": "noite",
+        "formato": "amanha_sulflu_detalhado"
+      },
+      "editorial": {
+        "formato": "amanha_sulflu_detalhado",
+        "gancho": "Amanhã no Sul Fluminense: sensação de até 34 graus e chuva à tarde. A temperatura fica parecida com a de hoje.",
+        "cidade_destaque": "Porto Real",
+        "horario_brt": "18:00",
+        "cta": "Comente sua cidade que a gente responde."
+      }
+    },
+    {
+      "media_id": "18614647747068397",
+      "window": "24h",
+      "age_hours": 46.7,
+      "collected_at": "2026-12-12T07:43:00.021777+00:00",
+      "metrics": {
+        "reach": 263,
+        "shares": 0,
+        "saved": 1,
+        "likes": 11,
+        "comments": 10,
+        "shares_per_1000_reached": 0.0,
+        "views": 363,
+        "follows": null,
+        "ig_reels_avg_watch_time": 8425,
+        "ig_reels_video_view_total_time": 2401129,
+        "reels_skip_rate": 56.5,
+        "likes_per_1000_reached": 41.83,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 3.8,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 9,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Valença: previsão de 14,6 milímetros de chuva hoje.",
+        "tema": "chuva",
+        "turno": "manha",
+        "formato": "manha_sulflu_20_25"
+      },
+      "editorial": {
+        "formato": "manha_sulflu_20_25",
+        "gancho": "Valença: previsão de 14,6 milímetros de chuva hoje.",
+        "cidade_destaque": "Quatis",
+        "horario_brt": "06:00",
+        "cta": "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga nosso perfil e compartilhe."
+      }
+    },
+    {
+      "media_id": "18144738979620712",
+      "window": "72h",
+      "age_hours": 79.6,
+      "collected_at": "2026-12-12T07:43:00.021777+00:00",
+      "metrics": {
+        "reach": 29,
+        "shares": 13,
+        "saved": 0,
+        "likes": 3,
+        "comments": 1,
+        "shares_per_1000_reached": 448.28,
+        "views": 43,
+        "follows": null,
+        "ig_reels_avg_watch_time": 16524,
+        "ig_reels_video_view_total_time": 479201,
+        "reels_skip_rate": 37.9,
+        "likes_per_1000_reached": 103.45,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      }
+    },
+    {
+      "media_id": "18014325281779480",
+      "window": "72h",
+      "age_hours": 82.7,
+      "collected_at": "2026-12-12T07:43:00.021777+00:00",
+      "metrics": {
+        "reach": 128,
+        "shares": 1,
+        "saved": 0,
+        "likes": 2,
+        "comments": 1,
+        "shares_per_1000_reached": 7.81,
+        "views": 166,
+        "follows": null,
+        "ig_reels_avg_watch_time": 6717,
+        "ig_reels_video_view_total_time": 873266,
+        "reels_skip_rate": 55.4,
+        "likes_per_1000_reached": 15.62,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Resende: previsão de 11,7 milímetros de chuva amanhã. Bairro em foco: Morada do Contorno.",
+        "tema": "chuva",
+        "turno": "noite",
+        "formato": "amanha_sulflu_20_25"
+      },
+      "editorial": {
+        "formato": "amanha_sulflu_20_25",
+        "gancho": "Resende: previsão de 11,7 milímetros de chuva amanhã. Bairro em foco: Morada do Contorno.",
+        "cidade_destaque": "Resende",
+        "horario_brt": "18:00",
+        "cta": "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga nosso perfil e compartilhe."
+      }
+    },
+    {
+      "media_id": "18002929937825333",
+      "window": "72h",
+      "age_hours": 85.83,
+      "collected_at": "2026-12-12T07:43:00.021777+00:00",
+      "metrics": {
+        "reach": 121,
+        "shares": 0,
+        "saved": 1,
+        "likes": 6,
+        "comments": 2,
+        "shares_per_1000_reached": 0.0,
+        "views": 143,
+        "follows": null,
+        "ig_reels_avg_watch_time": 11673,
+        "ig_reels_video_view_total_time": 1459126,
+        "reels_skip_rate": 50.4,
+        "likes_per_1000_reached": 49.59,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 8.26,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 1,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      }
+    },
+    {
+      "media_id": "18105731252403062",
+      "window": "72h",
+      "age_hours": 94.7,
+      "collected_at": "2026-12-12T07:43:00.021777+00:00",
+      "metrics": {
+        "reach": 294,
+        "shares": 0,
+        "saved": 1,
+        "likes": 5,
+        "comments": 6,
+        "shares_per_1000_reached": 0.0,
+        "views": 375,
+        "follows": null,
+        "ig_reels_avg_watch_time": 8887,
+        "ig_reels_video_view_total_time": 2799636,
+        "reels_skip_rate": 56.9,
+        "likes_per_1000_reached": 17.01,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 3.4,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 5,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Valença: previsão de 13,2 milímetros de chuva hoje. Bairro em foco: Cambota.",
+        "tema": "chuva",
+        "turno": "manha",
+        "formato": "manha_sulflu_20_25"
+      },
+      "editorial": {
+        "formato": "manha_sulflu_20_25",
+        "gancho": "Valença: previsão de 13,2 milímetros de chuva hoje. Bairro em foco: Cambota.",
+        "cidade_destaque": "Valença",
+        "horario_brt": "06:00",
+        "cta": "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga nosso perfil e compartilhe."
+      }
     }
   ],
   "status": "ok",
   "errors": [],
-  "updated_at": "2026-12-11T07:36:54.716409+00:00",
+  "updated_at": "2026-12-12T07:43:00.021777+00:00",
   "account": "previsaosulflu",
-  "organicos_atualizados_em_utc": "2026-12-11T07:37:01.252143+00:00",
+  "organicos_atualizados_em_utc": "2026-12-12T07:43:09.126579+00:00",
   "comparacao_semanal_ganchos": [
     {
       "tema": "chuva",
@@ -6906,28 +7130,58 @@
       "formato": "amanha_sulflu_20_25",
       "turno": "noite",
       "janela": "72h",
-      "amostra": 3,
+      "amostra": 4,
       "interpretacao": "amostra pequena",
       "indicadores": {
         "shares_per_1000_reached": {
-          "mediana": 0.0,
-          "n": 3
+          "mediana": 3.5,
+          "n": 4
         },
         "likes_per_1000_reached": {
-          "mediana": 26.32,
-          "n": 3
+          "mediana": 24.93,
+          "n": 4
         },
         "saved_per_1000_reached": {
           "mediana": 0.0,
-          "n": 3
+          "n": 4
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 7279,
-          "n": 3
+          "mediana": 6998.0,
+          "n": 4
         },
         "reels_skip_rate": {
-          "mediana": 51.1,
-          "n": 3
+          "mediana": 52.25,
+          "n": 4
+        }
+      }
+    },
+    {
+      "tema": "chuva",
+      "formato": "amanha_sulflu_detalhado",
+      "turno": "noite",
+      "janela": "24h",
+      "amostra": 1,
+      "interpretacao": "amostra pequena",
+      "indicadores": {
+        "shares_per_1000_reached": {
+          "mediana": 6.76,
+          "n": 1
+        },
+        "likes_per_1000_reached": {
+          "mediana": 64.19,
+          "n": 1
+        },
+        "saved_per_1000_reached": {
+          "mediana": 0.0,
+          "n": 1
+        },
+        "ig_reels_avg_watch_time": {
+          "mediana": 8908,
+          "n": 1
+        },
+        "reels_skip_rate": {
+          "mediana": 44.5,
+          "n": 1
         }
       }
     },
@@ -6936,28 +7190,28 @@
       "formato": "manha_sulflu_20_25",
       "turno": "manha",
       "janela": "24h",
-      "amostra": 4,
-      "interpretacao": "amostra pequena",
+      "amostra": 5,
+      "interpretacao": "comparacao descritiva",
       "indicadores": {
         "shares_per_1000_reached": {
           "mediana": 0.0,
-          "n": 4
+          "n": 5
         },
         "likes_per_1000_reached": {
-          "mediana": 20.55,
-          "n": 4
+          "mediana": 20.62,
+          "n": 5
         },
         "saved_per_1000_reached": {
-          "mediana": 0.64,
-          "n": 4
+          "mediana": 1.27,
+          "n": 5
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 7609.0,
-          "n": 4
+          "mediana": 8425,
+          "n": 5
         },
         "reels_skip_rate": {
-          "mediana": 56.05,
-          "n": 4
+          "mediana": 56.4,
+          "n": 5
         }
       }
     },
@@ -6966,28 +7220,28 @@
       "formato": "manha_sulflu_20_25",
       "turno": "manha",
       "janela": "72h",
-      "amostra": 3,
+      "amostra": 4,
       "interpretacao": "amostra pequena",
       "indicadores": {
         "shares_per_1000_reached": {
           "mediana": 0.0,
-          "n": 3
+          "n": 4
         },
         "likes_per_1000_reached": {
-          "mediana": 19.8,
-          "n": 3
+          "mediana": 18.41,
+          "n": 4
         },
         "saved_per_1000_reached": {
-          "mediana": 0.0,
-          "n": 3
+          "mediana": 0.64,
+          "n": 4
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 6656,
-          "n": 3
+          "mediana": 7573.0,
+          "n": 4
         },
         "reels_skip_rate": {
-          "mediana": 55.6,
-          "n": 3
+          "mediana": 56.25,
+          "n": 4
         }
       }
     },
@@ -7026,57 +7280,27 @@
       "formato": "manha_sulflu_20_25",
       "turno": "manha",
       "janela": "24h",
-      "amostra": 2,
-      "interpretacao": "amostra pequena",
-      "indicadores": {
-        "shares_per_1000_reached": {
-          "mediana": 3.57,
-          "n": 2
-        },
-        "likes_per_1000_reached": {
-          "mediana": 20.64,
-          "n": 2
-        },
-        "saved_per_1000_reached": {
-          "mediana": 1.19,
-          "n": 2
-        },
-        "ig_reels_avg_watch_time": {
-          "mediana": 6466.0,
-          "n": 2
-        },
-        "reels_skip_rate": {
-          "mediana": 52.35,
-          "n": 2
-        }
-      }
-    },
-    {
-      "tema": "temperatura",
-      "formato": "manha_sulflu_20_25",
-      "turno": "manha",
-      "janela": "72h",
       "amostra": 1,
       "interpretacao": "amostra pequena",
       "indicadores": {
         "shares_per_1000_reached": {
-          "mediana": 0.0,
+          "mediana": 7.14,
           "n": 1
         },
         "likes_per_1000_reached": {
-          "mediana": 0.0,
+          "mediana": 41.27,
           "n": 1
         },
         "saved_per_1000_reached": {
-          "mediana": 0.0,
+          "mediana": 2.38,
           "n": 1
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 4661,
+          "mediana": 8271,
           "n": 1
         },
         "reels_skip_rate": {
-          "mediana": 60.6,
+          "mediana": 44.1,
           "n": 1
         }
       }
