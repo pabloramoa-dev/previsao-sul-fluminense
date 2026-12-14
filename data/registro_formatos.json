@@ -1300,5 +1300,31 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "18152890201563517",
     "publicado_em_utc": "2026-12-13T09:00:41.366524+00:00"
+  },
+  {
+    "formato": "manha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Hoje no Sul Fluminense: sensação de até 39 graus.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Hoje no Sul Fluminense: sensação de até 39 graus.",
+      "tema": "temperatura",
+      "turno": "manha"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Piraí",
+    "bairro_destaque": "Arrozal",
+    "cidade_maior_chuva": null,
+    "bairro_maior_chuva": null,
+    "maior_chuva_mm": 0.7,
+    "temperatura_destaque": 32,
+    "dia_previsao": "2026-12-14",
+    "quando": "hoje",
+    "cta": "Comente sua cidade que a gente responde.",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "17892100632486826",
+    "publicado_em_utc": "2026-12-14T09:00:43.597413+00:00"
   }
 ]
