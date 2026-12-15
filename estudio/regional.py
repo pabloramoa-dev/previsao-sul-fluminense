@@ -293,11 +293,10 @@ def preparar_boletim(dia, personagem, destino):
         {"max_c": c["max"], "rain_mm": c.get("chuva_mm", 0)} for c in cidades
     ]}
     data = datetime.fromisoformat(dia["data"]).strftime("%d/%m")
-    tag = "#" + "".join(destaque["nome"].split())
+    titulo_legenda = f"Previsão do tempo no Sul Fluminense {quando} ({data})"
     legenda = [
-        (f"ATENÇÃO: {nomes} — até {volume} mm de chuva em 24h {quando}!" if fortes
-         else abertura),
-        f"{nome} | Previsão de {quando}, {data}",
+        (f"{titulo_legenda}: atenção em {nomes}, com até {volume} mm de chuva em 24h."
+         if fortes else f"{titulo_legenda}: {abertura}"),
         "",
     ]
     legenda.extend(
@@ -321,14 +320,14 @@ def preparar_boletim(dia, personagem, destino):
     legenda += ["", chamada + " 👇"]
     if fonte_txt:
         legenda += ["", "📊 Dados: " + fonte_txt + ". Não substitui alertas da Defesa Civil."]
-    legenda += ["", "@previsaosulflu #SulFluminense #PrevisãoDoTempo"]
+    legenda += ["", "Siga @previsaosulflu para acompanhar a previsão atualizada."]
     if piloto_rj and not fortes:
         mais_fria = min(cidades, key=lambda c: c["max"])
         mais_quente = max(cidades, key=lambda c: c["max"])
         baixa, alta = round(mais_fria["max"]), round(mais_quente["max"])
         faixa = (f"Máxima de {alta}° nas cinco cidades exibidas" if baixa == alta else
                  f"Máximas entre {baixa}° em {mais_fria['nome']} e {alta}° em {mais_quente['nome']}")
-        legenda = ["Amanhã no Sul Fluminense: o tempo fica assim.", "", "🌡️ " + faixa,
+        legenda = [titulo_legenda, "", "🌡️ " + faixa,
                    "☔ " + texto_chuva]
         ventos = [c for c in dia["cidades"] if isinstance(c.get("rajada_kmh"), (int, float))
                   and not isinstance(c.get("rajada_kmh"), bool) and isfinite(c["rajada_kmh"])]
@@ -340,7 +339,7 @@ def preparar_boletim(dia, personagem, destino):
         fonte = dia.get("fonte")
         if fonte in ("open-meteo", "met.no"):
             legenda += ["", "📊 Fonte dos dados: " + ("Open-Meteo" if fonte == "open-meteo" else "MET Norway (met.no)")]
-        legenda += ["", "@previsaosulflu #PrevisaoSulFlu #TempoAmanha #SulFluminense"]
+        legenda += ["", "Siga @previsaosulflu para acompanhar a previsão atualizada."]
     (destino / "LEGENDA.txt").write_text("\n".join(legenda) + "\n", encoding="utf-8")
     ficha = {
         "formato": "manha_sulflu_detalhado" if manha else "amanha_sulflu_detalhado",

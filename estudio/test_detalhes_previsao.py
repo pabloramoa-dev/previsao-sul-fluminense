@@ -56,6 +56,25 @@ class DetalhesTest(unittest.TestCase):
         self.assertEqual(dados['daily']['temperature_2m_max'],[29.9,31.3])
         self.assertEqual(len(dados['hourly']['precipitation']),48)
 
+    def test_legenda_publicada_tem_busca_natural_sem_hashtags(self):
+        for personagem, quando, chuva in (("bira", "hoje", 2), ("bia", "amanhã", 65)):
+            with self.subTest(personagem=personagem), tempfile.TemporaryDirectory() as tmp:
+                cidades = [dict(nome=n, min=20, max=31.3, chuva_mm=chuva, cond="chuva")
+                           for n, _, _ in coleta.CIDADES]
+                _, visiveis, batidas = preparar_boletim(
+                    {"data": "2026-12-16", "cidades": cidades, "fonte": "open-meteo"},
+                    personagem, tmp)
+                legenda = (Path(tmp) / "LEGENDA.txt").read_text(encoding="utf-8")
+                self.assertTrue(legenda.startswith(
+                    f"Previsão do tempo no Sul Fluminense {quando} (16/12):"))
+                self.assertNotRegex(legenda, r"(?<!\w)#\w+")
+                for cidade in visiveis:
+                    self.assertIn(cidade["nome"], legenda)
+                self.assertIn("Valença", legenda)
+                self.assertIn("Open-Meteo", legenda)
+                self.assertIn("Siga @previsaosulflu", legenda)
+                self.assertEqual(batidas[-1]["fala"], "Comente sua cidade que a gente responde.")
+
     def test_cidades_separadas_valenca_alerta_e_cta(self):
         cidades=[dict(nome=n,min=20,max=31.3,chuva_mm=2,cond='chuva',**detalhes(resposta(),1)) for n,_,_ in coleta.CIDADES]
         cidades[0]['chuva_mm']=65
