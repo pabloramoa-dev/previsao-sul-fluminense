@@ -59,8 +59,7 @@ def rodar_manha(dry_run: bool) -> None:
     gancho = ganchos.escolher_gancho("manha", resumo, cidades[0].nome)
     # Fase 6.7 -- conjunto de hashtags do slot (manha != noite no mesmo dia)
     condicao = ganchos.condicao_do_dado(resumo)
-    tags = hashtags.escolher_conjunto("manha", condicao)
-    caption = f"{gancho}\n\n{caption}\n\n{tags}"
+    caption = f"{caption}\n\n{gancho}"
 
     # Fase 6.2 -- legenda minima valida
     travas.validar_caption(caption)
@@ -96,14 +95,12 @@ def rodar_noite(dry_run: bool) -> None:
     # Fase 6.1/6.6 -- gancho do slot da noite (banco separado da manha)
     gancho = ganchos.escolher_gancho("noite", resumo, cidades[0].nome)
     condicao = ganchos.condicao_do_dado(resumo)
-    tags = hashtags.escolher_conjunto("noite", condicao)
 
     # Fase 6.5 -- alerta condicional do varal (chuva 18h-06h acima do limiar)
     aviso = varal.alerta_varal([c.como_dict() for c in cidades])
-    partes = [gancho, caption]
+    partes = [caption, gancho]
     if aviso:
         partes.append(aviso)
-    partes.append(tags)
     caption = "\n\n".join(partes)
 
     travas.validar_caption(caption)
@@ -151,7 +148,7 @@ def rodar_curiosidade(dry_run: bool) -> None:
         item, "Você já sabia dessa? Conta pra gente!")
     cap = (f"MITO OU VERDADE? {item.get('titulo','')}\n\n"
            f"{item.get('veredito','')}: {corpo}\n\n"
-           "#sulfluminense #previsaodotempo #curiosidades")
+           "Curiosidades sobre o clima e a previsão do tempo no Sul Fluminense.")
     publicar.publicar_carrossel(slides, cap, dry_run=dry_run)
 
 
