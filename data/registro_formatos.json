@@ -1378,5 +1378,31 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "17969269062213552",
     "publicado_em_utc": "2026-12-15T09:00:44.536635+00:00"
+  },
+  {
+    "formato": "amanha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Amanhã no Sul Fluminense: sensação de até 41 graus e chuva à tarde. Em relação a hoje, fica menos quente: as máximas caem cerca de 3 graus.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Amanhã no Sul Fluminense: sensação de até 41 graus e chuva à tarde. Em relação a hoje, fica menos quente: as máximas caem cerca de 3 graus.",
+      "tema": "chuva",
+      "turno": "noite"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Volta Redonda",
+    "bairro_destaque": "Niterói",
+    "cidade_maior_chuva": "Barra do Piraí",
+    "bairro_maior_chuva": "Parque Santana",
+    "maior_chuva_mm": 36.8,
+    "temperatura_destaque": 32,
+    "dia_previsao": "2026-12-16",
+    "quando": "amanhã",
+    "cta": "Comente sua cidade que a gente responde.",
+    "horario_brt": "18:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "18352004104249882",
+    "publicado_em_utc": "2026-12-15T21:01:11.403843+00:00"
   }
 ]
