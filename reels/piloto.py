@@ -264,7 +264,7 @@ class Piloto(MovingCameraScene):
             # Visual v2 (23/09/2026): telejornal com telão da paisagem do Sul
             # Fluminense. O céu do telão é o tempo do dia (CENARIO), e o
             # movimento (nuvem, fumaça da usina, chuva, AO VIVO) fecha o loop.
-            cen = J.estudio_juarez(CENARIO, hora=CONT.get("hora", "06:00"))
+            cen = J.estudio_juarez(CENARIO, hora=CONT.get("hora", "06:00"), rotulo=CONT.get("rotulo_estudio", "PLANTÃO SUL FLU"), vivo=CONT.get("selo_estudio", "AO VIVO"))
             self.add(cen["grupo"])
             J.animar_estudio(cen, FIM)
         elif CENARIO_TIPO == "quintal":
