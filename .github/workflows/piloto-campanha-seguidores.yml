@@ -1,0 +1,80 @@
+name: Piloto institucional Sul Fluminense (sem publicar)
+on:
+  push:
+    branches: ["piloto/campanha-seguidores-20261215"]
+    paths:
+      - ".github/workflows/piloto-campanha-seguidores.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      TZ: America/Sao_Paulo
+      PERSONAGEM: bira
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: pabloramoa-dev/previsao-rj
+          ref: 91e8aa72e9947575126a92b53cea8f3c5002fff9
+          path: motor
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - name: Instalar estúdio do RJ
+        working-directory: motor
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg espeak-ng libpango1.0-dev libcairo2-dev pkg-config
+          pip install -r requirements/test.txt -r requirements/characters.txt num2words requests -r ../reels/requirements.txt
+          npm ci --prefix video
+          (cd video && npx --no-install hyperframes browser ensure)
+          git apply ../estudio/regional.patch
+          git apply --check ../estudio/bairros_visual.patch
+          git apply ../estudio/bairros_visual.patch
+          grep -Fq "'bia': {'nome': 'BIA'," hyperframes/compor.py || { echo 'Nome da apresentadora deve ser somente BIA'; exit 1; }
+          git apply ../estudio/vozes.patch
+          python ../estudio/aplicar_pronuncia_horas.py
+          cp ../estudio/regional.py ../estudio/bairros_foco.py hyperframes/
+          python -m unittest discover -s ../estudio -p test_mapa_visual.py
+          python ../estudio/aplicar_mapa.py .
+          python ../estudio/aplicar_detalhes.py .
+          # O acabamento pode acelerar o vídeo até 1,4x: 32 px/s vira no máximo 44,8 px/s.
+          python - <<'PY'
+          from pathlib import Path
+          p = Path('hyperframes/compor.py')
+          s = p.read_text(encoding='utf-8')
+          antigo = '  tl.fromTo(trilho, {{ x: 0 }}, {{ x: -trilho.scrollWidth / 2, duration: D.dur, ease: "none" }}, 0);'
+          novo = '\n'.join([
+              '  var tickerMaxPxPorSegundo = 32;',
+              '  var tickerPausa = Math.min(2.8, D.dur / 2);',
+              '  var tickerTempo = Math.max(0, D.dur - tickerPausa);',
+              '  var tickerDistancia = Math.min(trilho.scrollWidth / 2, tickerMaxPxPorSegundo * tickerTempo);',
+              '  if (tickerTempo > 0 && tickerDistancia > 0) {{',
+              '    tl.fromTo(trilho, {{ x: 0 }}, {{ x: -tickerDistancia, duration: tickerTempo, ease: "none" }}, tickerPausa);',
+              '  }}',
+          ])
+          if antigo in s:
+              s = s.replace(antigo, novo, 1)
+          elif novo not in s:
+              raise RuntimeError('Animação do ticker mudou; revisar limite de leitura')
+          p.write_text(s, encoding='utf-8')
+          PY
+      - name: Renderizar campanha institucional com Bira
+        run: PYTHONPATH="$GITHUB_WORKSPACE/reels" python estudio/piloto_campanha_seguidores.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: piloto-campanha-sulflu
+          path: |
+            saida/REEL.mp4
+            saida/REEL_preview_720p.mp4
+            saida/CAPA.jpg
+            saida/LEGENDA.txt
+            saida/REEL.quality.json
+          if-no-files-found: error
+          retention-days: 14
