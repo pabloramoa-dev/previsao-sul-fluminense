@@ -78,7 +78,7 @@ def caption_manha(data_extenso: str, cidades: list, pergunta: str) -> str:
         f"Arrasta pro lado e vê a previsão completa da sua cidade!\n\n"
         f"{CHAMADA_BAIRRO}\n\n"
         f"Compartilha com quem precisa saber e ativa as notificações.\n\n"
-        f"{HASHTAGS}"
+        ""
     )
 
 
@@ -104,13 +104,13 @@ def caption_noite(data_extenso: str, cidades: list, pergunta: str) -> str:
     )
 
     return (
-        f"COMO SERÁ A NOITE NO SUL FLUMINENSE\n"
+        f"PREVISÃO DO TEMPO À NOITE NO SUL FLUMINENSE\n"
         f"{data_extenso}\n\n"
         f"{linhas_cidades}"
         f"{aviso}{frio}\n\n"
         f"Arrasta pro lado pra ver os detalhes da sua cidade!\n\n"
         f"{CHAMADA_BAIRRO}\n\n"
-        f"{HASHTAGS}"
+        ""
     )
 
 
@@ -138,5 +138,5 @@ def caption_alerta(tipo: str, detalhe: str, cidades_afetadas: list) -> str:
         f"{dicas.get(tipo, 'Fique atento às atualizações!')}\n\n"
         f"COMPARTILHA agora com quem mora ou trabalha na região.\n\n"
         f"Ativa as notificações do @previsaosulflu.\n\n"
-        f"{HASHTAGS} #alertadetempo"
+        ""
     )
