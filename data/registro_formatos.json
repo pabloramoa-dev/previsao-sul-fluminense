@@ -1404,5 +1404,31 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "18352004104249882",
     "publicado_em_utc": "2026-12-15T21:01:11.403843+00:00"
+  },
+  {
+    "formato": "manha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Hoje no Sul Fluminense: sensação de até 39 graus e chuva à tarde.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Hoje no Sul Fluminense: sensação de até 39 graus e chuva à tarde.",
+      "tema": "chuva",
+      "turno": "manha"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Rio Claro",
+    "bairro_destaque": "Passa Três",
+    "cidade_maior_chuva": "Barra Mansa",
+    "bairro_maior_chuva": "Vista Alegre",
+    "maior_chuva_mm": 23.6,
+    "temperatura_destaque": 31,
+    "dia_previsao": "2026-12-16",
+    "quando": "hoje",
+    "cta": "Comente sua cidade que a gente responde.",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "17896441035686207",
+    "publicado_em_utc": "2026-12-16T09:01:57.124457+00:00"
   }
 ]
