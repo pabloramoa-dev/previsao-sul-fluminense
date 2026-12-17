@@ -1456,5 +1456,31 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "18123108746077843",
     "publicado_em_utc": "2026-12-16T21:00:55.154317+00:00"
+  },
+  {
+    "formato": "manha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Hoje no Sul Fluminense: chuva de madrugada.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Hoje no Sul Fluminense: chuva de madrugada.",
+      "tema": "chuva",
+      "turno": "manha"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Barra do Piraí",
+    "bairro_destaque": "Muqueca",
+    "cidade_maior_chuva": "Porto Real",
+    "bairro_maior_chuva": "Centro",
+    "maior_chuva_mm": 21.7,
+    "temperatura_destaque": 24,
+    "dia_previsao": "2026-12-17",
+    "quando": "hoje",
+    "cta": "Comente sua cidade que a gente responde.",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "18347988934276065",
+    "publicado_em_utc": "2026-12-17T09:00:52.866320+00:00"
   }
 ]
