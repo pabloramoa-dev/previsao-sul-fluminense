@@ -7983,13 +7983,125 @@
         "horario_brt": "06:00",
         "cta": "Comente sua cidade que a gente responde."
       }
+    },
+    {
+      "media_id": "17896441035686207",
+      "window": "24h",
+      "age_hours": 34.72,
+      "collected_at": "2026-12-17T19:44:44.129738+00:00",
+      "metrics": {
+        "reach": 945,
+        "shares": 2,
+        "saved": 1,
+        "likes": 35,
+        "comments": 7,
+        "shares_per_1000_reached": 2.12,
+        "views": 1131,
+        "follows": null,
+        "ig_reels_avg_watch_time": 8462,
+        "ig_reels_video_view_total_time": 8259322,
+        "reels_skip_rate": 48.6,
+        "likes_per_1000_reached": 37.04,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 1.06,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 6,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Hoje no Sul Fluminense: sensação de até 39 graus e chuva à tarde.",
+        "tema": "chuva",
+        "turno": "manha",
+        "formato": "manha_sulflu_detalhado"
+      },
+      "editorial": {
+        "formato": "manha_sulflu_detalhado",
+        "gancho": "Hoje no Sul Fluminense: sensação de até 39 graus e chuva à tarde.",
+        "cidade_destaque": "Rio Claro",
+        "horario_brt": "06:00",
+        "cta": "Comente sua cidade que a gente responde."
+      }
+    },
+    {
+      "media_id": "17909946654356102",
+      "window": "24h",
+      "age_hours": 37.19,
+      "collected_at": "2026-12-17T19:44:44.129738+00:00",
+      "metrics": {
+        "reach": 365,
+        "shares": 9,
+        "saved": 1,
+        "likes": 26,
+        "comments": 8,
+        "shares_per_1000_reached": 24.66,
+        "views": 496,
+        "follows": null,
+        "ig_reels_avg_watch_time": 13431,
+        "ig_reels_video_view_total_time": 5036677,
+        "reels_skip_rate": 41.2,
+        "likes_per_1000_reached": 71.23,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 2.74,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 7,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      }
+    },
+    {
+      "media_id": "17892100632486826",
+      "window": "72h",
+      "age_hours": 82.74,
+      "collected_at": "2026-12-17T19:44:44.129738+00:00",
+      "metrics": {
+        "reach": 898,
+        "shares": 8,
+        "saved": 2,
+        "likes": 30,
+        "comments": 3,
+        "shares_per_1000_reached": 8.91,
+        "views": 1096,
+        "follows": null,
+        "ig_reels_avg_watch_time": 8839,
+        "ig_reels_video_view_total_time": 8229931,
+        "reels_skip_rate": 49.2,
+        "likes_per_1000_reached": 33.41,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 2.23,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 2,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Hoje no Sul Fluminense: sensação de até 39 graus.",
+        "tema": "temperatura",
+        "turno": "manha",
+        "formato": "manha_sulflu_detalhado"
+      },
+      "editorial": {
+        "formato": "manha_sulflu_detalhado",
+        "gancho": "Hoje no Sul Fluminense: sensação de até 39 graus.",
+        "cidade_destaque": "Piraí",
+        "horario_brt": "06:00",
+        "cta": "Comente sua cidade que a gente responde."
+      }
     }
   ],
   "status": "ok",
   "errors": [],
-  "updated_at": "2026-12-16T22:38:15.230071+00:00",
+  "updated_at": "2026-12-17T19:44:44.129738+00:00",
   "account": "previsaosulflu",
-  "organicos_atualizados_em_utc": "2026-12-16T22:38:23.756570+00:00",
+  "organicos_atualizados_em_utc": "2026-12-17T19:44:48.659221+00:00",
   "comparacao_semanal_ganchos": [
     {
       "tema": "calor",
@@ -8083,79 +8195,31 @@
     },
     {
       "tema": "chuva",
-      "formato": "manha_sulflu_20_25",
-      "turno": "manha",
-      "janela": "24h",
-      "amostra": 1,
-      "interpretacao": "amostra pequena",
-      "indicadores": {
-        "shares_per_1000_reached": {
-          "mediana": 0.0,
-          "n": 1
-        },
-        "likes_per_1000_reached": {
-          "mediana": 41.83,
-          "n": 1
-        },
-        "saved_per_1000_reached": {
-          "mediana": 3.8,
-          "n": 1
-        },
-        "ig_reels_avg_watch_time": {
-          "mediana": 8425,
-          "n": 1
-        },
-        "reels_skip_rate": {
-          "mediana": 56.5,
-          "n": 1
-        }
-      }
-    },
-    {
-      "tema": "chuva",
-      "formato": "manha_sulflu_20_25",
-      "turno": "manha",
-      "janela": "72h",
-      "amostra": 1,
-      "interpretacao": "amostra pequena",
-      "indicadores": {
-        "ig_reels_avg_watch_time": {
-          "mediana": 0,
-          "n": 1
-        },
-        "reels_skip_rate": {
-          "mediana": 0,
-          "n": 1
-        }
-      }
-    },
-    {
-      "tema": "chuva",
       "formato": "manha_sulflu_detalhado",
       "turno": "manha",
       "janela": "24h",
-      "amostra": 4,
-      "interpretacao": "amostra pequena",
+      "amostra": 5,
+      "interpretacao": "comparacao descritiva",
       "indicadores": {
         "shares_per_1000_reached": {
-          "mediana": 3.48,
-          "n": 3
+          "mediana": 2.8,
+          "n": 4
         },
         "likes_per_1000_reached": {
-          "mediana": 28.97,
-          "n": 3
+          "mediana": 33.0,
+          "n": 4
         },
         "saved_per_1000_reached": {
-          "mediana": 2.21,
-          "n": 3
+          "mediana": 1.64,
+          "n": 4
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 8269.0,
-          "n": 4
+          "mediana": 8321,
+          "n": 5
         },
         "reels_skip_rate": {
-          "mediana": 52.2,
-          "n": 4
+          "mediana": 52.1,
+          "n": 5
         }
       }
     },
@@ -8211,6 +8275,36 @@
         },
         "ig_reels_avg_watch_time": {
           "mediana": 8892,
+          "n": 1
+        },
+        "reels_skip_rate": {
+          "mediana": 49.2,
+          "n": 1
+        }
+      }
+    },
+    {
+      "tema": "temperatura",
+      "formato": "manha_sulflu_detalhado",
+      "turno": "manha",
+      "janela": "72h",
+      "amostra": 1,
+      "interpretacao": "amostra pequena",
+      "indicadores": {
+        "shares_per_1000_reached": {
+          "mediana": 8.91,
+          "n": 1
+        },
+        "likes_per_1000_reached": {
+          "mediana": 33.41,
+          "n": 1
+        },
+        "saved_per_1000_reached": {
+          "mediana": 2.23,
+          "n": 1
+        },
+        "ig_reels_avg_watch_time": {
+          "mediana": 8839,
           "n": 1
         },
         "reels_skip_rate": {
