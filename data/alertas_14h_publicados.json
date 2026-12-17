@@ -272,5 +272,18 @@
     "REELS": "17991208433892010",
     "STORIES_container": "18167356018566222",
     "STORIES": "18201434461349690"
+  },
+  "oficial-15dc26c6f8f6448ef3ff3041": {
+    "avisos_chaves": [
+      "6fdfb8d299049662306f3c34",
+      "9c60724885f1e91d34af2fcc",
+      "a7d09587d2e9b6ab3c35044d",
+      "b9f4f08f79fe7cdec5003fbe",
+      "cfd71f17430e5e02d98e43d9"
+    ],
+    "REELS_container": "18167478445566222",
+    "REELS": "18120621806117690",
+    "STORIES_container": "18167478517566222",
+    "STORIES": "18078898205787675"
   }
 }
