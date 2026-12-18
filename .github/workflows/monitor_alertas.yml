@@ -1,9 +1,7 @@
-name: Alerta diário — 10h BRT
+name: Resumo diário de alertas — 14h BRT
 on:
   schedule:
-    - cron: '0 13 * * *' # 10h de Brasília (UTC-3)
-  repository_dispatch:
-    types: [alertas]
+    - cron: '0 17 * * *' # 14h BRT
   workflow_dispatch:
     inputs:
       dry_run:
@@ -34,7 +32,7 @@ jobs:
       dedupe_key: ${{ steps.ig_alerta.outputs.dedupe_key }}
     env:
       TZ: America/Sao_Paulo
-      PREVISAO_RJ_HORA_ALVO: '10'
+      PREVISAO_RJ_HORA_ALVO: '14'
       SULFLU_CRON: ${{ github.event.schedule || '' }}
       # O estúdio copiado de previsao-rj precisa ler a base regional do SulFlu.
       PYTHONPATH: ${{ github.workspace }}
