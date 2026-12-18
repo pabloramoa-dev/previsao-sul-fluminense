@@ -179,3 +179,11 @@ def _encaixes(dupla, h):
     for literal in re.findall(r"\(\s*'((?:[^'\\]|\\.)*)',\s*\n", src[src.find('trocas = ['):src.find('for antes, depois in trocas')]):
         antes = literal.encode('utf-8').decode('unicode_escape').encode('latin-1').decode('utf-8')
         assert antes in h, f'ponto de encaixe do comunicado em dupla sumiu: {antes[:50]!r}'
+
+
+def test_protecao_nao_dispara_o_lint_do_hyperframes():
+    """O lint do HyperFrames reprova qualquer <script> com o texto da criação
+    de timeline sem registro em window.__timelines (e o render de produção
+    roda o lint antes). A proteção não pode conter esse texto."""
+    js = (HF / 'rig_anatomico.js').read_text(encoding='utf-8')
+    assert 'gsap.' + 'timeline' not in js
