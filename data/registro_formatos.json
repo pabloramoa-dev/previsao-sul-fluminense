@@ -1534,5 +1534,31 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "18093008081285760",
     "publicado_em_utc": "2026-12-18T00:55:22.078182+00:00"
+  },
+  {
+    "formato": "manha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Hoje no Sul Fluminense: sensação de até 35 graus e chuva à tarde.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Hoje no Sul Fluminense: sensação de até 35 graus e chuva à tarde.",
+      "tema": "chuva",
+      "turno": "manha"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Itatiaia",
+    "bairro_destaque": "Centro",
+    "cidade_maior_chuva": "Quatis",
+    "bairro_maior_chuva": "Mirandópolis",
+    "maior_chuva_mm": 10.1,
+    "temperatura_destaque": 28,
+    "dia_previsao": "2026-12-18",
+    "quando": "hoje",
+    "cta": "Comente sua cidade que a gente responde.",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "17900914584614873",
+    "publicado_em_utc": "2026-12-18T09:01:22.959522+00:00"
   }
 ]
