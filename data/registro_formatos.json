@@ -1560,5 +1560,31 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "17900914584614873",
     "publicado_em_utc": "2026-12-18T09:01:22.959522+00:00"
+  },
+  {
+    "formato": "amanha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Amanhã no Sul Fluminense: sensação de até 40 graus e chuva à tarde. A temperatura fica parecida com a de hoje.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Amanhã no Sul Fluminense: sensação de até 40 graus e chuva à tarde. A temperatura fica parecida com a de hoje.",
+      "tema": "temperatura",
+      "turno": "noite"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Pinheiral",
+    "bairro_destaque": "Centro",
+    "cidade_maior_chuva": "Rio Claro",
+    "bairro_maior_chuva": "São João Marcos",
+    "maior_chuva_mm": 7.9,
+    "temperatura_destaque": 32,
+    "dia_previsao": "2026-12-19",
+    "quando": "amanhã",
+    "cta": "Comente sua cidade que a gente responde.",
+    "horario_brt": "18:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "18094683446251965",
+    "publicado_em_utc": "2026-12-18T21:00:47.470973+00:00"
   }
 ]
