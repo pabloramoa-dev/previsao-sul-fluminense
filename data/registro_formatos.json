@@ -1508,5 +1508,31 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "18118975760614499",
     "publicado_em_utc": "2026-12-18T00:16:31.061826+00:00"
+  },
+  {
+    "formato": "amanha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Amanhã no Sul Fluminense: sensação de até 36 graus e chuva à tarde. Em relação a hoje, fica mais quente: as máximas sobem cerca de 5 graus.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Amanhã no Sul Fluminense: sensação de até 36 graus e chuva à tarde. Em relação a hoje, fica mais quente: as máximas sobem cerca de 5 graus.",
+      "tema": "chuva",
+      "turno": "noite"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Barra Mansa",
+    "bairro_destaque": "Jardim Boa Vista",
+    "cidade_maior_chuva": "Resende",
+    "bairro_maior_chuva": "Campos Elíseos",
+    "maior_chuva_mm": 12.3,
+    "temperatura_destaque": 30,
+    "dia_previsao": "2026-12-18",
+    "quando": "amanhã",
+    "cta": "Comente sua cidade que a gente responde.",
+    "horario_brt": "18:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "18093008081285760",
+    "publicado_em_utc": "2026-12-18T00:55:22.078182+00:00"
   }
 ]
