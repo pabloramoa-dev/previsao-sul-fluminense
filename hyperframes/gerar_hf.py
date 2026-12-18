@@ -348,6 +348,8 @@ def preparar(dados, render=None, qualidade="standard"):
     if render:
         saida = os.path.abspath(render)
         subprocess.run(["node", os.path.join(RAIZ, "video/validate-production-layout.mjs"), AQUI], check=True)
+        # Braços: auditoria quadro a quadro (só bloqueia com PREVISAO_ANATOMIA_ESTRITA=1)
+        subprocess.run(["node", os.path.join(RAIZ, "video/validate-anatomy.mjs"), AQUI], check=True)
         print(sh(f"{HF} render --output \"{saida}\" --quality {qualidade}",
                  cwd=AQUI)[-800:])
         from hyperframes import conferir

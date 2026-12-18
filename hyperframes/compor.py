@@ -751,7 +751,8 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {NAVY
     var dr = D.direcao[k];
     if (dr) {{
       var angulos = {{ repouso:0, explicar:-7, apontar:-13, enfatizar:-10, alertar:-15, acolher:-5, perguntar:-9 }};
-      var rot = angulos[dr.gesto] || 0;
+      // Para FORA do corpo: o sinal negativo levava a mão para trás do paletó (17/12/2026).
+      var rot = Math.abs(angulos[dr.gesto] || 0);
       var janela = Math.min(0.7, Math.max(0.25, (b.fim - b.ini) * 0.35));
       tl.fromTo("#jz-braco-esq", {{rotation:0,svgOrigin:"210 385"}},
         {{rotation:rot*dr.energia,duration:janela,ease:"sine.inOut",yoyo:true,repeat:1,immediateRender:false}}, b.ini+0.05);
@@ -810,3 +811,20 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {NAVY
 </body>
 </html>
 '''
+
+
+# ---------------------------------------------- proteção anatômica (rede) ---
+# Padrão da rede (17/12/2026): todo HTML sai com o rig_anatomico.js logo
+# depois do GSAP — limites de ombro/dedo e anticolisão com cabeça, pescoço e
+# tronco em todos os quadros. Ver hyperframes/rig_anatomico.py.
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+if str(_Path(__file__).resolve().parent) not in _sys.path:
+    _sys.path.insert(0, str(_Path(__file__).resolve().parent))
+import rig_anatomico as _rig_anatomico  # noqa: E402
+
+_compor_sem_protecao = compor
+
+
+def compor(p):  # noqa: F811
+    return _rig_anatomico.injetar(_compor_sem_protecao(p))
