@@ -291,5 +291,16 @@
     "publicado_em": "2026-12-18T23:13:24-03:00",
     "data": "2026-12-18",
     "workflow_run": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/actions/runs/50430125608"
+  },
+  "2026-12-19:resumo-diario": {
+    "data": "2026-12-19",
+    "reservado_em": "2026-12-19T17:03:50.535934-03:00",
+    "avisos_chaves": [
+      "9164d37ba34bd97d8f8a705c"
+    ],
+    "REELS_container": "18167794177566222",
+    "REELS": "17983623252161091",
+    "STORIES_container": "18167794216566222",
+    "STORIES": "18121495148115917"
   }
 }
