@@ -151,7 +151,7 @@ def verificar(agora=None):
                 novos = [a for a in novos if a['chave'] in pendentes]
                 break
         chaves = sorted(a['chave'] for a in novos)
-        chave = 'oficial-' + hashlib.sha256('|'.join(chaves).encode()).hexdigest()[:24]
+        chave = 'alerta-diario-' + agora.astimezone(TZ).date().isoformat()
         eventos = [dict(tipo=a['tipo'], local=a['cidades'][0], inicio=a['inicio'],
                        fim=a['fim'], aviso_id=a['id']) for a in novos]
         # Registro editorial verificado, limitado ao dia da ocorrência.

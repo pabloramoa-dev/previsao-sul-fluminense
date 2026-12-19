@@ -11,10 +11,10 @@ deixa de ser alerta. Regras:
    chuva forte de verdade, o caminho por modelos continua valendo.
 2. NOVIDADE: aviso que já estava em vigor há mais de 24 h (e portanto já saiu
    na rodada de ontem) não volta, salvo se for vermelho.
-3. LIMITE: no máximo 1 alerta por canal por dia; um vermelho fura o limite.
+3. LIMITE: no máximo 1 alerta por canal por dia; inclusive avisos vermelhos.
 
 Ajuste sem editar código: ALERTA_NIVEL_MINIMO=1 volta a aceitar amarelo;
-ALERTA_LIMITE_DIA=2 aumenta o limite.
+O limite de uma edição diária não pode ser aumentado por variável de ambiente.
 
 O ROTEIRO (refazer_falas) segue o mesmo padrão: 3 falas, 20 a 30 s —
 nível e o que significa; quando começa e até quando, e o que esperar
@@ -67,10 +67,7 @@ def _minimo() -> int:
 
 
 def _limite() -> int:
-    try:
-        return int(os.environ.get("ALERTA_LIMITE_DIA", "1"))
-    except ValueError:
-        return 1
+    return 1
 
 
 # ------------------------------------------------------------ registro ---
@@ -137,7 +134,7 @@ def filtrar_oficiais(avisos, agora, raiz=".", registrar_motivo=None):
             novos.append(a)
     if not novos:
         return [], "aviso já em vigor desde ontem: já foi publicado"
-    if _tempo_real(agora) and publicados_hoje(agora, raiz) >= _limite():
+    if publicados_hoje(agora, raiz) >= _limite():
         return [], "limite de 1 alerta por dia já atingido"
     return novos, "alerta elegível"
 
@@ -145,7 +142,7 @@ def filtrar_oficiais(avisos, agora, raiz=".", registrar_motivo=None):
 def filtrar_modelos(eventos, agora=None, raiz="."):
     """Sinal só de previsão: tira a trovoada genérica (código WMO), que aparece quase todo dia."""
     fortes = [e for e in (eventos or []) if e.get("tipo") != "temporal"]
-    if fortes and agora is not None and _tempo_real(agora) and publicados_hoje(agora, raiz) >= _limite():
+    if fortes and agora is not None and publicados_hoje(agora, raiz) >= _limite():
         return []
     return fortes
 

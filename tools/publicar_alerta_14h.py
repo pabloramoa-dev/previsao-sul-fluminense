@@ -1,8 +1,10 @@
-"""Recibos separados de Reel/Story permitem retomar sem republicar o Reel."""
+"""Uma edição por dia; resultado incerto bloqueia reexecução automática."""
 import argparse
 import json
 import os
 from pathlib import Path
+from datetime import datetime
+from tools.limite_diario import reservar, dia_local, conferir_dia, TZ
 from urllib.parse import urlsplit
 from tools.alerta_14h import validar
 from reels.postar_reel import _post, esperar_container, publicar_com_retentativa, validar_legenda
@@ -17,8 +19,14 @@ def publicar(rel, url, legenda, capa_url):
         raise ValueError('Reel de alerta exige URL HTTPS de capa JPG pública')
     uid, token = os.environ['IG_USER_ID'], os.environ['IG_TOKEN']
     estado = json.loads(ESTADO.read_text()) if ESTADO.exists() else {}
-    chave_publicacao = rel.get('chave_publicacao', rel['data'])
-    recibo = estado.setdefault(chave_publicacao, {})
+    agora = datetime.now(TZ)
+    dia = dia_local(agora)
+    if rel['data'] != dia:
+        raise ValueError('Consulta não pertence ao dia local da publicação')
+    if not reservar(estado, agora, uid):
+        return False
+    chave_publicacao = dia + ':resumo-diario'
+    recibo = estado.setdefault(chave_publicacao, {'data': dia, 'reservado_em': agora.isoformat()})
     if rel.get('avisos_chaves'):
         recibo['avisos_chaves'] = rel['avisos_chaves']
     def salvar():
@@ -26,7 +34,9 @@ def publicar(rel, url, legenda, capa_url):
         temp = ESTADO.with_suffix('.tmp')
         temp.write_text(json.dumps(estado, ensure_ascii=False, indent=2))
         temp.replace(ESTADO)
+    salvar()
     for tipo in ('REELS', 'STORIES'):
+        conferir_dia(dia)
         if recibo.get(tipo): continue
         # Persiste o container antes de publicar: reexecuções consultam o estado da Meta.
         chave = tipo + '_container'
@@ -41,11 +51,18 @@ def publicar(rel, url, legenda, capa_url):
             recibo[tipo] = {'container_publicado': recibo[chave]}
         else:
             esperar_container(recibo[chave], token)
-            pub = publicar_com_retentativa(uid, recibo[chave], token)
+            conferir_dia(dia)
+            pub = publicar_com_retentativa(uid, recibo[chave], token, tentativas=1)
             if not pub.get('id'): raise RuntimeError('Meta não confirmou a publicação')
             recibo[tipo] = pub['id']
         salvar()
         print(f'{tipo}: publicação confirmada')
+    # Facebook só recebe a edição que passou pela mesma reserva diária.
+    if os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+            print('video_url=' + url, file=output)
+            print('dedupe_key=alerta-diario-' + dia, file=output)
+    return True
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()

@@ -8,20 +8,10 @@ on:
         description: 'Verificar e renderizar sem publicar'
         type: boolean
         default: true
-  push:
-    paths:
-      - 'tools/alerta_14h.py'
-      - 'tools/avisos_oficiais.py'
-      - 'tests/test_avisos_oficiais.py'
-      - 'tools/publicar_alerta_14h.py'
-      - 'tools/capa_alerta.py'
-      - 'estudio/alerta_regional.py'
-      - 'tests/test_alerta_14h.py'
-      - '.github/workflows/monitor_alertas.yml'
 permissions:
   contents: write
 concurrency:
-  group: monitor-alertas-sulflu
+  group: alertas-sulflu-diario
   cancel-in-progress: false
 jobs:
   monitorar:
@@ -48,6 +38,7 @@ jobs:
       - name: Testar bloqueios e retomada
         run: |
           python -m unittest discover -s tests -p test_alerta_14h.py -v
+          python -m unittest discover -s tests -p test_limite_diario.py -v
           python -m unittest discover -s tests -p test_avisos_oficiais.py -v
       - name: Consultar Defesa Civil, INMET e dois modelos nas dez cidades
         id: consulta
@@ -59,18 +50,18 @@ jobs:
         run: |
           echo 'Sem publicação elegível nesta consulta. Veja no log o modo, o motivo, a situação de cada fonte e os avisos com localidades e validade. Aviso oficial validado dispensa os modelos; fonte indisponível não significa ausência de aviso.' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@v4
-        if: steps.consulta.outputs.publicar == 'true' && (github.event_name != 'push' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-oficial]')))
+        if: steps.consulta.outputs.publicar == 'true'
         with:
           repository: pabloramoa-dev/previsao-rj
           ref: 91e8aa72e9947575126a92b53cea8f3c5002fff9
           path: motor
           persist-credentials: false
       - uses: actions/setup-node@v4
-        if: steps.consulta.outputs.publicar == 'true' && (github.event_name != 'push' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-oficial]')))
+        if: steps.consulta.outputs.publicar == 'true'
         with:
           node-version: '24'
       - name: Preparar Bia no estúdio SulFlu
-        if: steps.consulta.outputs.publicar == 'true' && (github.event_name != 'push' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-oficial]')))
+        if: steps.consulta.outputs.publicar == 'true'
         working-directory: motor
         run: |
           sudo apt-get update -q
@@ -146,17 +137,17 @@ jobs:
               qa.write_text(original_qa.replace(limite_antigo, 'assert 12 <= d <= 90,', 1))
           PY
       - name: Renderizar aviso oficial validado ou previsão corroborada
-        if: steps.consulta.outputs.publicar == 'true' && (github.event_name != 'push' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-oficial]')))
+        if: steps.consulta.outputs.publicar == 'true'
         run: |
           python motor/hyperframes/gerar_hf.py --snapshot saida/alertas/consulta.json --personagem bia --format amanha_no_rio --out "$GITHUB_WORKSPACE/saida/alertas/ALERTA.mp4"
       - name: Gerar capa específica para a grade do Instagram
-        if: steps.consulta.outputs.publicar == 'true' && (github.event_name != 'push' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-oficial]')))
+        if: steps.consulta.outputs.publicar == 'true'
         run: |
           python -m tools.capa_alerta --consulta saida/alertas/consulta.json --saida saida/alertas/CAPA_ALERTA.jpg
           test -s saida/alertas/CAPA_ALERTA.jpg
       - name: Publicar Reel e Story com recibos independentes
         id: ig_alerta
-        if: steps.consulta.outputs.publicar == 'true' && (github.event_name == 'schedule' || github.event_name == 'repository_dispatch' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-oficial]')))
+        if: steps.consulta.outputs.publicar == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run))
         env:
           GH_TOKEN: ${{ github.token }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
@@ -165,34 +156,21 @@ jobs:
           FACEBOOK_ALERTAS_ENABLED: ${{ vars.FACEBOOK_ALERTAS_ENABLED || 'true' }}
         run: |
           dia=$(TZ=America/Sao_Paulo date +%F)
-          chave=$(python -c 'import json; r=json.load(open("saida/alertas/consulta.json")); print(r.get("chave_publicacao", "alerta-diario-"+r["data"]))')
-          # Oficial: recibos por aviso/lote, sem reserva diária que impeça novos riscos.
-          # Previsão comum: mantém proteção por dia. A concorrência serializa os plantões.
-          if [[ "$chave" == alerta-diario-* ]]; then
-            ref="tags/$chave"
-            if gh api "repos/$GITHUB_REPOSITORY/git/ref/$ref" --silent 2>/dev/null; then
-              echo "Alerta de modelos já reservado: $dia" >> "$GITHUB_STEP_SUMMARY"
-              exit 0
-            fi
-            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/$ref" -f "sha=$GITHUB_SHA" --silent
-          fi
+          chave="alerta-diario-$dia"
+          # A reserva durável é feita no publicador, antes de qualquer POST à Meta.
           tag="alerta-sulflu-$chave"
           if ! gh release view "$tag" >/dev/null 2>&1; then
             gh release create "$tag" saida/alertas/ALERTA.mp4 saida/alertas/CAPA_ALERTA.jpg --title "$tag" --notes 'Plantão SulFlu com capa específica para a grade do Instagram'
           else
             gh release upload "$tag" saida/alertas/CAPA_ALERTA.jpg --clobber
           fi
-          # Para o job `facebook` (mesmo MP4). Gravado ANTES do Instagram: se ele
-          # falhar, o Facebook ainda publica; falha no Facebook não afeta o Instagram.
-          echo "video_url=https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/ALERTA.mp4" >> "$GITHUB_OUTPUT"
-          echo "dedupe_key=$chave" >> "$GITHUB_OUTPUT"
           python -m tools.publicar_alerta_14h --consulta saida/alertas/consulta.json --video "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/ALERTA.mp4" --legenda saida/alertas/LEGENDA.txt --capa "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/CAPA_ALERTA.jpg"
           # Com o Facebook ligado, quem apaga o Release é o job `facebook`.
           if [ "$FACEBOOK_PUBLISH_ENABLED" != "true" ] || [ "$FACEBOOK_ALERTAS_ENABLED" != "true" ]; then
             gh release delete "$tag" --cleanup-tag --yes
           fi
       - name: Preservar recibos inclusive em falha parcial
-        if: always() && (github.event_name == 'schedule' || github.event_name == 'repository_dispatch' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-oficial]')))
+        if: always() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run))
         run: |
           if [[ ! -f data/alertas_14h_publicados.json ]]; then exit 0; fi
           python -m tools.sincronizar_recibos

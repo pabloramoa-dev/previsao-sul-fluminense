@@ -48,7 +48,7 @@ class Oficiais(unittest.TestCase):
             a = ler_cap(CAP,C,NOW)[0]
             a.update(fonte=fonte,severidade='Severe',tipo='chuva',evento='Acumulado de Chuva')
             fontes = {'defesa_civil':{'dados':[a] if fonte=='Defesa Civil' else []},'inmet':{'dados':[a] if fonte=='INMET' else []}}
-            with patch('tools.avisos_oficiais.coletar',return_value={'fontes':fontes,'completa':False}),patch('tools.alerta_14h._get_json',side_effect=AssertionError('não consultar modelos')):
+            with patch('politica_alertas.publicados_hoje', return_value=0), patch('tools.avisos_oficiais.coletar',return_value={'fontes':fontes,'completa':False}),patch('tools.alerta_14h._get_json',side_effect=AssertionError('não consultar modelos')):
                 r = verificar(NOW)
                 self.assertTrue(r['publicar'])
                 validar(r,NOW)
@@ -65,7 +65,7 @@ class Oficiais(unittest.TestCase):
         self.assertEqual(chave_aviso(a),chave_aviso(b))
         self.assertFalse(a['validade_explicita'])
         beats,legenda,_=montar([a],'Sul Fluminense','@previsaosulflu',NOW,TZ)
-        self.assertIn('status do painel', ' '.join(x['fala'] for x in beats))
+        self.assertIn('sem horário de término informado', ' '.join(x['fala'] for x in beats))
         self.assertNotIn('Válido para',legenda)
         self.assertIn('não comprova transbordamento',legenda)
         with patch.dict('os.environ', {'SULFLU_SOMENTE_OFICIAL':'1'}), patch('tools.avisos_oficiais.coletar',return_value=oficiais),patch('tools.alerta_14h._get_json',side_effect=AssertionError('não consultar modelos')):

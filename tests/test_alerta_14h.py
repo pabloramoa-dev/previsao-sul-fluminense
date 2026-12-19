@@ -133,15 +133,17 @@ class Alertas(unittest.TestCase):
                 detalhes({'publicar': True, 'modo': 'aviso_oficial_inmet',
                           'aviso_oficial': {'fonte': 'OUTRA', 'evento': 'Tempestade'}})
 
-    def test_story_retomado_sem_duplicar_reel(self):
-        with tempfile.TemporaryDirectory() as d, patch.object(pub, 'ESTADO', Path(d)/'recibos.json'), patch.object(pub, 'validar'), patch.dict('os.environ', {'IG_USER_ID':'user', 'IG_TOKEN':'fake'}), patch.object(pub, '_post', return_value={'id':'container'}) as enviar_container, patch.object(pub, 'esperar_container'), patch('reels.postar_reel._get', return_value={'status_code':'FINISHED'}), patch.object(pub, 'publicar_com_retentativa', side_effect=[{'id':'reel'}, RuntimeError('story falhou'), {'id':'story'}]) as enviar:
+    def test_falha_parcial_nao_libera_segunda_edicao(self):
+        with tempfile.TemporaryDirectory() as d, patch.object(pub, 'ESTADO', Path(d)/'recibos.json'), patch.object(pub, 'validar'), patch.dict('os.environ', {'IG_USER_ID':'123', 'IG_TOKEN':'fake'}), patch.object(pub, '_post', return_value={'id':'container'}) as enviar_container, patch.object(pub, 'esperar_container'), patch('reels.postar_reel._get', return_value={'status_code':'FINISHED'}), patch.object(pub, 'publicar_com_retentativa', side_effect=[{'id':'reel'}, RuntimeError('story falhou')]) as enviar, patch.object(pub, 'reservar', side_effect=[True, False]), patch.object(pub, 'datetime') as clock, patch.object(pub, 'conferir_dia'):
+            clock.now.return_value = AGORA
             with self.assertRaises(RuntimeError): pub.publicar(relatorio(), 'https://example.test/video.mp4', 'Previsão', 'https://example.test/CAPA_ALERTA.jpg')
-            self.assertEqual(json.loads(pub.ESTADO.read_text())['2026-11-20']['REELS'], 'reel')
-            pub.publicar(relatorio(), 'https://example.test/video.mp4', 'Previsão', 'https://example.test/CAPA_ALERTA.jpg')
-            self.assertEqual(enviar.call_count, 3)
+            self.assertEqual(json.loads(pub.ESTADO.read_text())['2026-11-20:resumo-diario']['REELS'], 'reel')
+            self.assertFalse(pub.publicar(relatorio(), 'https://example.test/video.mp4', 'Previsão', 'https://example.test/CAPA_ALERTA.jpg'))
+            self.assertEqual(enviar.call_count, 2)
+            self.assertTrue(all(c.kwargs['tentativas'] == 1 for c in enviar.call_args_list))
             criacoes = [call.args[1] for call in enviar_container.call_args_list if call.args[1].get('media_type')]
+            self.assertEqual(len(criacoes), 2)
             self.assertEqual(criacoes[0]['cover_url'], 'https://example.test/CAPA_ALERTA.jpg')
             self.assertNotIn('cover_url', criacoes[1])
-            self.assertEqual(json.loads(pub.ESTADO.read_text())['2026-11-20']['STORIES'], 'story')
 
 if __name__ == '__main__': unittest.main()

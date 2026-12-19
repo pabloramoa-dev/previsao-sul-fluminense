@@ -285,5 +285,11 @@
     "REELS": "18120621806117690",
     "STORIES_container": "18167478517566222",
     "STORIES": "18078898205787675"
+  },
+  "2026-12-18:radar-legado-confirmado": {
+    "REELS": "17919665118663739",
+    "publicado_em": "2026-12-18T23:13:24-03:00",
+    "data": "2026-12-18",
+    "workflow_run": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/actions/runs/50430125608"
   }
 }

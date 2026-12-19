@@ -292,7 +292,7 @@ checar("e o piloto protege o que ele nao tem",
 checar("estudio_juarez() devolve o piso onde o personagem pisa",
        "piso_y" in chaves_do_dict("juarez_lib.py", "estudio_juarez"), True)
 
-print("Dois Reels diarios: 06h e 18h, mais alertas sob demanda:")
+print("Dois Reels diarios: 06h e 18h, mais um resumo de alertas às 14h:")
 # A invariante mais importante deste arquivo, e a que nenhum outro teste pega.
 # Nao usa PyYAML de proposito: o job dos testes roda sem `pip install` (fecha em
 # menos de 30s por causa disso), entao a leitura e por texto mesmo. Basta: um
@@ -315,8 +315,8 @@ def crons_ativos(arquivo):
 checar("o juarez.yml tem tres crons redundantes de manha",
        crons_ativos("juarez.yml"), ['- cron: "0 9 * * *"', '- cron: "19 9 * * *"', '- cron: "42 9 * * *"'])
 checar("Ranzinza foi arquivado", os.path.exists(os.path.join(os.path.dirname(WF), "..", "arquivo", "workflows", "ranzinza.yml")), True)
-checar("o monitor de alertas roda somente às 10h BRT",
-       [c.split("'")[1] for c in crons_ativos("monitor_alertas.yml")], ["0 13 * * *"])
+checar("o monitor de alertas roda somente às 14h BRT",
+       [c.split("'")[1] for c in crons_ativos("monitor_alertas.yml")], ["0 17 * * *"])
 # quem publica Reel no perfil do experimento
 publicam_reel = sorted(f for f in os.listdir(WF)
                        if f.endswith(".yml")
