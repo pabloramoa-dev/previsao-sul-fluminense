@@ -1586,5 +1586,31 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "18094683446251965",
     "publicado_em_utc": "2026-12-18T21:00:47.470973+00:00"
+  },
+  {
+    "formato": "manha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Hoje no Sul Fluminense: sensação de até 36 graus e chuva à tarde.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Hoje no Sul Fluminense: sensação de até 36 graus e chuva à tarde.",
+      "tema": "chuva",
+      "turno": "manha"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Valença",
+    "bairro_destaque": "Barão de Juparanã",
+    "cidade_maior_chuva": "Barra Mansa",
+    "bairro_maior_chuva": "Centro",
+    "maior_chuva_mm": 17.4,
+    "temperatura_destaque": 32,
+    "dia_previsao": "2026-12-19",
+    "quando": "hoje",
+    "cta": "Comente sua cidade que a gente responde.",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "18117395852268210",
+    "publicado_em_utc": "2026-12-19T09:00:48.078541+00:00"
   }
 ]
