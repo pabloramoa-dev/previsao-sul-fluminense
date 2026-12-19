@@ -1612,5 +1612,31 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "18117395852268210",
     "publicado_em_utc": "2026-12-19T09:00:48.078541+00:00"
+  },
+  {
+    "formato": "amanha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Amanhã no Sul Fluminense: sensação de até 37 graus e chuva à tarde. A temperatura fica parecida com a de hoje.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Amanhã no Sul Fluminense: sensação de até 37 graus e chuva à tarde. A temperatura fica parecida com a de hoje.",
+      "tema": "chuva",
+      "turno": "noite"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Resende",
+    "bairro_destaque": "Manejo",
+    "cidade_maior_chuva": "Quatis",
+    "bairro_maior_chuva": "Barrinha",
+    "maior_chuva_mm": 29.4,
+    "temperatura_destaque": 30,
+    "dia_previsao": "2026-12-20",
+    "quando": "amanhã",
+    "cta": "Comente sua cidade que a gente responde.",
+    "horario_brt": "18:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "17970820736983450",
+    "publicado_em_utc": "2026-12-19T21:00:51.382745+00:00"
   }
 ]
