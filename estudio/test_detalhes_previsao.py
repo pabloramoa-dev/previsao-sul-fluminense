@@ -4,7 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 sys.path[:0]=[str(Path(__file__).resolve().parents[1]/'reels'),str(Path(__file__).resolve().parent)]
 from detalhes_previsao import detalhes
 from mapa_visual import comparacao, chuva_label
@@ -48,7 +49,7 @@ class DetalhesTest(unittest.TestCase):
         self.assertEqual(detalhes(r,1)['chuva_periodo'],'NOITE')
 
     def test_past_days_isolado(self):
-        hoje=date.today()
+        hoje=datetime.now(ZoneInfo(coleta.TZ)).date()
         r={'daily':{'time':[(hoje+timedelta(days=i)).isoformat() for i in (-1,0,1)],'temperature_2m_max':[27,29.9,31.3]},'hourly':{'precipitation':[.1]*72}}
         with patch.object(coleta,'_get_json',return_value=copy.deepcopy(r)):
             dados=coleta._openmeteo(coleta.CIDADES[:1],2,10)[0]
