@@ -1638,5 +1638,31 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "17970820736983450",
     "publicado_em_utc": "2026-12-19T21:00:51.382745+00:00"
+  },
+  {
+    "formato": "manha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Hoje no Sul Fluminense: sensação de até 39 graus e chuva à tarde.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Hoje no Sul Fluminense: sensação de até 39 graus e chuva à tarde.",
+      "tema": "chuva",
+      "turno": "manha"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Volta Redonda",
+    "bairro_destaque": "Vila Santa Cecília",
+    "cidade_maior_chuva": "Volta Redonda",
+    "bairro_maior_chuva": "Vila Santa Cecília",
+    "maior_chuva_mm": 24.6,
+    "temperatura_destaque": 33,
+    "dia_previsao": "2026-12-20",
+    "quando": "hoje",
+    "cta": "Comente sua cidade que a gente responde.",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "18356699080251584",
+    "publicado_em_utc": "2026-12-20T09:00:51.059893+00:00"
   }
 ]
