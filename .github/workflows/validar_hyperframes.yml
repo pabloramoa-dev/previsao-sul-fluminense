@@ -33,6 +33,7 @@ jobs:
         run: python ../hyperframes/gerar_hf.py --demo --render TESTE_HYPERFRAMES.mp4
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 3
           name: previsaosulflu-hyperframes-teste
           path: |
             reels/TESTE_HYPERFRAMES.mp4
