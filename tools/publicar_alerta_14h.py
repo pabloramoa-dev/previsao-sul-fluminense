@@ -42,7 +42,7 @@ def publicar(rel, url, legenda, capa_url):
         chave = tipo + '_container'
         if not recibo.get(chave):
             corpo = dict(media_type=tipo, video_url=url, access_token=token)
-            if tipo == 'REELS': corpo.update(caption=legenda, share_to_feed='true', cover_url=capa_url)
+            if tipo == 'REELS': corpo.update(caption=legenda, share_to_feed='true',is_ai_generated='true', cover_url=capa_url)
             recibo[chave] = _post(f'{uid}/media', corpo)['id']
             salvar()
         from reels.postar_reel import _get

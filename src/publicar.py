@@ -175,7 +175,7 @@ def _publicar_carrossel_real(caminhos: list[str], caption: str) -> dict[str, Any
     urls = [_url_publica(c) for c in caminhos]
     children = [_criar_item_carrossel(u) for u in urls]
     container = _post(f"{IG_USER_ID}/media", {
-        "media_type": "CAROUSEL",
+        "media_type": "CAROUSEL", "is_ai_generated": "true",
         "children": ",".join(children),
         "caption": caption,
     })
@@ -190,7 +190,7 @@ def _publicar_carrossel_real(caminhos: list[str], caption: str) -> dict[str, Any
 
 def _publicar_imagem_real(caminho: str, caption: str) -> dict[str, Any]:
     url = _url_publica(caminho)
-    container = _post(f"{IG_USER_ID}/media", {"image_url": url, "caption": caption})
+    container = _post(f"{IG_USER_ID}/media", {"image_url": url, "caption": caption, "is_ai_generated": "true"})
     _aguardar_pronto(container["id"])
     resultado = _post(f"{IG_USER_ID}/media_publish", {"creation_id": container["id"]})
     print("[OK] Imagem publicada:", resultado)

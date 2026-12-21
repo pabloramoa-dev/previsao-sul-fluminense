@@ -280,7 +280,7 @@ def publicar(url, cap):
     if PR.ja_publicado(ig_user, token, cap):
         raise SystemExit("publicação cancelada: esta legenda já existe entre as 25 mídias recentes")
     print("[1/3] criando o container da imagem")
-    r = PR._post(f"{ig_user}/media", {"image_url": url, "caption": cap, "access_token": token})
+    r = PR._post(f"{ig_user}/media", {"image_url": url, "caption": cap, "is_ai_generated": "true", "access_token": token})
     cid = r["id"]
     print("[2/3] aguardando a Meta processar")
     PR.esperar_container(cid, token, limite=300)

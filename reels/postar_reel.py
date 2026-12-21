@@ -459,6 +459,7 @@ def main():
         "video_url": a.video,
         "caption": cap,
         "share_to_feed": "false" if a.sem_feed else "true",
+        "is_ai_generated": "true",
         "access_token": token,
     }
     if a.capa_ms:
