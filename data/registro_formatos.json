@@ -1690,5 +1690,31 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "18421850980089019",
     "publicado_em_utc": "2026-12-20T21:00:45.160129+00:00"
+  },
+  {
+    "formato": "manha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Hoje no Sul Fluminense: sensação de até 38 graus e chuva à tarde.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Hoje no Sul Fluminense: sensação de até 38 graus e chuva à tarde.",
+      "tema": "temperatura",
+      "turno": "manha"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Quatis",
+    "bairro_destaque": "Jardim Polastri",
+    "cidade_maior_chuva": "Rio Claro",
+    "bairro_maior_chuva": "Passa Três",
+    "maior_chuva_mm": 3.1,
+    "temperatura_destaque": 32,
+    "dia_previsao": "2026-12-21",
+    "quando": "hoje",
+    "cta": "Comente sua cidade que a gente responde.",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "17999844960026368",
+    "publicado_em_utc": "2026-12-21T09:00:40.860287+00:00"
   }
 ]
