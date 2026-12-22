@@ -14,12 +14,15 @@ from flask import Flask, jsonify, request
 
 import dados
 import radar
+import videos
 from dm_bairro import resolver
 from interacao import comando, condicao_simples, relato
 from recomendar_roupa import recomendar_roupa
 from resposta import MSG_SIGA, montar_resposta
+from videos_painel import painel
 
 app = Flask(__name__)
+app.register_blueprint(painel)
 
 VERIFY = os.environ["IG_VERIFY_TOKEN"]
 TOKEN = os.environ["IG_ACCESS_TOKEN"]
@@ -161,6 +164,18 @@ def _segue_perfil(uid: str):
         return None
 
 
+def _username(uid: str) -> str:
+    try:
+        r = requests.get(
+            f"{GRAPH_PERFIL}/{uid}",
+            params={"fields": "username", "access_token": TOKEN},
+            timeout=10,
+        )
+        return str(r.json().get("username") or "") if r.status_code < 400 else ""
+    except (requests.RequestException, ValueError):
+        return ""
+
+
 def _cidade_do_argumento(argumento: str):
     if not argumento:
         return None, None
@@ -184,10 +199,25 @@ def _processar(corpo: dict) -> None:
             texto = mensagem.get("text", "").strip()
             destino = evento.get("sender", {}).get("id")
             mid = mensagem.get("mid") or f"{destino}:{evento.get('timestamp')}:{texto}"
+            if destino and mensagem.get("is_deleted"):
+                videos.mensagem_apagada(destino, mid)
+                continue
+            urls_video = videos.urls_de_video(mensagem)
+            if destino and urls_video:
+                aviso = videos.receber_video(
+                    destino, mid, urls_video, _username(destino))
+                if aviso:
+                    _enviar(destino, aviso)
             if not texto or not destino:
                 continue
 
             cmd, argumento = comando(texto)
+            if not cmd:
+                retorno = videos.receber_texto(destino, mid, texto)
+                if retorno is not None:
+                    if retorno:
+                        _enviar(destino, retorno)
+                    continue
             if cmd == "ajuda":
                 _enviar(destino, "Envie um BAIRRO para a previsão; BAIRRO + CHUVA/SOL/VENTO/NUBLADO para relatar; ou RADAR + CIDADE.")
                 continue

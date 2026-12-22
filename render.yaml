@@ -18,6 +18,9 @@ services:
         sync: false
       - key: META_APP_SECRET
         sync: false
+      # Senha da pagina /videos (12+ caracteres). Sem ela, a pagina fica desligada.
+      - key: VIDEOS_SENHA
+        sync: false
       - key: RADAR_HASH_SALT
         generateValue: true
       - key: DATABASE_URL
