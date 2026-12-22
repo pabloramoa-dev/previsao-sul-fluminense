@@ -2,6 +2,10 @@ name: Resumo diário de alertas — 14h BRT
 on:
   schedule:
     - cron: '0 17 * * *' # 14h BRT
+  # Gatilho principal: cron-job.org às 13h40 (Brasília), POST /dispatches
+  # {"event_type":"alertas"}. O agendamento do GitHub atrasa horas: fica de reserva.
+  repository_dispatch:
+    types: [alertas]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -168,7 +172,7 @@ jobs:
           test -s saida/alertas/CAPA_ALERTA.jpg
       - name: Publicar Reel e Story com recibos independentes
         id: ig_alerta
-        if: steps.consulta.outputs.publicar == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run))
+        if: steps.consulta.outputs.publicar == 'true' && (github.event_name == 'schedule' || github.event_name == 'repository_dispatch' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run))
         env:
           GH_TOKEN: ${{ github.token }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
@@ -191,7 +195,7 @@ jobs:
             gh release delete "$tag" --cleanup-tag --yes
           fi
       - name: Preservar recibos inclusive em falha parcial
-        if: always() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run))
+        if: always() && (github.event_name == 'schedule' || github.event_name == 'repository_dispatch' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run))
         run: |
           if [[ ! -f data/alertas_14h_publicados.json ]]; then exit 0; fi
           python -m tools.sincronizar_recibos
