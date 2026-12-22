@@ -20,7 +20,7 @@ concurrency:
 jobs:
   monitorar:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     outputs:
       video_url: ${{ steps.ig_alerta.outputs.video_url }}
       dedupe_key: ${{ steps.ig_alerta.outputs.dedupe_key }}
@@ -48,7 +48,7 @@ jobs:
         id: consulta
         run: |
           if [[ "$GITHUB_EVENT_NAME" == "push" || "$SULFLU_CRON" == '7,22,37,52 * * * *' ]]; then export SULFLU_SOMENTE_OFICIAL=1; fi
-          python -m tools.alerta_14h || (sleep 20 && python -m tools.alerta_14h)
+          python fontes_reserva.py --ate 15:00 -- tools.alerta_14h
       - name: Sem publicação elegível
         if: steps.consulta.outputs.publicar != 'true'
         run: |

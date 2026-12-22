@@ -25,7 +25,8 @@ def montar(rel, legenda, batidas):
         base = {"titulo": titulo, "detalhe": e["local"], "janela": f"De {ini:%d/%m} {ini.hour}h até {fim:%d/%m} {fim.hour}h"}
         beats[0]["dados"] = base
         beats[1]["dados"] = dict(base, detalhe=f"{e['valor']:g} {e['unidade']}" if e["tipo"] in ("chuva", "vento") else e["local"])
-        r.update(titulo=titulo, fonte="ICON + GFS")
+        from fontes_reserva import rotulo_modelos
+        r.update(titulo=titulo, fonte=rotulo_modelos())
     return r
 
 
