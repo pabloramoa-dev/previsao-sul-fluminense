@@ -1742,5 +1742,31 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "18081665351742595",
     "publicado_em_utc": "2026-12-21T21:01:14.320665+00:00"
+  },
+  {
+    "formato": "manha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Hoje no Sul Fluminense: sensação de até 41 graus e chuva à tarde.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Hoje no Sul Fluminense: sensação de até 41 graus e chuva à tarde.",
+      "tema": "temperatura",
+      "turno": "manha"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Barra Mansa",
+    "bairro_destaque": "Vila Coringa",
+    "cidade_maior_chuva": "Piraí",
+    "bairro_maior_chuva": "Arrozal",
+    "maior_chuva_mm": 1.3,
+    "temperatura_destaque": 34,
+    "dia_previsao": "2026-12-22",
+    "quando": "hoje",
+    "cta": "Comente sua cidade que a gente responde.",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "18132713432491321",
+    "publicado_em_utc": "2026-12-22T09:01:05.145676+00:00"
   }
 ]
