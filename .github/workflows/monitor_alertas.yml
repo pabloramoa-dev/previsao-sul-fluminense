@@ -49,19 +49,40 @@ jobs:
         if: steps.consulta.outputs.publicar != 'true'
         run: |
           echo 'Sem publicação elegível nesta consulta. Veja no log o modo, o motivo, a situação de cada fonte e os avisos com localidades e validade. Aviso oficial validado dispensa os modelos; fonte indisponível não significa ausência de aviso.' >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/checkout@v4
+      - name: Falas do alerta para o 3D
+        id: falas3d
         if: steps.consulta.outputs.publicar == 'true'
+        continue-on-error: true
+        run: python -m tools.roteiro_3d
+      # Modelo principal: 3D com Bia e Bira e a capa própria dos alertas (motor único
+      # no previsao-modelo). Se falhar, o vídeo normal abaixo entra de reserva.
+      # Desligar sem editar: variável ALERTA_3D=nao.
+      - name: Alerta em 3D com capa de alerta
+        id: alerta3d
+        if: steps.falas3d.outcome == 'success'
+        continue-on-error: true
+        uses: pabloramoa-dev/previsao-modelo/.github/actions/alerta-3d@main
+        with:
+          roteiro: saida/alertas/roteiro_3d.json
+          video: saida/alertas/ALERTA.mp4
+          capa: saida/alertas/CAPA_ALERTA.jpg
+          cenario: cidade-rio
+          ligado: ${{ vars.ALERTA_3D || 'sim' }}
+          consulta: saida/alertas/consulta_3d.json
+          canal: previsao-sul-fluminense
+      - uses: actions/checkout@v4
+        if: steps.consulta.outputs.publicar == 'true' && steps.alerta3d.outputs.usado != '3d'
         with:
           repository: pabloramoa-dev/previsao-rj
           ref: 91e8aa72e9947575126a92b53cea8f3c5002fff9
           path: motor
           persist-credentials: false
       - uses: actions/setup-node@v4
-        if: steps.consulta.outputs.publicar == 'true'
+        if: steps.consulta.outputs.publicar == 'true' && steps.alerta3d.outputs.usado != '3d'
         with:
           node-version: '24'
       - name: Preparar Bia no estúdio SulFlu
-        if: steps.consulta.outputs.publicar == 'true'
+        if: steps.consulta.outputs.publicar == 'true' && steps.alerta3d.outputs.usado != '3d'
         working-directory: motor
         run: |
           sudo apt-get update -q
@@ -137,11 +158,11 @@ jobs:
               qa.write_text(original_qa.replace(limite_antigo, 'assert 12 <= d <= 90,', 1))
           PY
       - name: Renderizar aviso oficial validado ou previsão corroborada
-        if: steps.consulta.outputs.publicar == 'true'
+        if: steps.consulta.outputs.publicar == 'true' && steps.alerta3d.outputs.usado != '3d'
         run: |
           python motor/hyperframes/gerar_hf.py --snapshot saida/alertas/consulta.json --personagem bia --format amanha_no_rio --out "$GITHUB_WORKSPACE/saida/alertas/ALERTA.mp4"
       - name: Gerar capa específica para a grade do Instagram
-        if: steps.consulta.outputs.publicar == 'true'
+        if: steps.consulta.outputs.publicar == 'true' && steps.alerta3d.outputs.usado != '3d'
         run: |
           python -m tools.capa_alerta --consulta saida/alertas/consulta.json --saida saida/alertas/CAPA_ALERTA.jpg
           test -s saida/alertas/CAPA_ALERTA.jpg
