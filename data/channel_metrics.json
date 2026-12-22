@@ -9355,13 +9355,181 @@
         "horario_brt": "18:00",
         "cta": "Comente sua cidade que a gente responde."
       }
+    },
+    {
+      "media_id": "17999844960026368",
+      "window": "24h",
+      "age_hours": 35.85,
+      "collected_at": "2026-12-22T20:51:17.590128+00:00",
+      "metrics": {
+        "reach": 329,
+        "shares": 5,
+        "saved": 1,
+        "likes": 5,
+        "comments": 1,
+        "shares_per_1000_reached": 15.2,
+        "views": 399,
+        "follows": null,
+        "ig_reels_avg_watch_time": 6886,
+        "ig_reels_video_view_total_time": 2307076,
+        "reels_skip_rate": 54.2,
+        "likes_per_1000_reached": 15.2,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 3.04,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Hoje no Sul Fluminense: sensação de até 38 graus e chuva à tarde.",
+        "tema": "temperatura",
+        "turno": "manha",
+        "formato": "manha_sulflu_detalhado"
+      },
+      "editorial": {
+        "formato": "manha_sulflu_detalhado",
+        "gancho": "Hoje no Sul Fluminense: sensação de até 38 graus e chuva à tarde.",
+        "cidade_destaque": "Quatis",
+        "horario_brt": "06:00",
+        "cta": "Comente sua cidade que a gente responde."
+      }
+    },
+    {
+      "media_id": "17983623252161091",
+      "window": "72h",
+      "age_hours": 72.77,
+      "collected_at": "2026-12-22T20:51:17.590128+00:00",
+      "metrics": {
+        "reach": 131,
+        "shares": 0,
+        "saved": 0,
+        "likes": 8,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 219,
+        "follows": null,
+        "ig_reels_avg_watch_time": 10615,
+        "ig_reels_video_view_total_time": 1433029,
+        "reels_skip_rate": 39.6,
+        "likes_per_1000_reached": 61.07,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 0.0,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 0,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      }
+    },
+    {
+      "media_id": "18117395852268210",
+      "window": "72h",
+      "age_hours": 83.85,
+      "collected_at": "2026-12-22T20:51:17.590128+00:00",
+      "metrics": {
+        "reach": 1080,
+        "shares": 2,
+        "saved": 3,
+        "likes": 34,
+        "comments": 9,
+        "shares_per_1000_reached": 1.85,
+        "views": 1271,
+        "follows": null,
+        "ig_reels_avg_watch_time": 7731,
+        "ig_reels_video_view_total_time": 8504549,
+        "reels_skip_rate": 52.3,
+        "likes_per_1000_reached": 31.48,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 2.78,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 8,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      },
+      "retencao": {
+        "versao": "gancho_factual_v2",
+        "gancho": "Hoje no Sul Fluminense: sensação de até 36 graus e chuva à tarde.",
+        "tema": "chuva",
+        "turno": "manha",
+        "formato": "manha_sulflu_detalhado"
+      },
+      "editorial": {
+        "formato": "manha_sulflu_detalhado",
+        "gancho": "Hoje no Sul Fluminense: sensação de até 36 graus e chuva à tarde.",
+        "cidade_destaque": "Valença",
+        "horario_brt": "06:00",
+        "cta": "Comente sua cidade que a gente responde."
+      }
+    },
+    {
+      "media_id": "18123246469786442",
+      "window": "72h",
+      "age_hours": 88.93,
+      "collected_at": "2026-12-22T20:51:17.590128+00:00",
+      "metrics": {
+        "reach": 1650,
+        "shares": 11,
+        "saved": 3,
+        "likes": 75,
+        "comments": 1,
+        "shares_per_1000_reached": 6.67,
+        "views": 2048,
+        "follows": null,
+        "ig_reels_avg_watch_time": 15564,
+        "ig_reels_video_view_total_time": 27097722,
+        "reels_skip_rate": 39.8,
+        "likes_per_1000_reached": 45.45,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 1.82,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 1,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      }
+    },
+    {
+      "media_id": "18060438662810056",
+      "window": "72h",
+      "age_hours": 90.04,
+      "collected_at": "2026-12-22T20:51:17.590128+00:00",
+      "metrics": {
+        "reach": 281,
+        "shares": 0,
+        "saved": 2,
+        "likes": 9,
+        "comments": 0,
+        "shares_per_1000_reached": 0.0,
+        "views": 316,
+        "follows": null,
+        "ig_reels_avg_watch_time": 13705,
+        "ig_reels_video_view_total_time": 3768960,
+        "reels_skip_rate": 43.8,
+        "likes_per_1000_reached": 32.03,
+        "follows_per_1000_reached": null,
+        "saved_per_1000_reached": 7.12,
+        "optional_unavailable": [
+          "follows"
+        ],
+        "comments_organic_estimate": 0,
+        "auto_comments_estimate": 0,
+        "comments_organic_method": "subtracao_estimativa_1_comentario_do_perfil"
+      }
     }
   ],
   "status": "ok",
   "errors": [],
-  "updated_at": "2026-12-21T22:38:13.982955+00:00",
+  "updated_at": "2026-12-22T20:51:17.590128+00:00",
   "account": "previsaosulflu",
-  "organicos_atualizados_em_utc": "2026-12-21T22:38:31.025535+00:00",
+  "organicos_atualizados_em_utc": "2026-12-22T20:51:27.944757+00:00",
   "comparacao_semanal_ganchos": [
     {
       "tema": "chuva",
@@ -9428,28 +9596,28 @@
       "formato": "manha_sulflu_detalhado",
       "turno": "manha",
       "janela": "24h",
-      "amostra": 6,
+      "amostra": 5,
       "interpretacao": "comparacao descritiva",
       "indicadores": {
         "shares_per_1000_reached": {
-          "mediana": 2.46,
-          "n": 6
+          "mediana": 2.12,
+          "n": 5
         },
         "likes_per_1000_reached": {
-          "mediana": 32.44,
-          "n": 6
+          "mediana": 32.99,
+          "n": 5
         },
         "saved_per_1000_reached": {
-          "mediana": 1.31,
-          "n": 6
+          "mediana": 1.06,
+          "n": 5
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 8490.5,
-          "n": 6
+          "mediana": 8462,
+          "n": 5
         },
         "reels_skip_rate": {
-          "mediana": 51.5,
-          "n": 6
+          "mediana": 50.7,
+          "n": 5
         }
       }
     },
@@ -9462,7 +9630,7 @@
       "interpretacao": "amostra pequena",
       "indicadores": {
         "shares_per_1000_reached": {
-          "mediana": 3.12,
+          "mediana": 2.44,
           "n": 4
         },
         "likes_per_1000_reached": {
@@ -9474,11 +9642,11 @@
           "n": 4
         },
         "ig_reels_avg_watch_time": {
-          "mediana": 8469.5,
+          "mediana": 8350.0,
           "n": 4
         },
         "reels_skip_rate": {
-          "mediana": 50.6,
+          "mediana": 50.55,
           "n": 4
         }
       }
@@ -9539,6 +9707,36 @@
         },
         "reels_skip_rate": {
           "mediana": 46,
+          "n": 1
+        }
+      }
+    },
+    {
+      "tema": "temperatura",
+      "formato": "manha_sulflu_detalhado",
+      "turno": "manha",
+      "janela": "24h",
+      "amostra": 1,
+      "interpretacao": "amostra pequena",
+      "indicadores": {
+        "shares_per_1000_reached": {
+          "mediana": 15.2,
+          "n": 1
+        },
+        "likes_per_1000_reached": {
+          "mediana": 15.2,
+          "n": 1
+        },
+        "saved_per_1000_reached": {
+          "mediana": 3.04,
+          "n": 1
+        },
+        "ig_reels_avg_watch_time": {
+          "mediana": 6886,
+          "n": 1
+        },
+        "reels_skip_rate": {
+          "mediana": 54.2,
           "n": 1
         }
       }
