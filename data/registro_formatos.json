@@ -1820,5 +1820,31 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "18070479710536489",
     "publicado_em_utc": "2026-12-23T09:00:54.324478+00:00"
+  },
+  {
+    "formato": "amanha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Amanhã no Sul Fluminense: sensação de até 40 graus. A temperatura fica parecida com a de hoje.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Amanhã no Sul Fluminense: sensação de até 40 graus. A temperatura fica parecida com a de hoje.",
+      "tema": "calor",
+      "turno": "noite"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Barra do Piraí",
+    "bairro_destaque": "Muqueca",
+    "cidade_maior_chuva": null,
+    "bairro_maior_chuva": null,
+    "maior_chuva_mm": 0.1,
+    "temperatura_destaque": 34,
+    "dia_previsao": "2026-12-24",
+    "quando": "amanhã",
+    "cta": "Comente sua cidade que a gente responde.",
+    "horario_brt": "18:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "18159060697548615",
+    "publicado_em_utc": "2026-12-23T21:00:48.994691+00:00"
   }
 ]
