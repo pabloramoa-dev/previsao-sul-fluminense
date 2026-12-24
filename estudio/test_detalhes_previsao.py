@@ -74,7 +74,7 @@ class DetalhesTest(unittest.TestCase):
                 self.assertIn("Valença", legenda)
                 self.assertIn("Open-Meteo", legenda)
                 self.assertIn("Siga @previsaosulflu", legenda)
-                self.assertEqual(batidas[-1]["fala"], "Comente sua cidade que a gente responde.")
+                self.assertEqual(batidas[-1]["fala"], "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.")
 
     def test_cidades_separadas_valenca_alerta_e_cta(self):
         cidades=[dict(nome=n,min=20,max=31.3,chuva_mm=2,cond='chuva',**detalhes(resposta(),1)) for n,_,_ in coleta.CIDADES]

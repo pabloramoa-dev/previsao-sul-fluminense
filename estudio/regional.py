@@ -118,7 +118,7 @@ def gancho_rotativo(locs, data, quando, *, ancora=None, canal=""):
     return gancho_info(locs, data, quando, ancora=ancora, canal=canal)["fala"]
 
 
-CTA_PREVISAO = "Comente sua cidade que a gente responde."   # boletim útil (10/12/2026): CTA curto
+CTA_PREVISAO = "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada."   # fala final da rede (24/12/2026)
 
 
 def engajamento_rotativo(data, quando, local="", canal=""):
@@ -287,7 +287,7 @@ def preparar_boletim(dia, personagem, destino):
         batida("frase", abertura),
         *[batida("resumo", fala, cidades=cidades, titulo="CHUVA E TEMPERATURA") for fala in falas],
         batida("frase", frase_chuva),
-        batida("cta", chamada, chamada="COMENTE SUA CIDADE"),
+        batida("cta", chamada, chamada="DIGITE SUA CIDADE"),
     ]
     bloco = {"date": dia["data"], "locations": [
         {"max_c": c["max"], "rain_mm": c.get("chuva_mm", 0)} for c in cidades

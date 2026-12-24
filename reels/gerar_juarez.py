@@ -171,7 +171,7 @@ CTA_IMPAR = ("Salva aí, pra conferir depois.",
 # "não ser pego de surpresa" fecha o argumento do canal inteiro: o Juarez é um
 # plantão, e a razão de seguir um plantão é não ser pego de surpresa. Por isso
 # ele vem DEPOIS do pedido do dia, e não no lugar dele.
-FECHO_CANAL = ("Digite aqui o nome da sua cidade que eu te falo a previsão atualizada.",
+FECHO_CANAL = ("Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
                "COMENTE SUA CIDADE", "Previsão atualizada")
 
 

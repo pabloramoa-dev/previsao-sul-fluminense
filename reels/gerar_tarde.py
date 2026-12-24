@@ -380,7 +380,7 @@ def montar_roteiro(d):
     add(f"{rnd.choice(FECHOS)} {rnd.choice(PASSAGEM)}",
         "Amanhã cedo o velho confirma.",
         tipo="fecho", texto="AMANHÃ VOCÊ JÁ SABE")
-    add("Digite aqui o nome da sua cidade que eu te falo a previsão atualizada.", tipo="cta", chamada="COMENTE SUA CIDADE",
+    add("Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.", tipo="cta", chamada="COMENTE SUA CIDADE",
         sub="Previsão atualizada")
     return batidas
 
