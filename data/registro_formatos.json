@@ -1872,5 +1872,31 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "18137370913786290",
     "publicado_em_utc": "2026-12-24T09:00:39.727313+00:00"
+  },
+  {
+    "formato": "amanha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Amanhã no Sul Fluminense: sensação de até 43 graus. A temperatura fica parecida com a de hoje.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Amanhã no Sul Fluminense: sensação de até 43 graus. A temperatura fica parecida com a de hoje.",
+      "tema": "calor",
+      "turno": "noite"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Itatiaia",
+    "bairro_destaque": "Vila Odete",
+    "cidade_maior_chuva": null,
+    "bairro_maior_chuva": null,
+    "maior_chuva_mm": 0.1,
+    "temperatura_destaque": 35,
+    "dia_previsao": "2026-12-25",
+    "quando": "amanhã",
+    "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+    "horario_brt": "18:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "18112722398138776",
+    "publicado_em_utc": "2026-12-24T21:00:45.275576+00:00"
   }
 ]
