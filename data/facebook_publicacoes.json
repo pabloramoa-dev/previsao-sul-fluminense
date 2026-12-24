@@ -301,10 +301,12 @@
   "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|reel|boletim-bira-2026-12-24": {
     "attempts": 1,
     "caption_sha": "d1c86eb49069cfc6",
+    "confirmed_at": "2026-12-24T09:18:11-03:00",
     "error": "confirmação: ID/PARÂMETRO: HTTP 400 code=100 sub=33 GraphMethodException: Unsupported get request. Object with ID '4840864716187069' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
     "finish_sent": true,
     "page": "Previsão Sul Fluminense",
-    "status": "unknown",
+    "permalink": "/reel/4840864716187069/",
+    "status": "published",
     "updated_at": "2026-12-24T09:16:47-03:00",
     "video_id": "4840864716187069",
     "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/boletim-bira-51543531935/REEL.mp4"
