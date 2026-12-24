@@ -195,3 +195,34 @@ def test_trava_aceita_nome_antigo_durante_troca(env, monkeypatch):
     with pytest.raises(fb.FacebookError):
         fb.run("reel", "u", "c", "k2", repo="r", state_path=env,
                client=client(FakeMeta(name="Previsão RJ")))
+
+
+class MetaUsuarioDoSistema(FakeMeta):
+    """/me só é a Página quando a chamada usa o token da própria Página."""
+
+    def __init__(self, tem_acesso=True, **kw):
+        super().__init__(**kw)
+        self.tem_acesso = tem_acesso
+
+    def request(self, method, url, timeout=None, params=None, data=None, headers=None):
+        tag, p = url.rsplit("/", 1)[-1], dict(params or {})
+        if method == "GET" and tag == "me" and p.get("access_token") != "TOKEN_DA_PAGINA":
+            return FakeResp(200, {"id": "999", "name": "bot"})
+        if method == "GET" and "access_token" in str(p.get("fields")):
+            return FakeResp(200, {"id": self.page_id, **({"access_token": "TOKEN_DA_PAGINA"} if self.tem_acesso else {})})
+        return super().request(method, url, timeout, params, data, headers)
+
+
+def test_token_de_usuario_do_sistema_vira_token_da_pagina(env):
+    meta = MetaUsuarioDoSistema()
+    e = fb.run("reel", "u", "c", "k", repo="r", state_path=env, client=client(meta), confirm_every=0)
+    assert e["status"] == "published"
+    envios = [c for c in meta.calls if c[0] == "POST" and "rupload" not in c[1]]
+    assert envios and all(c[2]["access_token"] == "TOKEN_DA_PAGINA" for c in envios)
+
+
+def test_usuario_do_sistema_sem_a_pagina_e_bloqueado(env):
+    with pytest.raises(fb.FacebookError) as exc:
+        fb.run("reel", "u", "c", "k", repo="r", state_path=env,
+               client=client(MetaUsuarioDoSistema(tem_acesso=False)))
+    assert exc.value.kind == "destination"
