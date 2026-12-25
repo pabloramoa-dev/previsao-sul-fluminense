@@ -1924,5 +1924,31 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "17948658729091032",
     "publicado_em_utc": "2026-12-25T09:00:48.249163+00:00"
+  },
+  {
+    "formato": "amanha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Amanhã no Sul Fluminense: sensação de até 45 graus. A temperatura fica parecida com a de hoje.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Amanhã no Sul Fluminense: sensação de até 45 graus. A temperatura fica parecida com a de hoje.",
+      "tema": "calor",
+      "turno": "noite"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Valença",
+    "bairro_destaque": "Barão de Juparanã",
+    "cidade_maior_chuva": null,
+    "bairro_maior_chuva": null,
+    "maior_chuva_mm": 0.8,
+    "temperatura_destaque": 33,
+    "dia_previsao": "2026-12-26",
+    "quando": "amanhã",
+    "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+    "horario_brt": "18:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "18115805837305575",
+    "publicado_em_utc": "2026-12-25T21:00:48.680278+00:00"
   }
 ]
