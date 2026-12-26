@@ -1976,5 +1976,31 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "17914122813325780",
     "publicado_em_utc": "2026-12-26T00:56:51.833357+00:00"
+  },
+  {
+    "formato": "manha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Hoje no Sul Fluminense: sensação de até 43 graus e chuva à tarde.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Hoje no Sul Fluminense: sensação de até 43 graus e chuva à tarde.",
+      "tema": "calor",
+      "turno": "manha"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Porto Real",
+    "bairro_destaque": "Bulhões",
+    "cidade_maior_chuva": "Volta Redonda",
+    "bairro_maior_chuva": "Vila Mury",
+    "maior_chuva_mm": 1.2,
+    "temperatura_destaque": 36,
+    "dia_previsao": "2026-12-26",
+    "quando": "hoje",
+    "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "17877903759640737",
+    "publicado_em_utc": "2026-12-26T09:00:55.363346+00:00"
   }
 ]
