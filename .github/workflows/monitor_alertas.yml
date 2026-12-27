@@ -97,6 +97,7 @@ jobs:
           git apply ../estudio/regional.patch
           git apply ../estudio/vozes.patch
           python ../estudio/aplicar_pronuncia_horas.py
+          python ../estudio/corrigir_bracos.py .
           cp ../estudio/alerta_regional.py hyperframes/regional.py
           cp ../padrao_alertas.py padrao_alertas.py
           python -c "from padrao_alertas import icone_tempo, tema_visual; assert '<svg' in icone_tempo('chuva', 92); assert tema_visual({'dados': {'titulo': 'Granizo'}}) == 'granizo'"

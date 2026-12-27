@@ -65,6 +65,7 @@ jobs:
           git apply ../estudio/bairros_visual.patch
           git apply ../estudio/vozes.patch
           python ../estudio/aplicar_pronuncia_horas.py
+          python ../estudio/corrigir_bracos.py .
           cp ../coleta-rj/hyperframes/serra_araras_semanal.py hyperframes/
           python - <<'PY'
           from pathlib import Path

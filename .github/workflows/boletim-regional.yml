@@ -45,6 +45,7 @@ jobs:
           python ../estudio/aplicar_mapa.py .
           python ../estudio/aplicar_detalhes.py .
           python ../estudio/aplicar_alerta.py .
+          python ../estudio/corrigir_bracos.py .
           # O acabamento pode acelerar o vídeo até 1,4x: 32 px/s vira no máximo 44,8 px/s.
           python - <<'PY'
           from pathlib import Path
