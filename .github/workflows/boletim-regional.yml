@@ -44,6 +44,7 @@ jobs:
           python -m unittest discover -s ../estudio -p test_mapa_visual.py
           python ../estudio/aplicar_mapa.py .
           python ../estudio/aplicar_detalhes.py .
+          python ../estudio/aplicar_alerta.py .
           # O acabamento pode acelerar o vídeo até 1,4x: 32 px/s vira no máximo 44,8 px/s.
           python - <<'PY'
           from pathlib import Path
@@ -98,6 +99,9 @@ jobs:
           formato=rio_antes_de_sair
           if [[ "$PERSONAGEM" == bia ]]; then quando=amanha; formato=amanha_no_rio; fi
           python reels/coletar_tempo.py --quando "$quando" --saida "$RUNNER_TEMP/dia.json"
+          if [[ "$PERSONAGEM" == bia ]]; then   # falha do INMET não para o Reel: sai sem o bloco de alerta
+            timeout 480 python fontes_reserva.py -- alerta_amanha "$RUNNER_TEMP/dia.json" || echo "::warning::INMET indisponível; Reel sem o bloco de alerta"
+          fi
           PYTHONPATH="$GITHUB_WORKSPACE/reels" python motor/hyperframes/gerar_hf.py --snapshot "$RUNNER_TEMP/dia.json" --personagem "$PERSONAGEM" --format "$formato" --out "$GITHUB_WORKSPACE/saida/REEL.mp4"
       - name: Validar até 120s, abertura com cidade e capa segura
         if: steps.trava_turno.outputs.pular != 'true'

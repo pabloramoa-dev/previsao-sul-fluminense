@@ -161,6 +161,28 @@ def escolher_destaque(cidades, data_publicacao=None, personagem="bira"):
                 escolhidas.append(dict(c, vento_kmh=c.get("rajada_kmh")))
     return escolhidas
 
+def aviso_de_amanha(dia):
+    """Aviso do INMET gravado no dia.json pelo passo alerta_amanha. Sem ele ou com erro: boletim normal."""
+    dados = dia.get("alerta_amanha") or {}
+    if not dados.get("data") or dados["data"] != str(dia["data"])[:10]:
+        return None
+    try:
+        from datetime import timedelta
+        import alerta_amanha as am
+        # Pico só com a chuva de amanhã (o aviso pode começar hoje).
+        ini = datetime.fromisoformat(dados["data"]).replace(tzinfo=TZ)
+        locais = [{"name": n, "latitude": la, "longitude": lo} for n, la, lo in CIDADES]
+        for a in dados.get("graves") or []:
+            recorte = dict(a, inicio=max(datetime.fromisoformat(a["inicio"]), ini).isoformat(),
+                           fim=min(datetime.fromisoformat(a["fim"]), ini + timedelta(days=1)).isoformat())
+            pico = am.pico_dos_modelos([recorte], datetime.now(TZ), locais)[0].get("pico")
+            if pico:
+                a["pico"] = pico
+    except Exception as exc:
+        print("[alerta_amanha] pico não estimado:", repr(exc))
+    return {"forecast": {"tomorrow": {"date": dia["data"]}}, "alerta_amanha": dados}
+
+
 def preparar_boletim(dia, personagem, destino):
     destino = Path(destino)
     destino.mkdir(parents=True, exist_ok=True)
@@ -289,6 +311,21 @@ def preparar_boletim(dia, personagem, destino):
         batida("frase", frase_chuva),
         batida("cta", chamada, chamada="DIGITE SUA CIDADE"),
     ]
+    # Aviso do INMET para amanhã: o Reel das 18h abre com ele.
+    aviso = None if manha else aviso_de_amanha(dia)
+    com_alerta = False
+    if aviso:
+        try:
+            from alerta_completo import abrir_noite
+            # O que sai antes se o vídeo passar de 60 s (limite do Story): a dica e o detalhe de cada
+            # cidade (que está no quadro). A abertura fica: é ela que compara amanhã com hoje.
+            batidas[-2]["dados"]["ordem_corte"], batidas[0]["dados"]["ordem_corte"] = 1, 5
+            for b, c in zip([b for b in batidas if b["tipo"] == "resumo"], cidades):
+                b["dados"]["fala_curta"] = f"{c['nome']}: máxima de {num2words(round(c['max']), lang='pt_BR')} graus."
+            batidas = abrir_noite(batidas, aviso)
+            com_alerta = batidas[0]["tipo"] == "alerta"
+        except Exception as exc:
+            print("[alerta_amanha] bloco não aplicado:", repr(exc))
     bloco = {"date": dia["data"], "locations": [
         {"max_c": c["max"], "rain_mm": c.get("chuva_mm", 0)} for c in cidades
     ]}
@@ -340,7 +377,13 @@ def preparar_boletim(dia, personagem, destino):
         if fonte in ("open-meteo", "met.no"):
             legenda += ["", "📊 Fonte dos dados: " + ("Open-Meteo" if fonte == "open-meteo" else "MET Norway (met.no)")]
         legenda += ["", "Siga @previsaosulflu para acompanhar a previsão atualizada."]
-    (destino / "LEGENDA.txt").write_text("\n".join(legenda) + "\n", encoding="utf-8")
+    texto_legenda = "\n".join(legenda) + "\n"
+    try:   # bloco do aviso no topo (só às 18h) e legenda sem emojis
+        from alerta_completo import legenda_noite
+        texto_legenda = legenda_noite(texto_legenda, aviso).rstrip() + "\n"
+    except Exception as exc:
+        print("[alerta_amanha] legenda sem o bloco de alerta:", repr(exc))
+    (destino / "LEGENDA.txt").write_text(texto_legenda, encoding="utf-8")
     ficha = {
         "formato": "manha_sulflu_detalhado" if manha else "amanha_sulflu_detalhado",
         "versao_detalhes": 1,
@@ -349,6 +392,7 @@ def preparar_boletim(dia, personagem, destino):
                      "tema": "chuva" if fortes else info["tema"],
                      "turno": "manha" if manha else "noite"},
         "alerta_chuva_24h": bool(fortes),
+        "abre_com_alerta": com_alerta,
         "localidades_alerta": [c["nome"] for c in fortes],
         "cidade_destaque": destaque["nome"],
         "bairro_destaque": bairro,

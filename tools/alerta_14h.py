@@ -150,6 +150,8 @@ def verificar(agora=None):
             if pendentes and pendentes <= {a['chave'] for a in novos}:
                 novos = [a for a in novos if a['chave'] in pendentes]
                 break
+        from alerta_amanha import completar      # opcional: sem ele o alerta sai igual
+        novos = completar(novos, agora, [{'name': c['nome'], 'latitude': c['lat'], 'longitude': c['lon']} for c in CIDADES])
         chaves = sorted(a['chave'] for a in novos)
         chave = 'alerta-diario-' + agora.astimezone(TZ).date().isoformat()
         eventos = [dict(tipo=a['tipo'], local=a['cidades'][0], inicio=a['inicio'],

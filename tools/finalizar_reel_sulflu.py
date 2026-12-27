@@ -55,6 +55,8 @@ def finalizar(video, metadata):
         fx = [f"setpts=(PTS-STARTPTS)/{fator:.5f}", "fps=30"]
         if extensao > 0:
             fx.append(f"tpad=stop_mode=clone:stop_duration={extensao:.3f}")
+        if info.get("abre_com_alerta"):      # a tela já abre com o painel do aviso do INMET
+            return ",".join(fx)
         fx += [
             f"drawbox=x=64:y=320:w=952:h=338:color={fundo}@0.92:t=fill:enable='lt(t,3.6)'",
             f"drawtext=fontfile={fonte}:textfile={titulo}:fontcolor=white:fontsize={45 if alerta else 57}:x=90:y=365:enable='lt(t,3.6)'",
@@ -79,7 +81,7 @@ def finalizar(video, metadata):
     if not 20 <= final <= 120.05:
         raise ValueError(f"Reel fora de 20–120 segundos: {final:.2f}s")
     cap = video.with_name("CAPA.jpg")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.35",
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.6" if info.get("abre_com_alerta") else "0.35",
                     "-i", str(video), "-frames:v", "1", "-q:v", "3", str(cap)], check=True)
     resolucao = cmd("ffprobe", "-v", "error", "-select_streams", "v:0",
                     "-show_entries", "stream=width,height", "-of", "csv=p=0",
