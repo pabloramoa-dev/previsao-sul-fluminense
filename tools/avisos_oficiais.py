@@ -69,7 +69,7 @@ def ler_cap(conteudo, cidades, agora):
         locais=municipios(params.get('Municipios',''),cidades)
         if not locais: continue
         evento=normalizar(dado('event'))
-        tipo={'TEMPESTADE':'temporal','CHUVAS INTENSAS':'chuva','CHUVA INTENSA':'chuva','TORNADO':'tornado','INUNDACAO':'inundacao','ENXURRADA':'enxurrada','ALAGAMENTO':'alagamento','ACUMULADO DE CHUVA':'chuva','VENDAVAL':'vento','GRANIZO':'granizo', 'CICLONE':'ciclone', 'CICLONE EXTRATROPICAL':'ciclone', 'CICLONE TROPICAL':'ciclone', 'CICLONE SUBTROPICAL':'ciclone'}.get(evento)
+        tipo={'ONDA DE CALOR':'calor','TEMPESTADE':'temporal','CHUVAS INTENSAS':'chuva','CHUVA INTENSA':'chuva','TORNADO':'tornado','INUNDACAO':'inundacao','ENXURRADA':'enxurrada','ALAGAMENTO':'alagamento','ACUMULADO DE CHUVA':'chuva','VENDAVAL':'vento','GRANIZO':'granizo', 'CICLONE':'ciclone', 'CICLONE EXTRATROPICAL':'ciclone', 'CICLONE TROPICAL':'ciclone', 'CICLONE SUBTROPICAL':'ciclone'}.get(evento)
         if not tipo: continue
         link=dado('web')
         if urlparse(link).hostname != 'avisos.inmet.gov.br': continue

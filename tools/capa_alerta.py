@@ -37,7 +37,7 @@ def detalhes(rel):
         if not avisos or any(a.get("fonte") not in ("Defesa Civil", "INMET") or not a.get("cidades") for a in avisos):
             raise ValueError("Aviso oficial inválido")
         a = avisos[0]
-        titulo = {"chuva":"CHUVA INTENSA", "temporal":"TEMPORAL", "inundacao":"INUNDAÇÃO",
+        titulo = {"calor":"ONDA DE CALOR", "chuva":"CHUVA INTENSA", "temporal":"TEMPORAL", "inundacao":"INUNDAÇÃO",
                   "alagamento":"ALAGAMENTO", "enxurrada":"ENXURRADA", "deslizamento":"DESLIZAMENTO",
                   "tornado":"TORNADO", "vento":"VENTOS FORTES", "granizo":"GRANIZO", "ciclone":"CICLONE"}.get(a["tipo"], "RISCO OFICIAL")
         if a.get("observacao_painel"):
