@@ -2054,5 +2054,31 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "18116012708363831",
     "publicado_em_utc": "2026-12-27T00:25:56.084512+00:00"
+  },
+  {
+    "formato": "manha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Hoje no Sul Fluminense: sensação de até 40 graus e chuva à tarde.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Hoje no Sul Fluminense: sensação de até 40 graus e chuva à tarde.",
+      "tema": "calor",
+      "turno": "manha"
+    },
+    "alerta_chuva_24h": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Rio Claro",
+    "bairro_destaque": "Getulândia",
+    "cidade_maior_chuva": "Barra Mansa",
+    "bairro_maior_chuva": "Cotiara",
+    "maior_chuva_mm": 5.0,
+    "temperatura_destaque": 34,
+    "dia_previsao": "2026-12-27",
+    "quando": "hoje",
+    "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "17916595725306209",
+    "publicado_em_utc": "2026-12-27T09:01:09.992690+00:00"
   }
 ]
