@@ -2107,5 +2107,32 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "18117811834886784",
     "publicado_em_utc": "2026-12-27T21:01:10.670053+00:00"
+  },
+  {
+    "formato": "manha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Hoje no Sul Fluminense: sensação de até 38 graus e chuva pela manhã.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Hoje no Sul Fluminense: sensação de até 38 graus e chuva pela manhã.",
+      "tema": "temperatura",
+      "turno": "manha"
+    },
+    "alerta_chuva_24h": false,
+    "abre_com_alerta": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Barra do Piraí",
+    "bairro_destaque": "Maracanã",
+    "cidade_maior_chuva": "Piraí",
+    "bairro_maior_chuva": "Ribeirão das Lajes",
+    "maior_chuva_mm": 4.6,
+    "temperatura_destaque": 32,
+    "dia_previsao": "2026-12-28",
+    "quando": "hoje",
+    "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "18083587415753981",
+    "publicado_em_utc": "2026-12-28T09:00:43.055420+00:00"
   }
 ]
