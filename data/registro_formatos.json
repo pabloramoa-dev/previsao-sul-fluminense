@@ -2134,5 +2134,32 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "18083587415753981",
     "publicado_em_utc": "2026-12-28T09:00:43.055420+00:00"
+  },
+  {
+    "formato": "amanha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Amanhã no Sul Fluminense: sensação de até 41 graus. Em relação a hoje, fica mais quente: as máximas sobem cerca de 2 graus.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Amanhã no Sul Fluminense: sensação de até 41 graus. Em relação a hoje, fica mais quente: as máximas sobem cerca de 2 graus.",
+      "tema": "calor",
+      "turno": "noite"
+    },
+    "alerta_chuva_24h": false,
+    "abre_com_alerta": true,
+    "localidades_alerta": [],
+    "cidade_destaque": "Barra Mansa",
+    "bairro_destaque": "Centro",
+    "cidade_maior_chuva": null,
+    "bairro_maior_chuva": null,
+    "maior_chuva_mm": 0.4,
+    "temperatura_destaque": 36,
+    "dia_previsao": "2026-12-29",
+    "quando": "amanhã",
+    "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+    "horario_brt": "18:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "18113640242208025",
+    "publicado_em_utc": "2026-12-28T21:01:18.058958+00:00"
   }
 ]
