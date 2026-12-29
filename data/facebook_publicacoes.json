@@ -23,6 +23,18 @@
     "video_id": "2274232593503000",
     "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/alerta-sulflu-alerta-diario-2026-12-28/ALERTA.mp4"
   },
+  "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|reel|alerta-diario-2026-12-29": {
+    "attempts": 1,
+    "caption_sha": "caa6131d61438c14",
+    "finish_sent": true,
+    "page": "Previsão Sul Fluminense",
+    "permalink": "/reel/1452466289998223/",
+    "published_at": "2026-12-29T19:49:01-03:00",
+    "status": "published",
+    "updated_at": "2026-12-29T19:49:01-03:00",
+    "video_id": "1452466289998223",
+    "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/alerta-sulflu-alerta-diario-2026-12-29/ALERTA.mp4"
+  },
   "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|reel|boletim-bia-2026-11-30": {
     "attempts": 1,
     "caption_sha": "abe49a83a17496a7",
@@ -767,6 +779,19 @@
     "updated_at": "2026-12-28T22:07:48-03:00",
     "video_id": "1620651330080457",
     "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/alerta-sulflu-alerta-diario-2026-12-28/ALERTA.mp4"
+  },
+  "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|story|alerta-diario-2026-12-29": {
+    "attempts": 1,
+    "caption_sha": "caa6131d61438c14",
+    "finish_sent": true,
+    "page": "Previsão Sul Fluminense",
+    "permalink": "/122145844041359388/videos/1363869029198511",
+    "post_id": "4898798967073196",
+    "published_at": "2026-12-29T19:49:14-03:00",
+    "status": "published",
+    "updated_at": "2026-12-29T19:49:14-03:00",
+    "video_id": "1363869029198511",
+    "video_url": "https://github.com/pabloramoa-dev/previsao-sul-fluminense/releases/download/alerta-sulflu-alerta-diario-2026-12-29/ALERTA.mp4"
   },
   "pabloramoa-dev/previsao-sul-fluminense|facebook|1212340675293455|story|boletim-bia-2026-11-30": {
     "attempts": 1,
