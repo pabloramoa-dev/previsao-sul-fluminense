@@ -70,15 +70,15 @@ GANCHOS = {
         "sol": "Sol de rachar de novo. Alguém avisa esse céu que já deu.",
         "nublado": "Nublado. Nem chove, nem faz sol. Só enrola.",
         "chuva": "Vai chover. Depois não venham dizer que eu não avisei.",
-        "tempestade": "Temporal à vista. Guardem o que voa.",
-        "frio": "Frio de doer o osso. Casaco, e não é sugestão.",
+        "tempestade": "Temporal previsto para a região.",
+        "frio": "Frio de doer o osso hoje.",
     },
     "maria": {
-        "sol": "Amanhã tem sol, meus queridos. Já deixa o protetor na bolsa.",
+        "sol": "Amanhã tem sol, meus queridos.",
         "nublado": "Amanhã vem encoberto. Nada demais, mas não conta com sol.",
-        "chuva": "Amanhã chove. Deixa o guarda-chuva na porta hoje à noite.",
-        "tempestade": "Amanhã vem temporal. Guarda o que voa antes de dormir.",
-        "frio": "Amanhã amanhece frio. Separa o casaco hoje, meu bem.",
+        "chuva": "Amanhã chove na região.",
+        "tempestade": "Amanhã há previsão de temporal.",
+        "frio": "Amanhã amanhece frio, meu bem.",
     },
     # O Juarez fala como quem lê um boletim: frase curta, sem opinião e sem
     # carinho. Os ganchos DELE não podem repetir os do velho, porque a primeira
