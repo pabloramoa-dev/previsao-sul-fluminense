@@ -327,8 +327,8 @@ def montar_roteiro(d):
     add(fala_g, num_g, tipo="gancho", numero=num_g,
         sub=sub_g, cor="alerta" if modo == "alerta" else cor_g, modo=modo)
 
-    add(rnd.choice(ABERTURAS))
-    add(rnd.choice(CITA_VELHO))
+    add("Previsão para amanhã na região.")
+    add("Veja as temperaturas por cidade.")
 
     # --- 2. AS CINCO PRINCIPAIS: mínima e máxima de amanhã ---
     # A batida que faltava. Até 2026-08-22 este roteiro lia só `cid[0]` do
@@ -353,10 +353,6 @@ def montar_roteiro(d):
             f"Amanhã: {principal['min']}° / {principal['max']}°",
             tipo="cidade", cidade=principal)
 
-    # --- 3. o que separar hoje à noite (o bloco útil, no lugar do varal) ---
-    cartaz, fala = o_que_separar(cid, d.get("uv_max"), d.get("umidade_min"))
-    add(fala, fala, tipo="preparar", cartaz=cartaz, acao="apontar")
-
     # --- 4. sensação térmica ---
     real, sente = principal["max"], d.get("sensacao_max", principal["max"])
     if abs(real - sente) >= 2:
@@ -365,19 +361,8 @@ def montar_roteiro(d):
             f"Termômetro {real}°, você sente {sente}°.",
             tipo="sensacao", real=real, sente=sente)
 
-    # --- 5. UV ---
-    # Não entra em dia de chuva: "leve guarda-chuva" seguido de "passe protetor
-    # e chapéu" no mesmo vídeo é a contradição mais fácil de cometer aqui. E
-    # abaixo de 3 o índice não pede nada de ninguém, só ocupa uma batida.
-    uv = d.get("uv_max")
-    if uv and uv >= 3 and not any(chove_de_verdade(c) for c in cid):
-        add(f"O sol de amanhã vem no índice {num_extenso(round(uv))}. "
-            f"{aviso_uv(uv).capitalize()}.",
-            f"UV {round(uv)} — {aviso_uv(uv)}",
-            tipo="uv", uv=round(uv), aviso=aviso_uv(uv))
-
     # --- fecho: despedida dela + passagem de bastão pro velho ---
-    add(f"{rnd.choice(FECHOS)} {rnd.choice(PASSAGEM)}",
+    add("Até amanhã na próxima previsão.",
         "Amanhã cedo o velho confirma.",
         tipo="fecho", texto="AMANHÃ VOCÊ JÁ SABE")
     add("Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.", tipo="cta", chamada="COMENTE SUA CIDADE",

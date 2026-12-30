@@ -114,7 +114,7 @@ checar("gancho em modo rotina", b[0]["dados"]["modo"], "rotina")
 checar("cor do gancho intacta", b[0]["dados"]["cor"], "normal")
 bt = T.montar_roteiro(COMUM)
 checar("mesma sequência de batidas (tarde)", [x["tipo"] for x in bt],
-       ["gancho", "nenhum", "nenhum", "resumo", "preparar", "sensacao", "uv",
+       ["gancho", "nenhum", "nenhum", "resumo", "sensacao",
         "fecho", "cta"])
 checar("gancho da tarde em modo rotina", bt[0]["dados"]["modo"], "rotina")
 

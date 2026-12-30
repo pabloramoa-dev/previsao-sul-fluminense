@@ -708,10 +708,13 @@ def montar_roteiro(dados):
         sub=sub_g, cor="alerta" if modo == "alerta" else cor_g,
         modo=modo, manchete=texto_manchete)
 
-    add(rnd.choice(ABERTURAS))
+    add("Previsão de hoje para a região.")
 
     cond = refinar_cond(principal, dados.get("umidade_min"))
-    add(rnd.choice(RESMUNGO.get(cond, RESMUNGO["sol"])))
+    add({"sol": "Predomínio de sol.", "nublado": "Tempo nublado.", "chuva": "Chuva prevista.",
+         "tempestade": "Há risco de tempestade.", "frio": "Temperaturas baixas.",
+         "calor": "Temperaturas elevadas.", "abafado": "Tempo abafado.",
+         "ameno": "Temperaturas amenas."}.get(cond, "Tempo variável."))
 
     # O RESUMO DAS CINCO — o corpo do vídeo.
     #
@@ -742,20 +745,19 @@ def montar_roteiro(dados):
     # depois do quadro, não antes: a piada da amplitude ("sobe quinze graus do
     # café ao almoço") só tem graça pra quem acabou de ver os dois números
     if principal["max"] - principal["min"] >= 12 and principal["min"] <= 15:
-        add(rnd.choice(AMPLITUDE), "Frio de rachar cedo, forno à tarde.",
+        add("A temperatura sobe bastante da manhã à tarde.", "Grande variação de temperatura.",
             tipo="amplitude", cidade=principal,
             acao="abanar" if principal["max"] >= 30 else None)
 
     u = dados.get("umidade_min")
     if u and u <= 40:
-        add(rnd.choice(UMIDADE).format(u=num_extenso(u)),
-            "Umidade despencando. Bebe água, criatura.",
-            tipo="umidade", umidade=u, acao="beber")
+        add(f"Umidade mínima de {num_extenso(u)} por cento.",
+            f"Umidade mínima: {u}%.", tipo="umidade", umidade=u)
 
     # mesma regra do resmungo (ver chove_de_verdade): ou o vídeo inteiro
     # promete chuva, ou o vídeo inteiro nega. Nunca os dois.
     if not any(chove_de_verdade(c) for c in cid):
-        add(rnd.choice(SEM_CHUVA), tipo="sem_chuva")
+        add("Sem chuva significativa prevista.", tipo="sem_chuva")
     else:
         pico = max(cid, key=lambda c: c.get("chuva_mm", 0))
         add(f"E chuva, viu. Até {num_extenso(round(pico['chuva_mm']))} "
@@ -763,7 +765,7 @@ def montar_roteiro(dados):
             f"Chuva: até {pico['chuva_mm']}mm em {pico['nome']}.",
             tipo="chuva", cidade=pico)
 
-    add(rnd.choice(FECHOS), tipo="fecho")
+    add("Até a próxima previsão.", tipo="fecho")
     add("Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.", tipo="cta", chamada="COMENTE SUA CIDADE",
         sub="Previsão atualizada")
     return batidas
