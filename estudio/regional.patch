@@ -92,7 +92,8 @@
 -  <div class="qd-head"><span>AS {len(cidades)} REGIÕES</span><span class="qd-cols"><b>MÍN</b><b>MÁX</b></span></div>
 +  <div class="qd-head"><span>AS {len(cidades)} CIDADES</span><span class="qd-cols"><b>MÍN</b><b>MÁX</b></span></div>
    {"".join(linhas)}
-   <div class="qd-dicas" data-qa-bounds="true">{esc(" · ".join(p.get("dicas_praticas", [])))}</div>
+-  <div class="qd-dicas" data-qa-bounds="true">{esc(" · ".join(p.get("dicas_praticas", [])))}</div>
++  <div class="qd-dicas" style="display:none"></div>
   </div>'''
 @@ -366,8 +348,8 @@
  def ticker(p):

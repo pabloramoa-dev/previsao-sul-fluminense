@@ -64,8 +64,7 @@ def caption_manha(data_extenso: str, cidades: list, pergunta: str) -> str:
     )
 
     aviso_chuva = (
-        f"\n\nAtenção: chance de chuva de até {prob:.0f}% na região. "
-        "Vale levar o guarda-chuva!" if prob >= 60 else ""
+        f"\n\nChance de chuva de até {prob:.0f}% na região." if prob >= 60 else ""
     )
 
     return (

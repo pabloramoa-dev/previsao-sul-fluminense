@@ -286,21 +286,15 @@ def preparar_boletim(dia, personagem, destino):
     tem_chuva = chuva_max >= 1.0
     mm = int(round(chuva_max))
     if fortes:
-        frase_chuva = "Evite áreas alagadas e acompanhe a Defesa Civil."
+        frase_chuva = f"Maior volume previsto: {volume} milímetros em 24 horas."
         texto_chuva = f"Grande volume previsto em {nomes}: até {volume} mm em 24 horas."
     elif tem_chuva:
-        # Boletim útil: no lugar do "bairro da vez", uma dica prática com a hora.
-        dicas = []
-        if calor_sens or t_max >= 32:
-            dicas.append("beba água")
-        dicas.append(f"leve guarda-chuva se for sair {periodo}" if periodo else "leve guarda-chuva")
-        frase_chuva = (" e ".join(dicas) + ".").capitalize()
+        frase_chuva = (f"Maior chuva em {pico['nome']}: {num2words(mm, lang='pt_BR')} milímetros"
+                       + (f", chuva {periodo}." if periodo else "."))
         texto_chuva = (f"Maior volume previsto: {pico['nome']}, cerca de {mm} mm"
                        + (f", chuva {periodo}." if periodo else "."))
     else:
         frase_chuva = "Sem chuva significativa prevista entre as cidades monitoradas."
-        if calor_sens or t_max >= 32:
-            frase_chuva += " Beba água e use protetor."
         texto_chuva = "Sem chuva significativa prevista entre as cidades monitoradas."
     if piloto_rj and not fortes and tem_chuva:
         frase_chuva = (f"Maior chuva em {pico['nome']}: "
