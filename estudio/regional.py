@@ -278,6 +278,10 @@ def preparar_boletim(dia, personagem, destino):
                     f"Grande volume de chuva {quando}: até {volume} milímetros em 24 horas.")
         if comp:
             abertura += " " + comp
+        # A chuva da cidade citada na abertura não é falada de novo no quadro.
+        for i, c in enumerate(cidades):
+            if c["nome"] in {f["nome"] for f in fortes[:2]} and c.get("chuva_fala"):
+                falas[i] = falas[i].replace(" " + c["chuva_fala"] + ".", "")
     bairro_chuva = bairro_do_dia(pico["nome"], data_publicacao, personagem)
     tem_chuva = chuva_max >= 1.0
     mm = int(round(chuva_max))
