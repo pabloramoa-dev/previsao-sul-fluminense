@@ -2242,5 +2242,65 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "18126742463583093",
     "publicado_em_utc": "2026-12-30T09:00:50.531985+00:00"
+  },
+  {
+    "formato": "amanha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Amanhã no Sul Fluminense: sensação de até 41 graus. A temperatura fica parecida com a de hoje.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Amanhã no Sul Fluminense: sensação de até 41 graus. A temperatura fica parecida com a de hoje.",
+      "tema": "calor",
+      "turno": "noite",
+      "aviso": {
+        "evento": "onda de calor",
+        "cor": "vermelho",
+        "faladas": [
+          "Volta Redonda",
+          "Barra Mansa",
+          "Resende"
+        ],
+        "cidades": [
+          "Angra dos Reis",
+          "Barra do Piraí",
+          "Barra Mansa",
+          "Comendador Levy Gasparian",
+          "Itatiaia",
+          "Mendes",
+          "Miguel Pereira",
+          "Paraíba do Sul",
+          "Paty do Alferes",
+          "Pinheiral",
+          "Piraí",
+          "Porto Real",
+          "Quatis",
+          "Resende",
+          "Rio Claro",
+          "Rio das Flores",
+          "Três Rios",
+          "Valença",
+          "Vassouras",
+          "Volta Redonda"
+        ],
+        "inicio": "2026-12-27T08:45:00-03:00",
+        "fim": "2027-01-02T23:59:00-03:00"
+      }
+    },
+    "alerta_chuva_24h": false,
+    "abre_com_alerta": true,
+    "localidades_alerta": [],
+    "cidade_destaque": "Resende",
+    "bairro_destaque": "Paraíso",
+    "cidade_maior_chuva": null,
+    "bairro_maior_chuva": null,
+    "maior_chuva_mm": 0.0,
+    "temperatura_destaque": 36,
+    "dia_previsao": "2026-12-31",
+    "quando": "amanhã",
+    "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+    "horario_brt": "18:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "18152134180575240",
+    "publicado_em_utc": "2026-12-30T21:01:22.035703+00:00"
   }
 ]
