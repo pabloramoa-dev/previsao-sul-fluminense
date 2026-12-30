@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 from datetime import datetime
+import localizacao_capital
 from tools.limite_diario import reservar, dia_local, conferir_dia, TZ
 from urllib.parse import urlsplit
 from tools.alerta_14h import validar
@@ -43,7 +44,7 @@ def publicar(rel, url, legenda, capa_url):
         if not recibo.get(chave):
             corpo = dict(media_type=tipo, video_url=url, access_token=token)
             if tipo == 'REELS': corpo.update(caption=legenda, share_to_feed='true',is_ai_generated='true', cover_url=capa_url)
-            recibo[chave] = _post(f'{uid}/media', corpo)['id']
+            recibo[chave] = localizacao_capital.criar(lambda c: _post(f'{uid}/media', c), corpo)['id']
             salvar()
         from reels.postar_reel import _get
         status = _get(recibo[chave], {'fields': 'status_code', 'access_token': token})

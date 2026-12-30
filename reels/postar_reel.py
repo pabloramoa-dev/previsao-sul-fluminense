@@ -44,6 +44,9 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import engajamento
+
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import localizacao_capital
 # O limiar de chuva mora no gerar_dia.py e é o MESMO que o vídeo usa. Importar
 # em vez de recopiar é o que impede a legenda de voltar a divergir do roteiro.
 from gerar_dia import chove_de_verdade, LIMIAR_CHUVA_MM
@@ -329,7 +332,8 @@ def publicar_com_retentativa(ig_user, cid, token, tentativas=2, espera=15):
 
 def criar_e_preparar(ig_user, corpo, token, video_local=None):
     """Fallback único para upload local após erro terminal ANTES de publicar."""
-    cid = str(_post(f"{ig_user}/media", corpo)["id"])
+    cid = str(localizacao_capital.criar(
+        lambda c: _post(f"{ig_user}/media", c), corpo)["id"])
     print(f"  container {cid}")
     try:
         esperar_container(cid, token)
