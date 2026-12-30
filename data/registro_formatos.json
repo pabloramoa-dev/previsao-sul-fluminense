@@ -2215,5 +2215,32 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "17967612498261070",
     "publicado_em_utc": "2026-12-29T21:01:21.769101+00:00"
+  },
+  {
+    "formato": "manha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Hoje no Sul Fluminense: calor forte, com até 37 graus.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Hoje no Sul Fluminense: calor forte, com até 37 graus.",
+      "tema": "calor",
+      "turno": "manha"
+    },
+    "alerta_chuva_24h": false,
+    "abre_com_alerta": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Valença",
+    "bairro_destaque": "Carambita",
+    "cidade_maior_chuva": null,
+    "bairro_maior_chuva": null,
+    "maior_chuva_mm": 0.0,
+    "temperatura_destaque": 31,
+    "dia_previsao": "2026-12-30",
+    "quando": "hoje",
+    "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "18126742463583093",
+    "publicado_em_utc": "2026-12-30T09:00:50.531985+00:00"
   }
 ]
