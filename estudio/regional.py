@@ -330,6 +330,20 @@ def preparar_boletim(dia, personagem, destino):
             com_alerta = batidas[0]["tipo"] == "alerta"
         except Exception as exc:
             print("[alerta_amanha] bloco não aplicado:", repr(exc))
+    # O alerta que abriu as 18h aconteceu? Diz logo depois do quadro (previsto_confirmado.py).
+    registro_previsto, confirmacao, pc = {}, None, None
+    try:
+        import os
+        import sys
+        for raiz in (os.environ.get("GITHUB_WORKSPACE"), str(Path(__file__).resolve().parents[1])):
+            if raiz and (Path(raiz) / "previsto_confirmado.py").exists() and raiz not in sys.path:
+                sys.path.append(raiz)
+        import previsto_confirmado as pc
+        confirmacao = pc.tentar("manha" if manha else "noite")
+        batidas = pc.inserir(batidas, confirmacao)
+        registro_previsto = pc.no_registro({}, batidas, aviso, confirmacao)
+    except Exception as exc:
+        print("[previsto] sem confirmação:", repr(exc))
     bloco = {"date": dia["data"], "locations": [
         {"max_c": c["max"], "rain_mm": c.get("chuva_mm", 0)} for c in cidades
     ]}
@@ -387,6 +401,8 @@ def preparar_boletim(dia, personagem, destino):
         texto_legenda = legenda_noite(texto_legenda, aviso).rstrip() + "\n"
     except Exception as exc:
         print("[alerta_amanha] legenda sem o bloco de alerta:", repr(exc))
+    if confirmacao:
+        texto_legenda = pc.na_legenda(texto_legenda, confirmacao)
     (destino / "LEGENDA.txt").write_text(texto_legenda, encoding="utf-8")
     ficha = {
         "formato": "manha_sulflu_detalhado" if manha else "amanha_sulflu_detalhado",
@@ -394,7 +410,7 @@ def preparar_boletim(dia, personagem, destino):
         "gancho": abertura,
         "retencao": {"versao": "gancho_factual_v2", "gancho": abertura,
                      "tema": "chuva" if fortes else info["tema"],
-                     "turno": "manha" if manha else "noite"},
+                     "turno": "manha" if manha else "noite", **registro_previsto},
         "alerta_chuva_24h": bool(fortes),
         "abre_com_alerta": com_alerta,
         "localidades_alerta": [c["nome"] for c in fortes],
