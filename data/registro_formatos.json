@@ -2302,5 +2302,32 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "18152134180575240",
     "publicado_em_utc": "2026-12-30T21:01:22.035703+00:00"
+  },
+  {
+    "formato": "manha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Hoje no Sul Fluminense: sensação de até 42 graus.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Hoje no Sul Fluminense: sensação de até 42 graus.",
+      "tema": "calor",
+      "turno": "manha"
+    },
+    "alerta_chuva_24h": false,
+    "abre_com_alerta": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Volta Redonda",
+    "bairro_destaque": "Aterrado",
+    "cidade_maior_chuva": null,
+    "bairro_maior_chuva": null,
+    "maior_chuva_mm": 0.1,
+    "temperatura_destaque": 38,
+    "dia_previsao": "2026-12-31",
+    "quando": "hoje",
+    "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "17925954036244387",
+    "publicado_em_utc": "2026-12-31T09:00:46.377193+00:00"
   }
 ]
