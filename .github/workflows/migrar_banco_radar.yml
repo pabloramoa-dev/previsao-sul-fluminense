@@ -1,0 +1,66 @@
+name: Banco do radar — copiar do Render para o Neon
+
+# Copia as tabelas do bot de DM (radar colaborativo e videos dos seguidores)
+# do banco gratis do Render, que para em 21/01/2027, para um banco novo.
+# So roda quando o Pablo aperta "Run workflow". Passo a passo: docs/BANCO_RADAR.md
+#
+# Secrets (o Pablo cria em Settings > Secrets and variables > Actions):
+#   RADAR_DB_ORIGEM  - "External Database URL" do previsaosulflu-radar no Render
+#   RADAR_DB_DESTINO - connection string do banco novo no Neon
+#
+# O log deste repositorio e publico: o script so mostra nomes de tabela e
+# contagens, nunca o conteudo. Nada e apagado no Render.
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "conferir (so conta e testa a conexao) ou copiar"
+        required: true
+        default: conferir
+        type: choice
+        options: [conferir, copiar]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: migrar-banco-radar
+  cancel-in-progress: false
+
+jobs:
+  migrar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ORIGEM: ${{ secrets.RADAR_DB_ORIGEM }}
+      DESTINO: ${{ secrets.RADAR_DB_DESTINO }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Conferir se os dois secrets existem
+        run: |
+          faltou=0
+          [ -n "$ORIGEM" ]  || { echo "::error::Falta o secret RADAR_DB_ORIGEM."; faltou=1; }
+          [ -n "$DESTINO" ] || { echo "::error::Falta o secret RADAR_DB_DESTINO."; faltou=1; }
+          exit $faltou
+
+      - name: Instalar o pg_dump da versao certa
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-common postgresql-common >/dev/null
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y >/dev/null
+          v_origem=$(psql "$ORIGEM" -XtAq -c "SHOW server_version_num")
+          v_destino=$(psql "$DESTINO" -XtAq -c "SHOW server_version_num")
+          m_origem=$((v_origem / 10000)); m_destino=$((v_destino / 10000))
+          echo "Postgres da origem: $m_origem | do destino: $m_destino"
+          if [ "$m_destino" -lt "$m_origem" ]; then
+            echo "::error::O banco novo (Postgres $m_destino) e mais antigo que o do Render ($m_origem). Crie o do Neon com a versao $m_origem ou maior."
+            exit 1
+          fi
+          sudo apt-get install -y -qq "postgresql-client-$m_origem" >/dev/null
+          echo "/usr/lib/postgresql/$m_origem/bin" >> "$GITHUB_PATH"
+
+      - name: ${{ inputs.modo }}
+        run: bash scripts/migrar_banco_radar.sh "${{ inputs.modo }}"
