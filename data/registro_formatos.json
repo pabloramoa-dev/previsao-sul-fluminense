@@ -2389,5 +2389,32 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "18104541620542074",
     "publicado_em_utc": "2026-12-31T21:01:20.785273+00:00"
+  },
+  {
+    "formato": "manha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Hoje no Sul Fluminense: sensação de até 40 graus e chuva pela manhã.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Hoje no Sul Fluminense: sensação de até 40 graus e chuva pela manhã.",
+      "tema": "chuva",
+      "turno": "manha"
+    },
+    "alerta_chuva_24h": false,
+    "abre_com_alerta": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Quatis",
+    "bairro_destaque": "Barrinha",
+    "cidade_maior_chuva": "Angra dos Reis",
+    "bairro_maior_chuva": "Balneário",
+    "maior_chuva_mm": 11.6,
+    "temperatura_destaque": 36,
+    "dia_previsao": "2027-01-01",
+    "quando": "hoje",
+    "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "18115645382250537",
+    "publicado_em_utc": "2027-01-01T09:00:46.737037+00:00"
   }
 ]
