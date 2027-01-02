@@ -24,7 +24,7 @@ def detalhes(resposta, indice):
         saida['periodos'] = totais
         saida['chuva_periodo'] = ' / '.join(ativos).upper() if ativos else 'SEM CHUVA SIGNIFICATIVA'
         prep={'madrugada':'de madrugada','manhã':'pela manhã','tarde':'à tarde','noite':'à noite'}
-        saida['chuva_fala'] = 'Chuva ' + ' e '.join(prep[n] for n in ativos) if ativos else 'Sem chuva significativa prevista'
+        saida['chuva_fala'] = 'Chuva ' + ' e '.join(filter(None, [', '.join(prep[n] for n in ativos[:-1]), prep[ativos[-1]]])) if ativos else 'Sem chuva significativa prevista'
     atual = daily['temperature_2m_max'][indice]
     anterior = daily['temperature_2m_max'][indice-1] if indice else resposta.get('max_ontem')
     if numero(atual) and numero(anterior):

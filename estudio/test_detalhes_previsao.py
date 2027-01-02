@@ -29,7 +29,7 @@ class DetalhesTest(unittest.TestCase):
         for h in (0,6,12,18):r['hourly']['precipitation'][24+h]=.5
         d=detalhes(r,1)
         self.assertEqual(d['chuva_periodo'],'MADRUGADA / MANHÃ / TARDE / NOITE')
-        self.assertIn('de madrugada',d['chuva_fala'])
+        self.assertEqual(d['chuva_fala'],'Chuva de madrugada, pela manhã, à tarde e à noite')
 
     def test_falta_nao_e_seco(self):
         for value in (None,float('nan'),float('inf'),-1):
