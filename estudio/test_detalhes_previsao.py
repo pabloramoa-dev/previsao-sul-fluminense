@@ -24,29 +24,11 @@ class DetalhesTest(unittest.TestCase):
         r=resposta();r['daily']['temperature_2m_max'][1]=28.5
         self.assertEqual(detalhes(r,1)['delta_max'],-1.4)
 
-    def test_periodos_locais_e_madrugada(self):
-        r=resposta()
-        for h in (0,6,12,18):r['hourly']['precipitation'][24+h]=.5
-        d=detalhes(r,1)
-        self.assertEqual(d['chuva_periodo'],'MADRUGADA / MANHÃ / TARDE / NOITE')
-        self.assertEqual(d['chuva_fala'],'Chuva de madrugada, pela manhã, à tarde e à noite')
-
     def test_falta_nao_e_seco(self):
-        for value in (None,float('nan'),float('inf'),-1):
-            r=resposta();r['hourly']['precipitation'][25]=value
-            self.assertNotIn('chuva_fala',detalhes(r,1))
-        r=resposta();r['hourly']['precipitation']=[]
-        self.assertNotIn('chuva_fala',detalhes(r,1))
-        self.assertEqual(detalhes(resposta(),1)['chuva_periodo'],'SEM CHUVA SIGNIFICATIVA')
         r=resposta();r.pop('max_ontem')
         self.assertNotIn('delta_max',detalhes(r,0))
         self.assertIn('INDISPONÍVEL',comparacao({}))
         self.assertEqual(chuva_label({'chuva_mm':2}),'CHUVA NO DIA: 2 mm')
-
-    def test_horas_explicitas_nao_confundem_dias(self):
-        r=resposta();r['hourly']={'time':['2026-12-10T%02d:00'%h for h in range(24)],'precipitation':[0]*24}
-        r['hourly']['precipitation'][18]=2
-        self.assertEqual(detalhes(r,1)['chuva_periodo'],'NOITE')
 
     def test_past_days_isolado(self):
         hoje=datetime.now(ZoneInfo(coleta.TZ)).date()

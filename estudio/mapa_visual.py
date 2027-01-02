@@ -51,8 +51,6 @@ def comparacao(c):
     return format(v,'+g').replace('.',',') + '° VS. ' + ref
 
 def chuva_label(c):
-    if c.get('chuva_periodo'):
-        return 'CHUVA: ' + html.escape(c['chuva_periodo'])
     return 'CHUVA NO DIA: ' + metric(c,'chuva_mm',' mm')
 
 def _tempo_de(p, batida, palavra):
@@ -98,10 +96,8 @@ def cena_com_numero(p, cena, bat, original):
 
 
 def resumo_linha(c):
-    """Segunda linha da cidade: hora da chuva e diferença da máxima, sem inventar dado."""
-    chuva = chuva_label(c).replace('SEM CHUVA SIGNIFICATIVA', 'SEM')
-    if len((c.get('chuva_periodo') or '').split(' / ')) == 4:
-        chuva = 'CHUVA: O DIA TODO'
+    """Segunda linha da cidade: chuva do dia e diferença da máxima, sem inventar dado."""
+    chuva = chuva_label(c)
     v = c.get('delta_max')
     if not isinstance(v, (int, float)) or isinstance(v, bool) or not math.isfinite(v):
         return chuva
