@@ -183,6 +183,18 @@ def aviso_de_amanha(dia):
     return {"forecast": {"tomorrow": {"date": dia["data"]}}, "alerta_amanha": dados}
 
 
+def periodo_predominante(chuvosas):
+    """Período com chuva no maior número de cidades; empate: o de maior volume."""
+    prep = {"madrugada": "de madrugada", "manhã": "pela manhã", "tarde": "à tarde", "noite": "à noite"}
+    votos = {}
+    for c in chuvosas:
+        for nome in c["chuva_periodo"].lower().split(" / "):
+            if nome in prep:
+                n, mm = votos.get(nome, (0, 0))
+                votos[nome] = (n + 1, mm + ((c.get("periodos") or {}).get(nome) or 0))
+    return prep[max(votos, key=votos.get)] if votos else None
+
+
 def preparar_boletim(dia, personagem, destino):
     destino = Path(destino)
     destino.mkdir(parents=True, exist_ok=True)
@@ -207,26 +219,27 @@ def preparar_boletim(dia, personagem, destino):
     from math import isfinite as _fin
     def _num(v):
         return isinstance(v, (int, float)) and not isinstance(v, bool) and _fin(v)
-    PREP = {"de madrugada": "de madrugada", "manhã": "pela manhã", "tarde": "à tarde", "noite": "à noite"}
     chuvosas = [c for c in dia["cidades"] if _num(c.get("chuva_mm")) and c["chuva_mm"] >= 1
                 and c.get("chuva_periodo") and c["chuva_periodo"] != "SEM CHUVA SIGNIFICATIVA"]
     periodo = None
     if chuvosas:
-        primeiro = chuvosas[0]["chuva_periodo"].split(" / ")[0].lower()
-        periodo = PREP.get(primeiro, PREP.get(primeiro.replace("madrugada", "de madrugada")))
+        periodo = periodo_predominante(chuvosas)
     t_max = max(round(c["max"]) for c in dia["cidades"])
     sens = dia.get("sensacao_max")
     calor_sens = _num(sens) and sens >= 32 and sens - t_max >= 3
-    partes = []
+    partes, selos = [], []     # selos: o mesmo fato da fala, escrito na tela de abertura
     if calor_sens:
         partes.append(f"sensação de até {round(sens)} graus")
+        selos.append({"texto": f"Sensação de até {round(sens)}°", "palavra": "sensação"})
     elif t_max >= 35:
         partes.append(f"calor forte, com até {t_max} graus")
+        selos.append({"texto": f"Calor forte: até {t_max}°", "palavra": "calor"})
     if chuvosas:
         partes.append(f"chuva {periodo}" if periodo else "chance de chuva")
+        selos.append({"texto": partes[-1].capitalize(), "palavra": "chuva" if periodo else "chance"})
     if partes:
         abertura = f"{quando.capitalize()} no Sul Fluminense: " + " e ".join(partes) + "."
-    comp = ""
+    comp, media_delta = "", None
     # Regra do canal (10/12/2026): às 18h sempre comparar amanhã com hoje.
     # Com MET o 'hoje' já está incompleto às 18h; aí a temperatura não é comparada.
     if not manha and dia.get("fonte") != "met.no":
@@ -234,28 +247,38 @@ def preparar_boletim(dia, personagem, destino):
         if deltas:
             d = sum(deltas) / len(deltas)
             n = round(abs(d))
+            media_delta = d
+            graus = "grau" if n == 1 else "graus"
             if d >= 1.5:
-                comp = f"Em relação a hoje, fica mais quente: as máximas sobem cerca de {n} {'grau' if n == 1 else 'graus'}."
+                comp = f"Máximas cerca de {n} {graus} acima de hoje."
+                selo = f"{n}° mais quente que hoje"
             elif d <= -1.5:
-                comp = f"Em relação a hoje, fica menos quente: as máximas caem cerca de {n} {'grau' if n == 1 else 'graus'}."
+                comp = f"Máximas cerca de {n} {graus} abaixo de hoje."
+                selo = f"{n}° menos quente que hoje"
             else:
-                comp = "A temperatura fica parecida com a de hoje."
+                comp = "Temperatura parecida com a de hoje."
+                selo = "Parecido com hoje"
+            selos.append({"texto": selo, "palavra": comp.split()[0]})
             abertura = ((abertura + " ") if abertura else "") + comp
     # Uma fala por cidade mantém mapa e gesto sincronizados.
     falas = []
+    # Mesma chuva nas cinco: dita uma vez só, na fala da maior chuva.
+    chuvas = {c.get("chuva_fala") or "" for c in cidades}
+    chuva_comum = chuvas.pop() if len(chuvas) == 1 else ""
+    if not chuva_comum.startswith("Chuva "):
+        chuva_comum = ""
     for c in cidades:
         fala = f"{c['nome']}: máxima de {num2words(round(c['max']), lang='pt_BR')} graus"
         delta = c.get('delta_max')
         # Boletim útil: a comparação só entra quando muda o dia (3 graus ou mais).
-        if isinstance(delta, (int,float)) and abs(delta) >= 3:
+        # e não quando a abertura já disse praticamente a mesma diferença.
+        ja_dito = media_delta is not None and abs(media_delta) >= 1.5 and _num(delta) and abs(delta - media_delta) < 2
+        if isinstance(delta, (int,float)) and abs(delta) >= 3 and not ja_dito:
             ref = c.get('comparacao_referencia', 'hoje' if not manha else 'ontem')
-            if abs(delta) < .1:
-                fala += f", sem mudança na máxima em relação a {ref}"
-            else:
-                valor = num2words(abs(delta), lang='pt_BR')
-                fala += f", {valor} graus a {'mais' if delta > 0 else 'menos'} que {ref}"
+            valor = num2words(round(abs(delta)), lang='pt_BR')
+            fala += f", {valor} graus a {'mais' if delta > 0 else 'menos'} que {ref}"
         fala += '.'
-        if c.get('chuva_fala') and not c['chuva_fala'].startswith('Sem chuva'):
+        if not chuva_comum and c.get('chuva_fala') and not c['chuva_fala'].startswith('Sem chuva'):
             fala += ' ' + c['chuva_fala'] + '.'
         falas.append(fala)
     # Compara TODAS as cidades coletadas, nao apenas as cinco mostradas.
@@ -285,14 +308,20 @@ def preparar_boletim(dia, personagem, destino):
     bairro_chuva = bairro_do_dia(pico["nome"], data_publicacao, personagem)
     tem_chuva = chuva_max >= 1.0
     mm = int(round(chuva_max))
+    # Hora da chuva da PRÓPRIA cidade do pico, não a da região.
+    hora_pico = pico.get("chuva_fala") or ""
+    hora_pico = hora_pico.removeprefix("Chuva ") if hora_pico.startswith("Chuva ") else ""
+    abre_chuva = f"{chuva_comum} nas cinco cidades. " if chuva_comum else ""
     if fortes:
-        frase_chuva = f"Maior volume previsto: {volume} milímetros em 24 horas."
+        frase_chuva = f"{abre_chuva}Maior volume previsto: {volume} milímetros em 24 horas."
         texto_chuva = f"Grande volume previsto em {nomes}: até {volume} mm em 24 horas."
     elif tem_chuva:
-        frase_chuva = (f"Maior chuva em {pico['nome']}: {num2words(mm, lang='pt_BR')} milímetros"
-                       + (f", chuva {periodo}." if periodo else "."))
+        mesma_hora = chuva_comum and hora_pico == chuva_comum.removeprefix("Chuva ")
+        frase_chuva = (f"{abre_chuva}Maior volume em {pico['nome']}: {num2words(mm, lang='pt_BR')} "
+                       + ("milímetro" if mm == 1 else "milímetros")
+                       + (f", {hora_pico}." if hora_pico and not mesma_hora else "."))
         texto_chuva = (f"Maior volume previsto: {pico['nome']}, cerca de {mm} mm"
-                       + (f", chuva {periodo}." if periodo else "."))
+                       + (f", {hora_pico}." if hora_pico else "."))
     else:
         frase_chuva = "Sem chuva significativa prevista entre as cidades monitoradas."
         texto_chuva = "Sem chuva significativa prevista entre as cidades monitoradas."
@@ -303,12 +332,32 @@ def preparar_boletim(dia, personagem, destino):
     chamada = CTA_PREVISAO
     def batida(tipo, fala, **dados):
         return {"tipo": tipo, "fala": fala, "legenda": fala, "dados": dados}
+    # Tela de abertura (mapa_visual.tela_numero): o número grande e os fatos da fala.
+    tag = f"{quando} no Sul Fluminense"
+    if fortes:
+        tela = {"cidade": nomes, "numero": f"{volume} mm", "rotulo": "em 24 horas", "bairro": "",
+                "tag": tag, "alerta": True,
+                "selos": [{"texto": "Grande volume de chuva", "palavra": "Grande"}]
+                         + [x for x in selos if "hoje" in x["texto"]]}
+    else:
+        tela = {"cidade": destaque["nome"], "numero": f"{temperatura}°", "rotulo": "máxima",
+                "bairro": bairro or "", "tag": tag, "alerta": False, "selos": selos}
+    tela_chuva = None
+    if tem_chuva:
+        hora = chuva_comum.removeprefix("Chuva ") if chuva_comum else hora_pico
+        tela_chuva = {"tag": "Maior volume de chuva", "cidade": pico["nome"], "rotulo": "em 24 horas" if fortes else quando,
+                      "numero": f"{volume if fortes else mm} mm",
+                      "selos": [{"texto": f"{hora[0].upper()}{hora[1:]}" + (" nas cinco cidades" if chuva_comum else ""),
+                                 "palavra": "Chuva" if chuva_comum else hora.split()[0]}] if hora else []}
     batidas = [
-        batida("frase", abertura),
+        batida("frase", abertura, tela=tela),
         *[batida("resumo", fala, cidades=cidades, titulo="CHUVA E TEMPERATURA") for fala in falas],
-        batida("frase", frase_chuva),
+        batida("frase", frase_chuva, **({"tela": tela_chuva} if tela_chuva else {})),
         batida("cta", chamada, chamada="DIGITE SUA CIDADE"),
     ]
+    # Na tela o volume vai em algarismos; a voz continua por extenso.
+    if tem_chuva and not fortes:
+        batidas[-2]["legenda"] = frase_chuva.replace(num2words(mm, lang="pt_BR") + " milímetro", f"{mm} milímetro")
     # Aviso do INMET para amanhã: o Reel das 18h abre com ele.
     aviso = None if manha else aviso_de_amanha(dia)
     com_alerta = False

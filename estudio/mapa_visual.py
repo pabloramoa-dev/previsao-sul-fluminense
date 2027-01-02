@@ -55,9 +55,63 @@ def chuva_label(c):
         return 'CHUVA: ' + html.escape(c['chuva_periodo'])
     return 'CHUVA NO DIA: ' + metric(c,'chuva_mm',' mm')
 
-def nota_comparacao(cidades):
-    ref=cidades[0].get('comparacao_referencia','hoje')
-    return 'Máxima de hoje vs. ontem' if ref=='ontem' else 'Máxima de amanhã vs. hoje'
+def _tempo_de(p, batida, palavra):
+    """Instante em que a palavra é dita na batida; None se não for dita."""
+    alvo = normalizar(palavra)
+    return next((w['s'] for w in p.get('palavras') or [] if w.get('b') == batida and normalizar(w['w']) == alvo), None)
+
+
+def tela_numero(p, i, batida, d, sai, primeira):
+    """Lugar, número grande e selos que entram quando a palavra é dita."""
+    ini, fim = batida['ini'], batida['fim']
+    selos = ''
+    for k, selo in enumerate(d['selos']):
+        t = _tempo_de(p, i, selo['palavra'])
+        t = ini + (fim - ini) * (k + 1) / (len(d['selos']) + 1) if t is None else t
+        selos += f'<div class="sf-selo" data-t="{round(t, 3)}" data-qa-bounds="true">{html.escape(selo["texto"].upper())}</div>'
+    bairro = f'<div class="sf-ab-bairro">BAIRRO: {html.escape(d["bairro"].upper())}</div>' if d.get('bairro') else ''
+    tam = min(118, int(1900 / max(1, len(d['cidade']))))
+    num = min(330, int(1250 / max(1, len(d["numero"]))))
+    return f"""<div class="sf-ab{' sf-ab-alerta' if d.get('alerta') else ''}" data-ini="{ini}" data-sai="{sai}"{' data-primeira="1"' if primeira else ''}>
+      <div class="sf-ab-tag">{html.escape(d['tag'].upper())}</div>
+      <div class="sf-ab-cidade" style="font-size:{tam}px" data-qa-bounds="true">{html.escape(d['cidade'].upper())}</div>
+      <div class="sf-ab-linha"><div class="sf-ab-num" style="font-size:{num}px">{html.escape(d['numero'])}</div>
+      <div><div class="sf-ab-rot">{html.escape(d['rotulo'].upper())}</div>{bairro}</div></div>
+      <div class="sf-selos">{selos}</div></div>"""
+
+
+def cena_com_numero(p, cena, bat, original):
+    """Abertura e maior chuva: número grande no lugar da frase que a legenda já mostra.
+
+    Na primeira cena tudo nasce visível: o primeiro quadro também é a vitrine do Reel."""
+    pagina = original(p, cena, bat)
+    for k, i in enumerate(cena['batidas']):
+        d = (bat[i].get('dados') or {}).get('tela')
+        if not d:
+            continue
+        sai = bat[cena['batidas'][k + 1]]['ini'] if k + 1 < len(cena['batidas']) else ''
+        tela = tela_numero(p, i, bat[i], d, sai, k == 0 and p['cenas'][0] is cena)
+        pagina = pagina.replace(f'class="fr-texto" data-b="{i}" style="', f'class="fr-texto" data-b="{i}" style="display:none;', 1)
+        corte = pagina.rindex('</div>')
+        pagina = pagina[:corte] + tela + pagina[corte:]
+    return pagina
+
+
+def resumo_linha(c):
+    """Segunda linha da cidade: hora da chuva e diferença da máxima, sem inventar dado."""
+    chuva = chuva_label(c).replace('SEM CHUVA SIGNIFICATIVA', 'SEM')
+    if len((c.get('chuva_periodo') or '').split(' / ')) == 4:
+        chuva = 'CHUVA: O DIA TODO'
+    v = c.get('delta_max')
+    if not isinstance(v, (int, float)) or isinstance(v, bool) or not math.isfinite(v):
+        return chuva
+    return f'{chuva} <i>{comparacao(c)}</i>'
+
+
+def inteiro(c, key):
+    """Mesmo arredondamento da fala: a tela mostra o número que se ouve."""
+    v = c.get(key)
+    return metric({key: round(v)} if metric(c, key, '') != '—' else {}, key, '°')
 
 
 def cena_mapa(p, cena, bat):
@@ -67,79 +121,111 @@ def cena_mapa(p, cena, bat):
     if any(c['nome'] not in por_nome for c in cidades):
         raise ValueError('Município do boletim ausente da malha do mapa')
     fim = min([c['ini'] for c in p['cenas'] if c['ini'] > cena['ini']] or [p['dur']])
-    dados = {'geo': geo, 'cities': cidades, 'moments': momentos(p, cena, cidades), 'start': cena['ini'], 'end': fim}
+    falas = momentos(p, cena, cidades)
+    dados = {'geo': geo, 'cities': cidades, 'moments': falas, 'start': cena['ini'], 'end': fim}
     data = p.get('data_previsao', p['data'])
     data = '/'.join(reversed(data.split('-')))
-    rows = ''.join(f'''<div class="sf-row" id="{cena['id']}-row-{i}" data-qa-bounds="true">
-      <div class="sf-city"><b>{i+1:02}</b> {html.escape(c['nome'])}</div>
-      <div class="sf-temp"><span>{metric(c,'min','°')}</span> / {metric(c,'max','°')}</div>
-      <div class="sf-delta">MÁXIMA: {comparacao(c)}</div>
-      <div class="sf-rain">{chuva_label(c)}</div>
-      </div>''' for i,c in enumerate(cidades))
-    return f'''<section id="{cena['id']}" class="scene clip" data-start="{cena['ini']}" data-duration="{p['dur']-cena['ini']}" data-track-index="1" style="background:#0b2131">
-      <div class="sf-heading">SUL FLUMINENSE <span>NO MAPA</span></div>
-      <div class="sf-date">PREVISÃO PARA {html.escape(data)} • MÍN / MÁX</div>
-      <div class="sf-map" id="{cena['id']}-map"></div><div class="sf-list">{rows}</div>
-      <div class="sf-note">{nota_comparacao(cidades)} • horários de Brasília</div>
+    # Números da cidade entram com a fala; cidade não casada já nasce completa.
+    ditas = {m['index'] for m in falas}
+    rows = ''.join(f"""<div class="sf-row" id="{cena['id']}-row-{i}" data-qa-bounds="true"{' data-espera="1"' if i in ditas else ''}>
+      <b class="sf-n">{i+1}</b>
+      <div class="sf-info"><div class="sf-city">{html.escape(c['nome'].upper())}</div><div class="sf-rain">{resumo_linha(c)}</div></div>
+      <div class="sf-temp"><span class="sf-min">{inteiro(c,'min')}</span><span class="sf-max">{inteiro(c,'max')}</span></div>
+      </div>""" for i,c in enumerate(cidades))
+    return f"""<section id="{cena['id']}" class="scene clip" data-start="{cena['ini']}" data-duration="{p['dur']-cena['ini']}" data-track-index="1" style="background:#0b2131">
+      <div class="sf-heading">PREVISÃO PARA <span>{html.escape(data[:5])}</span></div>
+      <div class="sf-cols"><span>MÍN</span><span>MÁX</span></div>
+      <div class="sf-list">{rows}</div><div class="sf-map" id="{cena['id']}-map"></div>
       <script type="application/json" class="sf-data">{json.dumps(dados,ensure_ascii=False).replace('</','<\\/')}</script>
-      </section>'''
+      </section>"""
 
 
-CSS = '''
-.sf-heading{position:absolute;top:247px;left:56px;font-size:48px;font-weight:800;letter-spacing:-1px}.sf-heading span{color:#72dfc9}
-.sf-date{position:absolute;top:316px;left:58px;font-size:24px;color:#bed1dc}
-.sf-map{position:absolute;left:42px;top:407px;width:500px;height:500px}
-.sf-list{position:absolute;left:574px;top:374px;width:456px}
-.sf-row{height:112px;border-bottom:1px solid #355266;padding:8px 12px;border-radius:8px}
-.sf-city{font-size:25px;line-height:30px;font-weight:700;white-space:nowrap}.sf-city b{font-size:22px;color:#72dfc9}
-.sf-temp{font-size:30px;font-weight:800;line-height:32px}.sf-temp span{color:#9ab9cd}
-.sf-delta{font-size:18px;line-height:24px;color:#ffd284}.sf-rain{font-size:16px;line-height:23px;color:#bdcfd8}.sf-rain b{color:#ffd284}
-.sf-note{position:absolute;top:960px;left:52px;font-size:21px;color:#bdd1dc}
-'''
+CSS = """
+.sf-ab{position:absolute;top:250px;left:64px;right:64px}
+.sf-ab-tag{display:inline-block;background:#FFD166;color:#10202e;font-family:BarlowC,sans-serif;font-size:50px;line-height:1;padding:10px 20px 8px;border-radius:10px}
+.sf-ab-alerta .sf-ab-tag{background:#d63a2f;color:#fff}
+.sf-ab-cidade{font-family:BarlowC,sans-serif;line-height:1;margin-top:14px;color:#fff;text-shadow:0 7px 0 #10202e;white-space:nowrap}
+.sf-ab-linha{display:flex;align-items:center;gap:34px}
+.sf-ab-num{font-family:BarlowC,sans-serif;line-height:.86;color:#FFD166;text-shadow:0 12px 0 #10202e;transform-origin:30% 60%;white-space:nowrap}
+.sf-ab-rot{font-family:BarlowC,sans-serif;font-size:72px;line-height:1;color:#fff;text-shadow:0 5px 0 #10202e}
+.sf-ab-bairro{font-family:BarlowCB,sans-serif;font-size:38px;color:#d6e6ef;margin-top:8px}
+.sf-selos{display:flex;flex-wrap:wrap;gap:12px 14px;margin-top:4px}
+.sf-selo{background:#fff;color:#10202e;font-family:BarlowC,sans-serif;font-size:52px;line-height:1;padding:10px 20px 8px;border-radius:12px;border:4px solid #10202e}
+.sf-heading{position:absolute;top:250px;left:56px;font-family:BarlowC,sans-serif;font-size:66px;line-height:1}.sf-heading span{color:#72dfc9}
+.sf-cols{position:absolute;top:276px;right:70px;display:flex;font-family:BarlowCB,sans-serif;font-size:34px;color:#FFD166}.sf-cols span{width:130px;text-align:right}
+.sf-list{position:absolute;left:44px;right:44px;top:332px}
+.sf-row{position:relative;display:flex;align-items:center;gap:20px;height:132px;padding:0 26px 0 20px;border-bottom:2px solid #284558;border-radius:16px}
+.sf-n{flex:none;width:56px;height:56px;border-radius:28px;background:#102a3c;border:3px solid #7de4cd;color:#fff;font-family:BarlowC,sans-serif;font-size:36px;line-height:50px;text-align:center}
+.sf-info{flex:1;min-width:0}
+.sf-city{font-family:BarlowC,sans-serif;font-size:58px;line-height:1.05;color:#fff;white-space:nowrap}
+.sf-rain{font-family:BarlowCB,sans-serif;font-size:34px;line-height:1.1;color:#bdd6e4;white-space:nowrap}.sf-rain i{font-style:normal;color:#ffd284;margin-left:12px}
+.sf-temp{display:flex;align-items:baseline;font-family:BarlowC,sans-serif;line-height:1}.sf-temp span{width:130px;text-align:right}
+.sf-min{font-size:62px;color:#9fc3d8}.sf-max{font-size:92px;color:#fff}
+.sf-falada{background:#FFD166;z-index:2}
+.sf-falada .sf-city,.sf-falada .sf-rain,.sf-falada .sf-rain i,.sf-falada .sf-min,.sf-falada .sf-max{color:#10202e}
+.sf-map{position:absolute;left:510px;top:1018px;width:480px;height:480px}
+"""
 
-JS = '''
+JS = r"""
+document.querySelectorAll('.sf-ab').forEach(function(ab){
+ var num=ab.querySelector('.sf-ab-num'),ini=parseFloat(ab.getAttribute('data-ini'));
+ if(!ab.getAttribute('data-primeira'))tl.fromTo(ab,{opacity:0,y:50},{opacity:1,y:0,duration:.3,ease:'power3.out'},ini+.02);
+ tl.fromTo(num,{scale:1},{scale:1.07,duration:.22,repeat:1,yoyo:true,ease:'power2.out',immediateRender:false},ini+.35);
+ ab.querySelectorAll('.sf-selo').forEach(function(el){var t=parseFloat(el.getAttribute('data-t'));
+  tl.fromTo(el,{opacity:0,y:40,scale:.8},{opacity:1,y:0,scale:1,duration:.28,ease:'back.out(2)'},t);});
+ if(ab.getAttribute('data-sai'))tl.to(ab,{opacity:0,y:-40,duration:.2},parseFloat(ab.getAttribute('data-sai'))-.2);
+});
 document.querySelectorAll('.sf-data').forEach(function(el){
- var data=JSON.parse(el.textContent),scene=el.closest('.scene'),id=scene.id;
+ var data=JSON.parse(el.textContent),scene=el.closest('.scene'),id=scene.id,L=480;
  var selected=data.cities.map(function(c){return c.nome;});
  var features=data.geo.features.filter(function(f){return f.properties.name!=='Angra dos Reis'||selected.includes('Angra dos Reis');});
  var points=[];features.forEach(function(f){var ps=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;ps.forEach(function(p){p.forEach(function(r){points.push.apply(points,r);});});});
  var xs=points.map(function(p){return p[0];}),ys=points.map(function(p){return p[1];});
  var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);
- var scale=Math.min(440/((x1-x0)*.925),440/(y1-y0));
- function xy(p){return [250+(p[0]-(x0+x1)/2)*.925*scale,250-(p[1]-(y0+y1)/2)*scale];}
- var draw=SVG().addTo('#'+id+'-map').size(500,500),paths={};
+ var scale=Math.min((L-20)/((x1-x0)*.925),(L-20)/(y1-y0));
+ function xy(p){return [L/2+(p[0]-(x0+x1)/2)*.925*scale,L/2-(p[1]-(y0+y1)/2)*scale];}
+ var draw=SVG().addTo('#'+id+'-map').size(L,L),paths={};
  features.forEach(function(f){var polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;
  var d=polys.map(function(poly){return poly.map(function(ring){return 'M'+ring.map(function(p){return xy(p).join(',');}).join(' L')+'Z';}).join(' ');}).join(' ');
- paths[f.properties.name]=draw.path(d).fill(selected.includes(f.properties.name)?'#315d6e':'#182f40').stroke({color:'#7396a5',width:1.4,linejoin:'round'}).node;
+ paths[f.properties.name]=draw.path(d).fill(selected.includes(f.properties.name)?'#315d6e':'#182f40').stroke({color:'#7396a5',width:1.6,linejoin:'round'}).node;
  });
  var seats={'Volta Redonda':[-44.1041,-22.5231],'Quatis':[-44.2578,-22.4064],'Barra Mansa':[-44.1712,-22.5441],'Pinheiral':[-44.0022,-22.5136],'Resende':[-44.4468,-22.4686],'Piraí':[-43.8981,-22.6289],'Porto Real':[-44.2947,-22.4189],'Rio Claro':[-44.1400,-22.7203],'Barra do Piraí':[-43.8256,-22.4711],'Itatiaia':[-44.5636,-22.4906],'Valença':[-43.7003,-22.2456],'Angra dos Reis':[-44.3181,-23.0067]};
  var positions=[];
  data.cities.forEach(function(c,k){var actual=xy(seats[c.nome]),pos=actual.slice();
- for(var attempt=0;attempt<30&&positions.some(function(p){return Math.hypot(p[0]-pos[0],p[1]-pos[1])<34;});attempt++){pos[0]=actual[0]+Math.cos(attempt*2.4)*(25+attempt*3);pos[1]=actual[1]+Math.sin(attempt*2.4)*(25+attempt*3);}
+ for(var attempt=0;attempt<30&&positions.some(function(p){return Math.hypot(p[0]-pos[0],p[1]-pos[1])<40;});attempt++){pos[0]=actual[0]+Math.cos(attempt*2.4)*(28+attempt*3);pos[1]=actual[1]+Math.sin(attempt*2.4)*(28+attempt*3);}
  positions.push(pos);draw.line(actual[0],actual[1],pos[0],pos[1]).stroke({color:'#d3eee7',width:1.5});
- draw.circle(30).center(pos[0],pos[1]).fill('#102a3c').stroke({color:'#7de4cd',width:2});draw.text(String(k+1)).font({family:'Poppins',size:19,weight:700}).fill('#ffffff').center(pos[0],pos[1]);
+ draw.circle(36).center(pos[0],pos[1]).fill('#102a3c').stroke({color:'#7de4cd',width:2});draw.text(String(k+1)).font({family:'Poppins',size:22,weight:700}).fill('#ffffff').center(pos[0],pos[1]);
  });
- tl.to('#ap-bracoD',{rotation:0,svgOrigin:'353 428',duration:.6,ease:'sine.inOut'},data.end-.6);
- tl.to('.pupila',{x:0,y:0,duration:.5},data.end-.5);
- tl.fromTo('#'+id+'-map',{opacity:0,y:15},{opacity:1,y:0,duration:.4},data.start+.1);
- tl.fromTo('#'+id+' .sf-row',{opacity:0,x:20},{opacity:1,x:0,duration:.3,stagger:.06},data.start+.1);
+ tl.to('.pupila',{x:0,y:0,duration:.3},data.end-.3);
+ tl.fromTo('#'+id+'-map',{opacity:0,y:15},{opacity:1,y:0,duration:.3},data.start);
+ tl.fromTo('#'+id+' .sf-row',{opacity:0,x:20},{opacity:1,x:0,duration:.22,stagger:.04},data.start);
+ // Cidade falada: a linha e o município acendem, e os números entram com a voz.
  data.moments.forEach(function(m,j){var city=data.cities[m.index],path=paths[city.nome],row=document.getElementById(id+'-row-'+m.index);
- var end=j+1<data.moments.length?data.moments[j+1].time:data.end;
- var target=xy(seats[city.nome]);
- var angle=Math.atan2(407+target[1]-1438,42+target[0]-343)*180/Math.PI-Math.atan2(136.5,64.5)*180/Math.PI;
- tl.to('#ap-bracoD',{rotation:Math.max(-3,Math.min(3,(target[0]-250)/60)),svgOrigin:'353 428',duration:.55,ease:'sine.inOut'},m.time);
- tl.to('#ap-dedo',{rotation:Math.atan2(407+target[1]-1280,42+target[0]-470)*180/Math.PI+90,svgOrigin:'480 270',duration:.55,ease:'sine.inOut'},m.time);
- tl.to('.pupila',{x:(target[0]-250)/65,y:-5,duration:.5,ease:'sine.inOut'},m.time);
- tl.set(path,{fill:'#70dfc8'},m.time);tl.set(row,{backgroundColor:'#254d59'},m.time);
- tl.set(path,{fill:'#315d6e'},end);tl.set(row,{backgroundColor:'transparent'},end);
+ var end=j+1<data.moments.length?data.moments[j+1].time:data.end,pos=positions[m.index],max=row.querySelector('.sf-max'),alvo=max.textContent;
+ tl.set(row,{attr:{'class':'sf-row sf-falada'}},m.time);tl.set(row,{attr:{'class':'sf-row'}},end);
+ tl.fromTo(row,{scale:1},{scale:1.03,duration:.18,ease:'back.out(3)',immediateRender:false},Math.max(m.time,data.start+.45));
+ tl.to(row,{scale:1,duration:.12},Math.max(m.time+.7,end-.12));
+ ['.sf-temp','.sf-rain'].forEach(function(s,i){var alvoEl=row.querySelector(s);tl.set(alvoEl,{opacity:0},0);
+  tl.fromTo(alvoEl,{opacity:0,x:50},{opacity:1,x:0,duration:.25,ease:'power3.out',immediateRender:false},m.time+.1+i*.45);});
+ var valor=parseInt(alvo,10);
+ if(!isNaN(valor)){for(var n=6;n>0;n--)tl.set(max,{textContent:(valor-n)+'°'},m.time+.1+(6-n)*.06);tl.set(max,{textContent:alvo},m.time+.46);}
+ tl.fromTo(max,{scale:1},{scale:1.25,duration:.16,repeat:1,yoyo:true,ease:'power2.out',immediateRender:false},m.time+.46);
+ tl.set(path,{fill:'#FFD166'},m.time);tl.set(path,{fill:'#3f8f86'},end);
+ var anel=draw.circle(36).center(pos[0],pos[1]).fill('none').stroke({color:'#ffffff',width:5}).node;
+ tl.set(anel,{opacity:0},0);
+ tl.fromTo(anel,{attr:{r:18},opacity:1},{attr:{r:70},opacity:0,duration:.8,ease:'power2.out',immediateRender:false},m.time+.05);
+ tl.to('.pupila',{x:(pos[0]-L/4)/60,y:-5,duration:.35,ease:'sine.inOut'},m.time);
+ if(typeof posarBracoD==='function'&&end-m.time>1.6){posarBracoD('alto',m.time+.05,.3);posarBracoD('repouso',m.time+1.2,.35);}
  });
 });
-'''
+"""
 
 
 def instalar(namespace):
     original = namespace['compor']
     namespace['FAB']['quadro'] = cena_mapa
+    frase = namespace['FAB']['frase']
+    namespace['FAB']['frase'] = lambda p, cena, bat: cena_com_numero(p, cena, bat, frase)
     def compor(p):
         page = original(p)
         page = page.replace('</style>', CSS + '\n</style>', 1)

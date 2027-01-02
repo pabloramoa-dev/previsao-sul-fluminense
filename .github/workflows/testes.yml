@@ -82,3 +82,6 @@ jobs:
         run: |
           python -m unittest discover -s estudio -p test_detalhes_previsao.py -v
           python -m unittest discover -s estudio -p test_mapa_visual.py -v
+
+      - name: Abertura, quadro por cidade e volume do Reel
+        run: python -m unittest discover -s estudio -p test_ritmo.py -v

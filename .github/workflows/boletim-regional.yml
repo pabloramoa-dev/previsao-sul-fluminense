@@ -107,6 +107,13 @@ jobs:
       - name: Validar até 120s, abertura com cidade e capa segura
         if: steps.trava_turno.outputs.pular != 'true'
         run: python tools/finalizar_reel_sulflu.py --video saida/REEL.mp4 --meta saida/REEL.metadata.json
+      - name: Relatório de ritmo e som (só informa)
+        if: steps.trava_turno.outputs.pular != 'true'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          python tools/ritmo/relatorio.py saida/REEL.mp4 --pacote "saida/work_$PERSONAGEM/pacote_hyperframes.json" --out saida/ritmo --nome "Reel de $PERSONAGEM"
+          cat saida/ritmo/RELATORIO.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: steps.trava_turno.outputs.pular != 'true'
         with:
