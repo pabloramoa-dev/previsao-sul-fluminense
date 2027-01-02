@@ -10,7 +10,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "reels"))
 sys.path.insert(0, str(ROOT / "estudio"))
-from coletar_tempo import CIDADES, MAIORES
+from coletar_tempo import ANGRA_DOS_REIS, CIDADES, MAIORES, cidades_para_publicacao
 from regional import escolher_destaque, preparar_boletim
 
 
@@ -39,6 +39,20 @@ class RodizioRegional(unittest.TestCase):
                 self.assertGreaterEqual(len({c['nome'] for c in quadro} & set(MAIORES)), 3)
         self.assertEqual(vistos_bira, {x[0] for x in CIDADES})
         self.assertEqual(vistos_bia, vistos_bira)
+
+    def test_angra_abre_sextas_e_domingos_nos_dois_turnos(self):
+        angra = ANGRA_DOS_REIS[0]
+        for i in range(28):
+            dia = date(2027, 1, 1) + timedelta(days=i)
+            coletadas = {c[0] for c in cidades_para_publicacao(dia)}
+            base = fixture() + ([{"nome": angra, "max": 31, "min": 23, "chuva_mm": 0, "rajada_kmh": 20}]
+                                if angra in coletadas else [])
+            for personagem in ("bira", "bia"):
+                quadro = [c["nome"] for c in escolher_destaque(base, dia, personagem)]
+                self.assertEqual(quadro[0] == angra, dia.weekday() in (4, 6), (dia, quadro))
+                self.assertEqual(angra in quadro, dia.weekday() in (4, 6), (dia, quadro))
+                self.assertEqual(len(set(quadro)), 5)
+                self.assertIn("Valença", quadro)
 
     def test_roteiro_e_legenda_usam_cidade_selecionada(self):
         dados = {"data": "2026-11-16", "cidades": fixture()}

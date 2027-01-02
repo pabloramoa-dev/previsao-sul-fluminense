@@ -4,7 +4,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from num2words import num2words
-from coletar_tempo import MAIORES, CIDADES, CIDADE_FIXA_DIARIA
+from coletar_tempo import ANGRA_DOS_REIS, MAIORES, CIDADES, CIDADE_FIXA_DIARIA, DIAS_ANGRA
 from bairros_foco import bairro_do_dia
 
 TZ = ZoneInfo("America/Sao_Paulo")
@@ -129,6 +129,9 @@ def engajamento_rotativo(data, quando, local="", canal=""):
 def escolher_destaque(cidades, data_publicacao=None, personagem="bira"):
     """Alterna a abertura entre os onze municípios, distinguindo manhã e tarde.
 
+    Nos Reels publicados às sextas e aos domingos, Angra dos Reis abre no lugar
+    da cidade do rodízio (coletar_tempo.DIAS_ANGRA).
+
     Mantém as maiores audiências no quadro de cinco cidades, sem duplicações.
     A escolha é determinística por data de publicação e personagem.
     """
@@ -144,6 +147,8 @@ def escolher_destaque(cidades, data_publicacao=None, personagem="bira"):
         raise ValueError("Personagem desconhecido")
     deslocamento = 5 if personagem == "bia" else 0
     nome = disponiveis[(data_publicacao.toordinal() + deslocamento) % len(disponiveis)]
+    if data_publicacao.weekday() in DIAS_ANGRA and ANGRA_DOS_REIS[0] in por_nome:
+        nome = ANGRA_DOS_REIS[0]
     # A cidade principal abre, Valença é fixa e as demais vagas priorizam as maiores audiências.
     escolhidas = [dict(por_nome[nome], vento_kmh=por_nome[nome].get("rajada_kmh"))]
     for candidata in [CIDADE_FIXA_DIARIA, *MAIORES]:
