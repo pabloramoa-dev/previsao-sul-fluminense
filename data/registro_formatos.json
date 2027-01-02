@@ -2443,5 +2443,32 @@
     "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
     "media_id": "18402054511227299",
     "publicado_em_utc": "2027-01-01T21:01:25.002215+00:00"
+  },
+  {
+    "formato": "manha_sulflu_detalhado",
+    "versao_detalhes": 1,
+    "gancho": "Hoje no Sul Fluminense: sensação de até 38 graus e chuva à tarde.",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Hoje no Sul Fluminense: sensação de até 38 graus e chuva à tarde.",
+      "tema": "temperatura",
+      "turno": "manha"
+    },
+    "alerta_chuva_24h": false,
+    "abre_com_alerta": false,
+    "localidades_alerta": [],
+    "cidade_destaque": "Barra Mansa",
+    "bairro_destaque": "Saudade",
+    "cidade_maior_chuva": "Pinheiral",
+    "bairro_maior_chuva": "Centro",
+    "maior_chuva_mm": 3.0,
+    "temperatura_destaque": 33,
+    "dia_previsao": "2027-01-02",
+    "quando": "hoje",
+    "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+    "horario_brt": "06:00",
+    "estrategia": "rodizio_11_municipios_valenca_fixa_gancho_numero_cta_fixo",
+    "media_id": "18126078137092379",
+    "publicado_em_utc": "2027-01-02T09:02:10.056562+00:00"
   }
 ]
